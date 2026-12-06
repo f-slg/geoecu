@@ -4,6 +4,8 @@
 
 ## geoecu 0.4.2
 
+CRAN release: 2026-11-14
+
 ### Correcciones
 
 - [`geoecu_unir()`](https://f-slg.github.io/geoecu/reference/geoecu_unir.md)

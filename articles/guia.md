@@ -371,6 +371,44 @@ Consejos:
   [leaflet](https://rstudio.github.io/leaflet/) o
   [mapview](https://r-spatial.github.io/mapview/), con `crs = 4326`.
 
+### Mapa interactivo con leaflet
+
+Este ejemplo completo colorea los cantones de Loja según su área y añade
+una leyenda. Ejecútalo en una sesión interactiva para explorar el mapa
+con el ratón; las teselas de OpenStreetMap se descargan al visualizarlo.
+
+``` r
+
+library(leaflet)
+
+cant <- read_cantones(provincia = "Loja", crs = 4326)
+pal_area <- colorNumeric("YlOrBr", domain = cant$area_km2)
+
+leaflet(cant) |>
+  addTiles() |>
+  addPolygons(
+    fillColor = ~pal_area(area_km2),
+    color = "white",
+    weight = 1,
+    fillOpacity = 0.7,
+    label = ~paste0(canton, " · ", round(area_km2, 1), " km²"),
+    highlightOptions = highlightOptions(
+      weight = 2, color = "#0F2233", bringToFront = TRUE
+    )
+  ) |>
+  addLegend(
+    pal = pal_area,
+    values = ~area_km2,
+    title = "Área (km²)",
+    position = "bottomright",
+    opacity = 0.7
+  )
+```
+
+`colorNumeric()` crea la paleta continua y `addLegend()` usa la misma
+paleta y la columna `area_km2`, por lo que los colores del mapa y de la
+leyenda siempre corresponden a la misma escala.
+
 ## 8. Galápagos en mapas nacionales
 
 En un mapa nacional, Galápagos queda lejos del continente y desperdicia
