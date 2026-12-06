@@ -257,7 +257,7 @@ Consejos:
 
 Este ejemplo completo colorea los cantones de Loja según su área y añade una
 leyenda. Ejecútalo en una sesión interactiva para explorar el mapa con el ratón;
-las baldosas de OpenStreetMap se descargan al visualizarlo.
+las teselas de OpenStreetMap se descargan al visualizarlo.
 
 ```{r leaflet-loja, eval = FALSE}
 library(leaflet)
