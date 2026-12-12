@@ -33,6 +33,7 @@ códigos oficiales, listas para mapear y para unir con tus tablas:
 
 | Nivel | Función | Unidades |
 |---|---|---|
+| Nacional | `geoecu_leer("pais")` | Continente, Galápagos y zonas en estudio |
 | Provincia | `read_provincias()` | 24 provincias y 1 zona en estudio |
 | Cantón | `read_cantones()` | 223 cantones y 2 zonas en estudio |
 | Parroquia | `read_parroquias()` | 1048 parroquias (223 cabeceras cantonales y 825 rurales) y 3 zonas en estudio |
@@ -45,6 +46,11 @@ Ministerio de Gobierno (licencia CC BY). Los detalles están en el artículo
 Los tres niveles **encajan exactamente**: cada cantón es la unión de sus
 parroquias y cada provincia la unión de sus cantones. Por eso puedes
 superponer capas sin huecos ni traslapes.
+
+El catálogo `geoecu_capas()` también reúne hidrografía, estaciones, clima,
+cobertura del suelo y susceptibilidad a inundaciones. La guía de datos explica
+cómo calcular superficies por DPA y preparar los resultados para QGIS.
+[Cruce nacional de exposición](datos.html#exposicion-nacional)
 
 ## 2. Instalación y primera descarga
 

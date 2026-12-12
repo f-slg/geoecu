@@ -7,7 +7,8 @@
 \title{geoecu: capas geográficas de la DPA del Ecuador}
 \description{
 Provincias, cantones y parroquias del Ecuador con códigos DPA,
-listos para mapear y unir con datos propios.
+listos para mapear y unir con datos propios. Incluye acceso a capas
+temáticas y análisis espacial por territorio.
 }
 \details{
 \subsection{Funciones principales}{
@@ -16,6 +17,10 @@ listos para mapear y unir con datos propios.
 objetos \code{sf} con los límites de cada nivel.
 \item \code{\link[=geoecu_unir]{geoecu_unir()}} une una tabla propia (por ejemplo, casos o tasas) con la
 capa correspondiente usando el código DPA.
+\item \code{\link[=geoecu_capas]{geoecu_capas()}} muestra la cobertura y fuente de cada capa.
+Usa \code{\link[=geoecu_leer]{geoecu_leer()}} para consultar límites y capas temáticas.
+\item \code{\link[=geoecu_cruzar_cuencas]{geoecu_cruzar_cuencas()}} y \code{\link[=geoecu_resumir_inundaciones]{geoecu_resumir_inundaciones()}} calculan
+superficies por país, provincia, cantón o parroquia.
 \item \link{dpa} es el catálogo de códigos y nombres; \code{\link[=buscar_dpa]{buscar_dpa()}} busca en él.
 \item \code{\link[=formatear_codigo]{formatear_codigo()}} y \code{\link[=normalizar_nombre]{normalizar_nombre()}} limpian códigos y nombres
 antes de unir tablas.
@@ -26,7 +31,7 @@ parroquia de versiones anteriores de geoecu.
 
 \subsection{Datos}{
 
-Las capas provienen de la Organización Territorial del Estado del Comité
+Los límites provienen de la Organización Territorial del Estado del Comité
 Nacional de Límites Internos (CONALI), Ministerio de Gobierno del Ecuador,
 publicada como datos abiertos con licencia CC BY.
 

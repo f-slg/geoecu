@@ -16,7 +16,9 @@ La carpeta anterior, de forma invisible.
 \description{
 Indica a geoecu una carpeta que contiene \code{geoecu_dpa_baja.gpkg} y/o
 \code{geoecu_dpa_alta.gpkg}. Útil para trabajar sin conexión, en servidores
-institucionales o con datos que aún no se han publicado.
+institucionales o con datos que aún no se han publicado. Puedes guardar
+aquí también el CSV del MSP para leer establecimientos de salud con
+\code{\link[=geoecu_leer]{geoecu_leer()}}.
 }
 \details{
 También puedes definir la variable de entorno \code{GEOECU_CARPETA} (por

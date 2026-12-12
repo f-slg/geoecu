@@ -36,7 +36,9 @@ geoecu_limpiar_cache <- function() {
 #'
 #' Indica a geoecu una carpeta que contiene `geoecu_dpa_baja.gpkg` y/o
 #' `geoecu_dpa_alta.gpkg`. Útil para trabajar sin conexión, en servidores
-#' institucionales o con datos que aún no se han publicado.
+#' institucionales o con datos que aún no se han publicado. Puedes guardar
+#' aquí también el CSV del MSP para leer establecimientos de salud con
+#' [geoecu_leer()].
 #'
 #' También puedes definir la variable de entorno `GEOECU_CARPETA` (por
 #' ejemplo, en tu `.Renviron`) para que la carpeta se use siempre.

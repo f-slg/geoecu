@@ -36,3 +36,51 @@ de Gobierno, que no lo respaldan.
 
 La tabla `dpa_equivalencias` relaciona estos códigos con los de las versiones
 anteriores de geoecu (0.3.0 y anteriores).
+
+Localidades
+-----------
+
+Los 37 puntos de inst/extdata/localidades.csv provienen de Natural Earth,
+Populated Places Simple, versión 5.1.2, escala 1:10 000 000, de dominio público.
+https://www.naturalearthdata.com/about/terms-of-use/
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/
+Los códigos DPA se añadieron por intersección con los cantones de CONALI.
+
+Establecimientos de salud
+-------------------------
+
+geoecu lee el CSV del Ministerio de Salud Pública (julio de 2026) que la
+persona usuaria obtiene de la IEDG. El paquete distribuye el lector.
+https://www.iedg.gob.ec/servicios/descargas/
+
+Capas consultadas en fuentes externas
+-------------------------------------
+
+El paquete distribuye los lectores y consulta los datos de las fuentes.
+Las condiciones y la atribución de cada capa figuran en geoecu_capas()
+y en el artículo de datos. OpenStreetMap se ofrece bajo ODbL 1.0
+(© OpenStreetMap y sus colaboradores). ESA WorldCover, CHIRPS v3
+y NASA POWER se citan con sus condiciones CC BY 4.0.
+
+El inventario de estaciones de 2017 se consulta en el INAMHI.
+https://www.inamhi.gob.ec/geoinformacion-hidrometeorologica/
+Las unidades hidrográficas de noviembre de 2022 se atribuyen al Ministerio
+del Ambiente y Energía. geoecu las consulta desde una réplica pública en
+ArcGIS con sus condiciones de uso.
+https://www.arcgis.com/home/item.html?id=5c24bfc422e84d1aacc8c988a0a768b6
+
+El lector de susceptibilidad a inundaciones consulta archivos locales
+del Ministerio de Agricultura y Ganadería, edición 2024, escala 1:25.000.
+La ficha de datos abiertos señala condiciones Creative Commons de uso no
+comercial. El paquete distribuye el lector y las funciones de análisis.
+https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000
+
+Cruce reproducible de exposición
+--------------------------------
+
+El flujo del repositorio utiliza la red vial estatal 2026 del Ministerio
+de Infraestructura y Transporte, disponible en la IEDG. Cita al MIT y
+consulta las condiciones de uso incluidas en los metadatos de la descarga.
+Las capas locales de poblados y vías IGM conservan las condiciones de sus
+archivos de origen.
+https://www.iedg.gob.ec/servicios/descargas/

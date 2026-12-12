@@ -1,6 +1,6 @@
 # geoecu <img src="man/figures/logo.png" align="right" height="139" alt="geoecu logo" />
 
-**Official boundaries of Ecuador's provinces, cantons and parishes as `sf` objects.**
+**Mapping and spatial analysis for Ecuador in R.**
 
 [Español](README.md) · **English**
 
@@ -19,18 +19,36 @@
 > arguments, column names, messages, the reference documentation and the
 > vignettes are in Spanish. See the [glossary](#glossary) below.
 
-**geoecu** gives one-line access to the boundaries of **Ecuador's provinces,
-cantons and parishes**, identified by the codes of the national
-**Political-Administrative Division (DPA, *División Político-Administrativa*)**,
-ready to be mapped and joined with health, epidemiological surveillance or any
-other data. The layers come from the
-[open data of the Territorial Organization of the State](https://www.datosabiertos.gob.ec/dataset/organizacion-territorial-parroquial)
-published by CONALI (National Committee of Internal Boundaries, Ministry of
-Government).
+**geoecu** is an independent R package for **mapping and analysing Ecuador**.
+It uses Political-Administrative Division (DPA) codes to join health,
+population and surveillance indicators to CONALI boundaries. It adds access
+to hydrology, climate and flood susceptibility layers, with a reproducible
+workflow for analysing the exposure of health facilities and roads to
+flooding. [Territorial Organization of the State boundaries](https://www.datosabiertos.gob.ec/dataset/organizacion-territorial-parroquial)
 
-> **Note:** geoecu is an independent package developed in a personal
-> capacity. It is not an official product of any institution, including
-> CONALI or the Ministry of Government.
+## Current scope
+
+CONALI boundaries cover **mainland Ecuador and the Galápagos Islands**.
+Work at **national, provincial, cantonal or parish level**, or intersect
+those boundaries with watersheds. Urban parishes are grouped into their
+cantonal seat. The data catalogue lists each source's coverage and access
+method.
+
+| Task | Data and tools |
+|---|---|
+| Map or join indicators | `geoecu_leer("pais")`, `read_provincias()`, `read_cantones()`, `read_parroquias()` and `geoecu_unir()`. |
+| Explore rivers, stations and watersheds | OpenStreetMap rivers and roads, the 2017 INAMHI hydrological and meteorological station inventories, and the 2022 MAE level 5 watershed units. `geoecu_cruzar_cuencas()` measures intersections by territory. |
+| Read climate and land cover | NASA POWER monthly temperature and relative humidity, CHIRPS v3 sat estimated daily rainfall and ESA WorldCover. Raster readers use `terra`. |
+| Summarize flood susceptibility | The 2024 MAG map covers mainland Ecuador at 1:25,000. `geoecu_resumir_inundaciones()` reports area by class and territory from the source file. |
+| Identify health services and roads in high-susceptibility areas | The repository workflow intersects MAG polygons with the 2026 MSP inventory and MIT state roads, then exports a GeoPackage and tables by DPA code and watershed for R and QGIS. |
+
+The exposure analysis overlays mapped susceptibility and infrastructure.
+The [H0371 watershed pilot](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
+explores how streamflow responds to rainfall. Event-specific water levels
+and flood depths require observations and models calibrated for the
+watershed.
+
+[First map](#first-map) · [National flood exposure workflow](#national-flood-exposure-workflow) · [Data and methods](https://f-slg.github.io/geoecu/articles/datos.html)
 
 ## Installation
 
@@ -43,7 +61,9 @@ library(geoecu)
 library(ggplot2)
 ```
 
-**Development version (GitHub):**
+**Development version on GitHub.** The thematic readers and advanced
+spatial analysis described here are part of development version
+`0.4.2.9000`. The first command installs CRAN version 0.4.2.
 
 ```r
 install.packages("remotes")
@@ -130,6 +150,19 @@ Each layer is an `sf` object with DPA codes and the area `area_km2`:
 high-resolution layer. Use it rather than `sf::st_area()` on the WGS84 layer,
 which works on a sphere and gives areas 0.45% larger.
 
+### Explore thematic layers
+
+```r
+geoecu_capas()
+places <- geoecu_leer("localidades", provincia = "Loja")
+```
+
+The package includes 37 [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)
+places for national maps. To read health facilities, extract
+`20260709_ESTABLECIMIENTOS_MSP_CONAGE.csv` from the
+[IEDG download](https://www.iedg.gob.ec/servicios/descargas/) and pass its path
+as the `archivo` argument to `geoecu_leer("establecimientos_salud", ...)`.
+
 ### Join a table by DPA code
 
 This example uses **made-up demonstration data**. Replace `datos_demo` with
@@ -212,6 +245,44 @@ Each file is checked against a checksum when it is downloaded and the first
 time it is used in a session: an incomplete file is downloaded again.
 `geoecu_limpiar_cache()` deletes the downloaded layers.
 
+## National flood exposure workflow
+
+The workflow combines the 2024 MAG susceptibility map, the July 2026 MSP
+inventory, the 2026 MIT state road network, CONALI boundaries and MAE
+watersheds. Its outputs include national totals, summaries for each DPA
+level and **570 watershed records**, and detailed spatial layers. Local
+IGM reference layers can be supplied as inputs. [MSP and MIT inventories](https://www.iedg.gob.ec/servicios/descargas/) · [MAG susceptibility map](https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000)
+
+The **12 December 2026** run intersected high-susceptibility areas with
+**32 fixed facilities**, **8 recorded locations of mobile units** and
+**454.78 km of state roads**. It records **2,032 locations** as
+*Not applicable* and 14 locations in Galápagos outside MAG coverage.
+These are mapped exposure indicators for planning field verification.
+
+Use the official MAG ZIP to summarize susceptibility areas in R.
+Omitting filters reports the full country, including areas outside
+the source map's coverage.
+
+```r
+library(geoecu)
+
+archivo_mag <- "path/to/shp_susceptibilidad_inundaciones_2024.zip"
+areas <- geoecu_resumir_inundaciones(
+  archivo = archivo_mag,
+  provincia = "Los Ríos",
+  nivel = c("provincia", "canton", "parroquia")
+)
+subset(areas, clase == "ALTA")
+```
+
+The [national workflow script](https://github.com/f-slg/geoecu/blob/main/data-raw/19_exposicion_inundaciones_ecuador.py)
+writes the infrastructure results to
+`data-raw/build/exposicion-inundaciones-ecuador/`. Open
+`exposicion_inundaciones_ecuador.qgz` alongside
+`ecuador_exposicion_inundaciones.gpkg` in QGIS. In R, read
+`resumen_dpa.csv` with `codigo_dpa` as character text to preserve leading
+zeros. [Input data and reproduction instructions in Spanish](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
 ## Map gallery
 
 All figures are built from the CONALI open data shipped with `geoecu`; the
@@ -275,6 +346,9 @@ pobecu estimates, not official.
 | `formatear_codigo()` | pad codes with leading zeros |
 | `normalizar_nombre()` | normalise names (accents, case, spaces) |
 | `actualizar_codigo()` | convert codes from earlier DPA versions |
+| `geoecu_capas()` / `geoecu_leer()` | catalogue and read administrative and thematic layers |
+| `geoecu_cruzar_cuencas()` | intersect watersheds with DPA boundaries |
+| `geoecu_resumir_inundaciones()` | summarize flood susceptibility area by territory |
 | `reubicar_galapagos()`, `marco_galapagos()` | relocate Galápagos / draw its inset frame |
 | `geoecu_cache_dir()`, `geoecu_limpiar_cache()` | cache location / clear the cache |
 | `geoecu_usar_carpeta()` | use a local folder of GeoPackages |
@@ -337,5 +411,6 @@ and the [code of conduct](https://github.com/f-slg/geoecu/blob/main/.github/CODE
 
 ## License
 
-Code: [MIT](https://github.com/f-slg/geoecu/blob/main/LICENSE.md). Data: CONALI,
-CC BY; see [`inst/COPYRIGHTS`](https://github.com/f-slg/geoecu/blob/main/inst/COPYRIGHTS).
+The code is licensed under [MIT](https://github.com/f-slg/geoecu/blob/main/LICENSE.md).
+CONALI boundaries use CC BY. Thematic layers retain their sources' licences
+and terms. [Sources and licences](https://github.com/f-slg/geoecu/blob/main/inst/COPYRIGHTS)

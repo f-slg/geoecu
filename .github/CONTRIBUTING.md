@@ -69,7 +69,8 @@ del Estado (por ejemplo, tras la creación de un cantón o una parroquia):
    bash data-raw/01_simplificar.sh data-raw/insumos/ORGANIZACION_TERRITORIAL_PARROQUIAL.shp
    ```
 
-3. Genera los GeoPackages y el catálogo `dpa`. El script imprime la huella
+3. Genera los GeoPackages y el catálogo `dpa`. Instala `RSQLite` para
+   que el script pueda crear los índices. El script imprime la huella
    MD5 de cada GeoPackage:
 
    ```bash
@@ -88,7 +89,7 @@ del Estado (por ejemplo, tras la creación de un cantón o una parroquia):
    ```
 
 7. Actualiza la fecha de la versión de origen y los conteos en `R/datos.R`,
-   `inst/COPYRIGHTS`, `inst/CITATION`, el README, los artículos de
+   `R/capas.R`, `inst/COPYRIGHTS`, `inst/CITATION`, el README, los artículos de
    `vignettes/articles/` y las pruebas de `tests/testthat/`.
 8. Regenera la documentación y las figuras, y verifica el paquete:
 
@@ -101,6 +102,11 @@ del Estado (por ejemplo, tras la creación de un cantón o una parroquia):
 
 Los releases de datos anteriores no se borran: así las versiones anteriores
 del paquete siguen funcionando con sus datos.
+
+Para regenerar las localidades con los códigos del nuevo GeoPackage, apunta
+`GEOECU_CARPETA` a la carpeta de salida y ejecuta
+`Rscript data-raw/07_localidades.R`. El script acepta la ruta al ZIP de
+Natural Earth 5.1.2 como argumento.
 
 ## Publicar una versión en CRAN
 

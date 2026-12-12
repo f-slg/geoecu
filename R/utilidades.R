@@ -224,11 +224,12 @@ actualizar_codigo <- function(x) {
 }
 
 # Convierte nombres o códigos a códigos DPA válidos del nivel indicado.
-# `dentro` restringe la búsqueda a ciertas provincias (para cantones).
-.resolver_codigos <- function(x, nivel, dentro = NULL) {
+# `dentro` y `dentro_canton` restringen la búsqueda por los niveles superiores.
+.resolver_codigos <- function(x, nivel, dentro = NULL, dentro_canton = NULL) {
   if (is.null(x)) return(NULL)
   tabla <- .tabla_nivel(nivel)
   if (!is.null(dentro)) tabla <- tabla[tabla$dpa_provin %in% dentro, , drop = FALSE]
+  if (!is.null(dentro_canton)) tabla <- tabla[tabla$dpa_canton %in% dentro_canton, , drop = FALSE]
   cols <- .columnas_nivel(nivel)
   x <- as.character(x)
   if (any(is.na(x) | !nzchar(trimws(x)))) {
@@ -263,7 +264,8 @@ actualizar_codigo <- function(x) {
         stop("El nombre '", valor, "' corresponde a varios/as ", plural, ": ",
              paste0(opciones[[cols$codigo]], " (", opciones$provincia, ")",
                     collapse = ", "),
-             ". Usa el c\u00f3digo o filtra tambi\u00e9n por provincia.",
+             ". Usa el c\u00f3digo o filtra tambi\u00e9n por ",
+             if (nivel == "parroquia") "provincia y cant\u00f3n." else "provincia.",
              call. = FALSE)
       }
     }

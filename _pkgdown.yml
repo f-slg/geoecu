@@ -11,15 +11,17 @@ template:
     code_font: {google: "JetBrains Mono"}
 
 home:
-  title: "geoecu: mapas de provincias, cantones y parroquias del Ecuador"
+  title: "geoecu | Cartografía y análisis territorial del Ecuador"
   description: >
-    Capas geográficas de la División Político-Administrativa del Ecuador
-    como objetos sf, listas para mapear y unir con datos propios.
+    Límites del Ecuador con códigos DPA, capas de hidrografía y clima,
+    y análisis de cuencas y exposición a inundaciones en R y QGIS.
   sidebar:
     structure: [links, license, citation, authors, dev]
   links:
   - text: Organización Territorial del Estado (CONALI)
     href: https://www.datosabiertos.gob.ec/dataset/organizacion-territorial-parroquial
+  - text: Cruce nacional de exposición a inundaciones
+    href: https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional
   - text: Paquete hermano pobecu
     href: https://f-slg.github.io/pobecu/
 
@@ -53,12 +55,17 @@ navbar:
 reference:
 - title: Leer capas
   contents:
+  - geoecu_capas
   - read_dpa
 - title: Unir datos y mapear
   contents:
   - geoecu_unir
   - reubicar_galapagos
   - marco_galapagos
+- title: Cuencas e inundaciones
+  contents:
+  - geoecu_cruzar_cuencas
+  - geoecu_resumir_inundaciones
 - title: Catálogo DPA y utilidades
   contents:
   - dpa

@@ -8,6 +8,9 @@
 # Uso: Rscript data-raw/02_construir_datos.R [carpeta_salida_release]
 # -----------------------------------------------------------------------------
 library(sf)
+if (!requireNamespace("RSQLite", quietly = TRUE)) {
+  stop("Instala RSQLite para crear los índices del GeoPackage.")
+}
 
 args <- commandArgs(trailingOnly = TRUE)
 dir_release <- if (length(args)) args[[1]] else "data-raw/release"
@@ -59,6 +62,20 @@ tipo_nivel <- function(nombre, normal) {
   ifelse(grepl("ZONA EN ESTUDIO", nombre, fixed = TRUE), "zona en estudio", normal)
 }
 
+indexar_dpa <- function(archivo) {
+  conexion <- DBI::dbConnect(RSQLite::SQLite(), archivo)
+  on.exit(DBI::dbDisconnect(conexion), add = TRUE)
+  campos <- list(provincias = "dpa_provin",
+                 cantones = c("dpa_provin", "dpa_canton"),
+                 parroquias = c("dpa_provin", "dpa_canton"))
+  for (capa in names(campos)) {
+    for (campo in campos[[capa]]) {
+      DBI::dbExecute(conexion, sprintf("CREATE INDEX %s_%s ON %s (%s)",
+                                        capa, campo, capa, campo))
+    }
+  }
+}
+
 # Las áreas se calculan una sola vez, sobre la versión de alta resolución
 areas <- list()
 
@@ -94,6 +111,7 @@ for (res in c("alta", "baja")) {
     capa <- texto_utf8(st_make_valid(capas[[nm]]))
     st_write(capa, destino, layer = nm, quiet = TRUE)
   }
+  indexar_dpa(destino)
   message("Escrito: ", destino, " (md5 ", unname(tools::md5sum(destino)), ")")
 
   if (res == "baja") {
