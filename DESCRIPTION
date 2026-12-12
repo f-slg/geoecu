@@ -21,7 +21,13 @@ Description: Provides the boundaries of the provinces, cantons and parishes
     first use as 'GeoPackage' files, verified and cached locally. Includes a
     catalogue of DPA codes, a table to update codes from earlier versions,
     helpers to clean codes and place names, and tools to relocate the
-    Galapagos Islands in national maps. Documentation is in Spanish.
+    Galapagos Islands in national maps. Also includes selected populated
+    places from Natural Earth and reads health facilities from a local
+    file published by the Ministry of Public Health. Provides access to thematic
+    layers for hydrography, land cover, temperature, relative humidity,
+    precipitation and flood susceptibility, with tools to summarize watershed
+    and susceptibility areas at national, provincial, cantonal and parish
+    levels. Documentation is in Spanish.
 License: MIT + file LICENSE
 Copyright: see file inst/COPYRIGHTS
 URL: https://f-slg.github.io/geoecu/, https://github.com/f-slg/geoecu
@@ -38,6 +44,7 @@ Suggests:
     ggplot2,
     patchwork,
     scales,
+    terra,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Config/Needs/website: rmarkdown, knitr, patchwork, scales

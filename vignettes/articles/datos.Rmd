@@ -235,6 +235,354 @@ En la versión 0.4.1 (release de datos `datos-v0.3.0`) solo cambia
 [Superficie](#superficie)). Las geometrías y los códigos son los mismos que
 en `datos-v0.2.0`.
 
+## Capas temáticas y fuentes complementarias
+
+`geoecu_capas()` indica qué capas vienen incluidas, cuáles se descargan y
+cuáles requieren un archivo local. Las localidades de Natural Earth
+(Populated Places Simple 5.1.2) son una selección para mapas nacionales.
+El lector del MSP utiliza los códigos que vienen en el CSV de la IEDG.
+
+| Paquete o fuente | Qué aporta | Licencia o condición |
+|---|---|---|
+| [rnaturalearth](https://cran.r-project.org/package=rnaturalearth) | Cartografía base y capas de referencia a escalas pequeñas | [Datos Natural Earth de dominio público](https://www.naturalearthdata.com/about/terms-of-use/) |
+| [osmextract](https://cran.r-project.org/package=osmextract) y [osmdata](https://cran.r-project.org/package=osmdata) | Vías, edificios, ríos y puntos de interés de OpenStreetMap. [Geofabrik publica un extracto de Ecuador](https://download.geofabrik.de/south-america/ecuador.html). | [ODbL con atribución y condiciones para bases adaptadas](https://www.openstreetmap.org/copyright) |
+| [geobounds](https://cran.r-project.org/package=geobounds) | Límites internacionales comparables. En Ecuador, el catálogo abierto ofrece ADM0–ADM2. | [CC0 en ADM0/ADM1 y CC BY 3.0 IGO en ADM2](https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU) |
+| [geodata](https://cran.r-project.org/package=geodata) | Rásteres de cobertura del suelo, clima y elevación. La licencia depende de cada producto. | [Las fracciones de cobertura derivadas de ESA WorldCover son CC BY 4.0](https://cran.r-project.org/web/packages/geodata/refman/geodata.html) |
+
+Las condiciones de [GADM](https://www.gadm.org/license.html) exigen
+autorización para la redistribución y el uso comercial. Para sectores o
+manzanas del Censo 2022, el INEC facilita [descargas](https://www.ecuadorencifras.gob.ec/documentos/web-inec/Geografia_Estadistica/Micrositio_geoportal/descargas.html)
+sujetas a su [política de uso y distribución](https://www.ecuadorencifras.gob.ec/documentos/web-inec/Geografia_Estadistica/Micrositio_geoportal/assets/acuerdousopoliticasmgn.pdf).
+
+Las capas de referencia se leen con `geoecu_leer("limite_naturalearth")`,
+`"adm0_geoboundaries"`, `"adm1_geoboundaries"` o `"adm2_geoboundaries"`.
+Para OSM están disponibles `"vias_osm"`, `"rios_osm"`, `"edificios_osm"` y
+`"puntos_interes_osm"`. Comparten una descarga de Ecuador de Geofabrik
+(aproximadamente 120 MB). Para reutilizar un extracto histórico, usa
+`archivo = "ruta/ecuador.osm.pbf"`. Atribuye a OpenStreetMap y sus
+colaboradores al publicar mapas.
+
+### Cobertura de las capas, recorte y actualización
+
+```{r catalogo-cobertura, eval=FALSE}
+catalogo <- geoecu_capas()
+catalogo[catalogo$capa %in% c("rios_osm", "cuencas_mae_n5", "precipitacion_chirps"),
+         c("capa", "cobertura", "detalle_espacial", "fecha_datos",
+           "licencia", "actualizacion", "fecha_cache")]
+```
+
+El catálogo describe el alcance de la fuente y el detalle de cada capa.
+Por ejemplo, el inventario hidrológico del INAMHI de 2017 es continental
+y el meteorológico incluye Galápagos. Las unidades de nivel 5 del MAE
+representan Galápagos en una sola unidad hidrográfica. Los metadatos de
+cobertura no hacen una auditoría de completitud por parroquia.
+
+`recortar = TRUE` corta geometrías temáticas con los límites CONALI de
+resolución alta. El recorte usa Ecuador si omites los filtros. Puedes
+seleccionar varios territorios y cortar una sola vez contra su unión.
+Los atributos originales conservan sus valores, incluidas las áreas o
+longitudes de la fuente. Para medir el recorte, calcula las métricas
+sobre la geometría resultante en un CRS adecuado al lugar.
+
+```{r recortar-rios, eval=FALSE}
+rios <- geoecu_leer("rios_osm", parroquia = 120350, recortar = TRUE, crs = 32717)
+km_de_rio <- sum(as.numeric(sf::st_length(rios))) / 1000
+```
+
+Para renovar OpenStreetMap, la consulta a la réplica del MAE o las
+climatologías de NASA POWER, usa `actualizar = TRUE`. Con CHIRPS la
+actualización se aplica a la fecha y modalidad indicadas. Las capas
+versionadas siguen la edición registrada por geoecu, y los archivos
+locales se gestionan desde su carpeta o con `archivo`.
+
+### Estaciones y cuencas de Ecuador
+
+El [inventario geográfico del INAMHI](https://www.inamhi.gob.ec/geoinformacion-hidrometeorologica/)
+tiene cuatro capas de 2017. Los nombres en el catálogo son
+`estaciones_hidrologicas_automaticas_inamhi`,
+`estaciones_hidrologicas_convencionales_inamhi`,
+`estaciones_meteorologicas_automaticas_inamhi` y
+`estaciones_meteorologicas_convencionales_inamhi`. La columna
+`codigo_estacion` conserva el identificador de la fuente. Para verificar
+operación, observa el [visor del INAMHI](https://inamhi.gob.ec/visor/).
+Consulta sus [anuarios](https://servicios.inamhi.gob.ec/Anuarios-/)
+y [curvas de descarga](https://servicios.inamhi.gob.ec/curvas-de-descarga/)
+para series observadas y calibración.
+
+`cuencas_mae_n5` consulta una réplica pública en ArcGIS de las unidades
+hidrográficas de nivel 5 del Ministerio del Ambiente y Energía, con corte
+de noviembre de 2022. Cada unidad conserva su geometría completa y el
+código de drenaje `codigo_pfafstetter`. Para delimitar el área aportante
+a una estación concreta, usa su punto de control y la topología del
+drenaje. Cita al Ministerio en mapas y análisis según
+[las condiciones publicadas con el servicio](https://www.arcgis.com/home/item.html?id=5c24bfc422e84d1aacc8c988a0a768b6).
+
+```r
+# Consultas que descargan datos públicos
+# estaciones <- geoecu_leer("estaciones_hidrologicas_automaticas_inamhi")
+# cuencas <- geoecu_leer("cuencas_mae_n5", provincia = "Los Ríos")
+```
+
+### Susceptibilidad a inundaciones
+
+El [mapa del MAG de 2024](https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000)
+cubre Ecuador continental a escala 1:25.000. La ficha de datos indica
+condiciones de uso no comercial. Descarga el
+[ZIP oficial](http://geoportal.agricultura.gob.ec/descargar/zip/shp_susceptibilidad_inundaciones_2024.zip)
+y pasa su ruta como archivo local. Para consultas repetidas puedes
+extraerlo una vez y pasar el archivo SHP conservando sus componentes en
+la misma carpeta, o trabajar con una copia GeoPackage.
+
+```{r amenaza-inundaciones, eval=FALSE}
+archivo <- "ruta/al/shp_susceptibilidad_inundaciones_2024.zip"
+amenaza <- geoecu_leer("susceptibilidad_inundaciones", archivo = archivo,
+                       parroquia = 120350, recortar = TRUE)
+tabla <- geoecu_resumir_inundaciones(archivo, provincia = "Los Ríos",
+                                    nivel = c("provincia", "canton", "parroquia"))
+```
+
+La salida conserva las clases originales y calcula por separado la
+superficie sin cobertura del mapa. Galápagos queda en esa categoría.
+El porcentaje usa como denominador el área del territorio seleccionado.
+Puedes omitir los filtros para generar el resumen nacional y su
+desagregación. El script `data-raw/17_inundaciones_h0371.R` genera un
+GeoPackage y un resumen sobre la cuenca preliminar de H0371.
+
+### Clima y crecidas
+
+| Capa | Variable | Alcance |
+|---|---|---|
+| `clima_power` | Temperatura media mensual cerca de la superficie, °C | Climatología regional de [NASA POWER](https://power.larc.nasa.gov/docs/services/api/temporal/climatology/), con el período informado en el objeto |
+| `humedad_aire_power` | Humedad relativa del aire a 2 m, % | Misma climatología. Para el estado previo del suelo, busca una medición de [humedad del suelo](https://nsidc.org/data/smap/data). |
+| `precipitacion_chirps` | Lluvia diaria estimada, mm, en una malla de 0,05° | [CHIRPS v3 sat](https://www.chc.ucsb.edu/data/chirps3). El modo preliminar permite consultar fechas recientes conforme se publiquen. |
+| `cobertura_worldcover` | Clase de cobertura del suelo | [ESA WorldCover, 2021](https://esa-worldcover.org/en/data-access). El modo bajo remuestrea a cerca de 100 m. El modo alto utiliza 10 m. |
+
+```r
+library(geoecu)
+# Consultas que descargan datos públicos
+# rios <- geoecu_leer("rios_osm", provincia = "Esmeraldas")
+# lluvia <- geoecu_leer("precipitacion_chirps", provincia = "Esmeraldas",
+#                       fecha = "2026-12-05", preliminar = TRUE)
+# humedad <- geoecu_leer("humedad_aire_power", provincia = "Esmeraldas")
+# suelo <- geoecu_leer("cobertura_worldcover", provincia = "Esmeraldas")
+```
+
+Para estudiar cuánto sube un río, delimita primero la cuenca aguas arriba
+de una estación. Un modelo lluvia–escorrentía como [HEC-HMS](https://www.hec.usace.army.mil/software/hec-hms/features.aspx)
+estima el caudal a lo largo del tiempo a partir de la lluvia, las
+condiciones iniciales y las propiedades de la cuenca. Calibra y valida el
+modelo con eventos y caudales medidos. Con una
+[curva de descarga vigente del INAMHI](https://servicios.inamhi.gob.ec/curvas-de-descarga/)
+puedes estimar niveles en la estación dentro de su rango validado. Para
+estimar profundidad y extensión de inundación, usa un modelo hidráulico
+con terreno y geometría del cauce, como [HEC-RAS](https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_6.0%202DModelingUsersManual.pdf).
+
+Los ríos de OSM dan contexto cartográfico. Para crecidas rápidas, usa
+lluvia subdiaria de estaciones, radar o productos satelitales apropiados.
+Los valores diarios de CHIRPS se desagregan desde acumulados de cinco
+días. Para decisiones de seguridad, usa las
+[advertencias oficiales del INAMHI](https://servicios.inamhi.gob.ec/fenomeno-el-nino/).
+
+### Alcance territorial
+
+Los límites CONALI incluyen las 24 provincias. El extracto ecuatoriano de
+[Geofabrik](https://download.geofabrik.de/south-america/ecuador.html) abarca el
+continente y Galápagos. [WorldCover](https://esa-worldcover.org/en/data-access),
+[CHIRPS](https://www.chc.ucsb.edu/data/chirps3) y
+[NASA POWER](https://power.larc.nasa.gov/docs/services/api/temporal/climatology/)
+permiten consultas en ambas regiones. La malla y el tipo de producto
+determinan el detalle útil para un territorio y un período.
+
+La serie histórica de cobertura MAE del
+[Sistema Nacional de Monitoreo de Bosques](https://snmb.ambiente.gob.ec/snmb/?page_id=713)
+cubre Ecuador continental. Los archivos locales de ríos, vías, curvas de
+nivel y poblados usados en H0371 tienen registros en las 23 provincias
+continentales. Los establecimientos MSP de 2022 y distritos de 2018
+tienen registros en las 24 provincias. La presencia en una provincia
+indica que hay geometrías disponibles y la completitud requiere una
+evaluación por tema.
+
+Para elegir la escala se pueden usar los límites de CONALI y filtrar
+las capas temáticas con el mismo catálogo DPA.
+
+```{r alcance-dpa, eval=FALSE}
+library(geoecu)
+ecuador <- geoecu_leer("pais")
+provincia <- geoecu_leer("provincias", provincia = "Los Ríos")
+canton <- geoecu_leer("cantones", canton = "Montalvo")
+parroquia <- geoecu_leer("parroquias", parroquia = 120350)
+rios <- geoecu_leer("rios_osm", parroquia = 120350)
+```
+
+Con `geoecu_cruzar_cuencas()` se mide la intersección entre una capa
+hidrográfica y los cuatro niveles. La salida sirve para enlazar indicadores
+por código DPA. La superficie de intersección describe el área de la cuenca
+en cada territorio. La estimación de área inundable requiere un modelo
+hidráulico del evento.
+
+```{r cruce-cuencas-dpa, eval=FALSE}
+cuencas <- geoecu_leer("cuencas_mae_n5")
+# El FID distingue registros de una misma unidad con código Pfafstetter repetido.
+cruce <- geoecu_cruzar_cuencas(cuencas, codigo = "FID")
+```
+
+El script `data-raw/16_cruce_dpa.R` genera las tablas
+`cuencas_mae_n5_cruce_dpa.csv` y `h0371_cruce_dpa.csv`.
+Para H0371 se cruzan 1.206,3 km² con 2 provincias, 5 cantones y 13
+parroquias, incluidos Bolívar y Los Ríos.
+
+### Piloto histórico en San Pablo en Palmar (H0371) {#piloto-h0371}
+
+El [Anuario Hidrológico 2014–2016 del INAMHI](https://servicios.inamhi.gob.ec/wp-content/uploads/2023/07/Ah2014-2016-EHA.pdf)
+publica nivel diario (páginas PDF 195–197) y caudal medio diario
+(páginas PDF 201–203). Se recuperaron 630 días con ambos datos.
+La extracción verifica los extremos mensuales contra el original. Para
+revisar las marcas gráficas de calidad, como los valores reconstituidos o
+dudosos, consulta las tablas del PDF.
+
+Se reconstruyó una cuenca preliminar con las direcciones de drenaje
+[HydroSHEDS a 15 segundos de arco](https://www.hydrosheds.org/hydrosheds-core-downloads).
+Entre las celdas a 2 km de la estación se eligió la que más se acerca al
+área publicada por el INAMHI. La salida elegida está a 1,87 km del punto
+de la estación y el área resultante es de 1.206,3 km², frente a los
+1.185,5 km² publicados. El área oficial orientó esa elección.
+
+La lluvia de [CHIRPS v3 por pentadas](https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/global/cogs/)
+se promedió espacialmente sobre la cuenca. El reservorio lineal se ajustó
+con febrero–diciembre de 2015, tras usar enero como arranque. La evaluación
+usó 29 pentadas completas de 2016. El RMSE fue de 45,6 m³/s para el
+reservorio y de 44,0 m³/s al repetir el caudal de la pentada anterior.
+El pico medio publicado fue de 257,8 m³/s en la pentada del 6 de marzo.
+El prototipo lo situó en la pentada del 11 de marzo, con 233,8 m³/s.
+Al aumentar 20 % la lluvia en cada pentada de evaluación, el pico
+simulado subió a 280,3 m³/s. Es un ejercicio retrospectivo de sensibilidad
+a escala de pentadas.
+
+Los scripts se ejecutan desde la raíz del repositorio. Los insumos y las
+salidas quedan en carpetas locales ignoradas por git.
+
+```sh
+Rscript data-raw/08_piloto_h0371.R
+Rscript data-raw/09_lluvia_h0371.R
+Rscript data-raw/10_simular_h0371.R
+Rscript data-raw/11_cobertura_h0371.R
+Rscript data-raw/12_capas_h0371.R
+Rscript data-raw/13_superficie_h0371.R
+python3 data-raw/14_nivel_horario_h0371.py
+python3 data-raw/14_nivel_horario_h0371.py --lluvia
+```
+
+Las salidas incluyen las series CSV, la cuenca GeoPackage, las métricas,
+el gráfico y el GeoTIFF de [WorldCover 2021](https://esa-worldcover.org/en/data-access).
+El script de capas consulta por extensión la cobertura vectorial de 2014 y
+2016 a escala 1:100.000 del [Sistema Nacional de Monitoreo de Bosques](https://snmb.ambiente.gob.ec/snmb/?page_id=713)
+en el servicio WFS del MAE, puerto 8080. Guarda el GeoPackage
+`h0371_cobertura_mae.gpkg` y el CSV de superficies por clase y subclase.
+Ambos mapas cubren la cuenca preliminar. La desagregación agropecuaria
+es distinta entre años, por lo que las superficies por subclase requieren
+revisar la equivalencia de las leyendas antes de interpretar cambios.
+Las coberturas se usan como referencia cartográfica del piloto. El
+reservorio se ajustó con lluvia y caudal.
+
+Para preparar `h0371_contexto_local.gpkg`, pasa las rutas de las dos
+carpetas de insumos locales a `12_capas_h0371.R` en este orden, `CAPAS` y
+`10_GIS`. El recorte incluye ríos, vías, curvas de nivel y poblados del IGM,
+además de establecimientos MSP de 2022 y distritos de 2018. Los archivos
+de origen y las salidas se mantienen en el entorno local.
+
+`13_superficie_h0371.R` descarga el mosaico en la extensión de la
+cuenca y produce `h0371_superficie_copernicus_glo30.tif`. El producto
+[Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) da
+elevaciones de superficie a un segundo de arco con alturas referidas a
+EGM2008. Sirve para revisar el relieve y el drenaje. La modelación
+hidráulica del tramo requiere cotas del terreno y del fondo del cauce,
+estructuras y crecidas observadas para validación.
+
+El [visor horario del INAMHI](https://inamhi.gob.ec/visor/) publica
+nivel del agua para H0371. El script 14 guarda la ventana reciente
+que ofrece el visor en un CSV con horas UTC. El 11 de diciembre de 2026
+se recuperaron 720 valores horarios dentro de una ventana de 765 horas.
+La serie se conserva con sus huecos. La lluvia de la cuenca y el caudal
+observado de los mismos eventos siguen siendo insumos para validar el modelo.
+
+La última curva de H0371 que figura en el
+[catálogo público del INAMHI](https://servicios.inamhi.gob.ec/curvas-de-descarga/)
+es válida del 8 de agosto de 2002 al 3 de julio de 2024, para niveles
+entre −0,25 y 6,86 m. El episodio descrito en el
+[boletín del ERFEN de diciembre de 2026](https://www.inocar.mil.ec/boletin/ERFEN/erfen_20261208.pdf)
+requiere confirmar con el INAMHI una curva que cubra ese período y
+reunir registros subdiarios de nivel, caudal y lluvia.
+
+### Dos episodios observados de 2026
+
+`Rscript data-raw/15_eventos_h0371.R` reproduce los recortes del 14 al 20
+de noviembre y del 3 al 9 de diciembre a partir de las capturas del visor
+del 10 y 11 de diciembre de 2026. Genera dos CSV, con detalle horario y
+resumen diario, y una figura. Conserva las horas sin observación.
+
+Los boletines ERFEN dan dos caudales medios diarios para H0371,
+[248,9 m³/s al 17 de noviembre](https://www.inocar.mil.ec/boletin/ERFEN/erfen_20261119.pdf#page=4)
+y [233,6 m³/s al 6 de diciembre](https://www.inocar.mil.ec/boletin/ERFEN/erfen_20261208.pdf#page=4).
+El nivel máximo entre los promedios horarios disponibles fue de 6,08 m
+y 5,66 m, respectivamente. Se cruzan por fecha como referencias de
+distinta resolución temporal.
+
+El visor ofreció lluvia horaria de M0391 y M1107, a 11,7 y 13,7 km del
+límite de la cuenca preliminar. M0391 presentó días incompletos en ambas
+ventanas. Se suma lluvia por día local cuando hay 24 horas registradas.
+La precipitación preliminar CHIRPS se promedia sobre la cuenca ponderando
+las áreas de intersección y se conserva la fecha del producto. Para
+validar los picos faltan series de lluvia subdiaria dentro de la cuenca
+y caudal continuo para los mismos eventos.
+
+### Exposición nacional de servicios de salud y vías a inundaciones {#exposicion-nacional}
+
+El [flujo reproducible de geoecu](https://github.com/f-slg/geoecu/blob/main/data-raw/19_exposicion_inundaciones_ecuador.py)
+lleva el cruce del piloto H0371 a los cuatro niveles DPA y a las unidades
+hidrográficas de nivel 5. Usa los inventarios MSP de julio de 2026 y MIT de
+2026 de la [IEDG](https://www.iedg.gob.ec/servicios/descargas/), el mapa MAG de
+2024 y los límites CONALI en alta resolución. Registra el unicódigo MSP, el
+identificador original del tramo y el FID de la cuenca. Algunas geometrías
+comparten un código Pfafstetter, que se conserva como una columna adicional.
+
+Usa el shapefile original del MAG, los shapefiles del MSP y MIT y el CSV
+MSP de la IEDG, el GeoPackage CONALI en alta resolución y el GeoJSON del MAE.
+La opción `--help` muestra las rutas predeterminadas. El script requiere Python
+con GDAL y GEOS. Desde el repositorio, genera primero el resumen de superficies
+si aún falta y ejecuta el cruce con las rutas locales. Los argumentos
+`--poblados-igm` y `--vias-igm` aceptan las capas de referencia del IGM.
+
+```sh
+Rscript -e 'pkgload::load_all(quiet = TRUE); geoecu_usar_carpeta("data-raw/release"); write.csv(geoecu_resumir_inundaciones(archivo = "data-raw/insumos/shp_susceptibilidad_inundaciones_2024.zip"), "data-raw/build/mag_inundaciones_2024_resumen_dpa.csv", row.names = FALSE)'
+python3 data-raw/19_exposicion_inundaciones_ecuador.py
+# En Linux, con los bindings Python de QGIS instalados:
+QT_QPA_PLATFORM=offscreen /usr/bin/python3 data-raw/20_proyecto_qgis.py
+```
+
+Abre `data-raw/build/exposicion-inundaciones-ecuador/exposicion_inundaciones_ecuador.qgz`.
+Conserva el proyecto y el GeoPackage en la misma carpeta para moverlos juntos.
+El proyecto incluye vistas guardadas de Ecuador, el continente y Galápagos.
+
+El GeoPackage tiene capas de provincia, cantón, parroquia y cuenca con sus
+indicadores, los puntos MSP, la clase alta del MAG y los tramos recortados.
+En R se puede leer `resumen_dpa.csv` con
+`read.csv(archivo, colClasses = c(codigo_dpa = "character"))` para conservar
+los ceros iniciales de los códigos.
+
+- La asignación territorial utiliza la geometría del punto y conserva el DPA
+  informado por el MSP para contrastarlo. Se distinguen las ubicaciones de
+  unidades móviles de los establecimientos fijos.
+- `msp_no_aplicable` cuenta ubicaciones donde el MAG marca «No aplicable».
+  `msp_sin_cobertura` cuenta ubicaciones fuera del mapa. En Galápagos el MAG
+  carece de cobertura y la superficie alta y los kilómetros altos quedan sin valor.
+- Los kilómetros se miden en UTM 17S y se calculan por tramo fuente.
+  Al repartir el mismo tramo, los códigos CONALI y los FID hidrográficos se
+  procesan en orden ascendente para contar una sola vez las porciones en
+  límites compartidos. Las longitudes del MIT y del IGM se interpretan por
+  separado por la coincidencia entre sus redes. El IGM aporta referencia histórica.
+- Las intersecciones sirven para planificación territorial. La susceptibilidad
+  cartográfica por sí sola no determina inundación actual ni transitabilidad vial.
+
 ## Actualizaciones
 
 El CONALI actualiza la OTE cuando se crean cantones o parroquias por ley u

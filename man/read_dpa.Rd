@@ -27,7 +27,8 @@ read_parroquias(
   tipo = NULL,
   resolucion = c("baja", "alta"),
   crs = 4326,
-  area = NULL
+  area = NULL,
+  parroquia = NULL
 )
 }
 \arguments{
@@ -55,6 +56,9 @@ código o indica también \code{provincia}.}
 
 \item{area}{Obsoleto. Usa \code{tipo}. \code{"rural"} equivale a
 \code{tipo = "rural"} y \code{"urbana"} a \code{tipo = "cabecera"}.}
+
+\item{parroquia}{Parroquias a incluir por nombre o código DPA. Puedes
+indicar el cantón para desambiguar nombres repetidos.}
 }
 \value{
 Un objeto \code{sf} de polígonos con las columnas:

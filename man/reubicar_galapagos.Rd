@@ -4,19 +4,24 @@
 \alias{reubicar_galapagos}
 \title{Reubicar Galápagos junto al continente para mapas nacionales}
 \usage{
-reubicar_galapagos(x, separacion = 0.06)
+reubicar_galapagos(x, separacion = 0.06, referencia = NULL)
 }
 \arguments{
-\item{x}{Objeto \code{sf} de geoecu con la columna \code{dpa_provin} y polígonos del
-continente y de Galápagos. Se recomienda un sistema proyectado, como UTM
-17S (\code{crs = 32717}).}
+\item{x}{Objeto \code{sf} con la columna \code{dpa_provin}. Se recomienda un sistema
+proyectado, como UTM 17S (\code{crs = 32717}). Para alinear una capa que solo
+contiene entidades de Galápagos, proporciona una referencia nacional.}
 
 \item{separacion}{Separación entre Galápagos y el continente, como
 proporción del ancho del Ecuador continental. Por defecto \code{0.06}.}
+
+\item{referencia}{Capa \code{sf} nacional con \code{dpa_provin}, en el mismo CRS que
+\code{x} y en su posición original. Define el desplazamiento común para
+polígonos, puntos o líneas. Por defecto se usa la extensión de \code{x}.}
 }
 \value{
 El mismo objeto \code{sf}, con Galápagos trasladado. Si \code{x} no contiene
-Galápagos o no contiene el continente, se devuelve sin cambios.
+Galápagos, o si falta el continente y no se indica una referencia, se
+devuelve sin cambios. Las filas sin código provincial conservan su posición.
 }
 \description{
 Traslada las islas Galápagos (provincia \code{"20"}) a la esquina superior
@@ -29,7 +34,8 @@ capa de geoecu (provincias, cantones o parroquias) y con capas unidas con
 El traslado es \strong{solo para visualizar}: no uses el resultado para medir
 áreas o distancias de Galápagos. Si reubicas varias capas para superponerlas
 (por ejemplo, parroquias y límites provinciales), todas quedan alineadas
-porque comparten la misma geometría de origen.
+porque comparten la misma geometría de origen. Para superponer capas
+temáticas, usa una misma \code{referencia} en todas las llamadas.
 }
 \examples{
 \dontshow{if (geoecu_datos_disponibles() && requireNamespace("ggplot2", quietly = TRUE)) withAutoprint(\{ # examplesIf}

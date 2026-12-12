@@ -21,6 +21,8 @@
 #' @param canton Cantones a incluir, por nombre o código. Si un nombre se
 #'   repite en varias provincias (por ejemplo, Bolívar u Olmedo), usa el
 #'   código o indica también `provincia`.
+#' @param parroquia Parroquias a incluir por nombre o código DPA. Puedes
+#'   indicar el cantón para desambiguar nombres repetidos.
 #' @param tipo Solo para parroquias: `"cabecera"` (cabeceras cantonales),
 #'   `"rural"` (parroquias rurales), `"zona"` (zonas en estudio) o `NULL`
 #'   (todas). Se pueden combinar, por ejemplo `c("cabecera", "rural")`.
@@ -67,9 +69,7 @@ NULL
 read_provincias <- function(provincia = NULL, resolucion = c("baja", "alta"),
                             crs = 4326) {
   resolucion <- match.arg(resolucion)
-  cod_prov <- .resolver_codigos(provincia, "provincia")
-  x <- .leer_capa("provincias", resolucion)
-  if (!is.null(cod_prov)) x <- x[x$dpa_provin %in% cod_prov, ]
+  x <- .leer_capa("provincias", resolucion, .filtros_dpa(provincia))
   .finalizar(x, crs)
 }
 
@@ -78,11 +78,7 @@ read_provincias <- function(provincia = NULL, resolucion = c("baja", "alta"),
 read_cantones <- function(provincia = NULL, canton = NULL,
                           resolucion = c("baja", "alta"), crs = 4326) {
   resolucion <- match.arg(resolucion)
-  cod_prov <- .resolver_codigos(provincia, "provincia")
-  cod_cant <- .resolver_codigos(canton, "canton", dentro = cod_prov)
-  x <- .leer_capa("cantones", resolucion)
-  if (!is.null(cod_prov)) x <- x[x$dpa_provin %in% cod_prov, ]
-  if (!is.null(cod_cant)) x <- x[x$dpa_canton %in% cod_cant, ]
+  x <- .leer_capa("cantones", resolucion, .filtros_dpa(provincia, canton))
   .finalizar(x, crs)
 }
 
@@ -90,15 +86,11 @@ read_cantones <- function(provincia = NULL, canton = NULL,
 #' @export
 read_parroquias <- function(provincia = NULL, canton = NULL, tipo = NULL,
                             resolucion = c("baja", "alta"), crs = 4326,
-                            area = NULL) {
+                            area = NULL, parroquia = NULL) {
   resolucion <- match.arg(resolucion)
   tipo <- .resolver_tipo(tipo, area)
-  cod_prov <- .resolver_codigos(provincia, "provincia")
-  cod_cant <- .resolver_codigos(canton, "canton", dentro = cod_prov)
-  x <- .leer_capa("parroquias", resolucion)
-  if (!is.null(cod_prov)) x <- x[x$dpa_provin %in% cod_prov, ]
-  if (!is.null(cod_cant)) x <- x[x$dpa_canton %in% cod_cant, ]
-  if (!is.null(tipo))     x <- x[x$tipo %in% tipo, ]
+  filtros <- c(.filtros_dpa(provincia, canton, parroquia), list(tipo = tipo))
+  x <- .leer_capa("parroquias", resolucion, filtros)
   .finalizar(x, crs)
 }
 
@@ -197,9 +189,42 @@ geoecu_unir <- function(datos, codigo, nivel = c("canton", "provincia", "parroqu
   unname(valores[tipo])
 }
 
-.leer_capa <- function(capa, resolucion) {
-  ruta <- .ruta_datos(resolucion)
-  sf::st_read(ruta, layer = capa, quiet = TRUE, stringsAsFactors = FALSE)
+.filtros_dpa <- function(provincia, canton = NULL, parroquia = NULL) {
+  cod_prov <- .resolver_codigos(provincia, "provincia")
+  cod_cant <- .resolver_codigos(canton, "canton", dentro = cod_prov)
+  cod_parr <- .resolver_codigos(parroquia, "parroquia", dentro = cod_prov,
+                                dentro_canton = cod_cant)
+  Filter(Negate(is.null), list(dpa_provin = cod_prov, dpa_canton = cod_cant,
+                              dpa_parroq = cod_parr))
+}
+
+.leer_capa <- function(capa, resolucion, filtros) {
+  .leer_geopackage(.ruta_datos(resolucion), capa, filtros)
+}
+
+.leer_geopackage <- function(ruta, capa, filtros = list()) {
+  filtros <- Filter(Negate(is.null), filtros)
+  if (length(filtros) && all(lengths(filtros) > 0L)) {
+    condiciones <- vapply(names(filtros), function(campo) {
+      valores <- paste0("'", gsub("'", "''", filtros[[campo]], fixed = TRUE), "'")
+      paste0('"', campo, '" IN (', paste(valores, collapse = ", "), ")")
+    }, character(1))
+    # El ROWID es la clave entera de la tabla de atributos del GeoPackage.
+    # El orden se mantiene incluso al usar un índice para los filtros.
+    consulta <- paste0('SELECT * FROM "', capa, '" WHERE ',
+                       paste(condiciones, collapse = " AND "), " ORDER BY _rowid_")
+    x <- sf::st_read(ruta, query = consulta, quiet = TRUE, stringsAsFactors = FALSE)
+    if (nrow(x) && !is.na(sf::st_crs(x))) return(x)
+  }
+
+  # Una consulta vacía puede perder el tipo de geometría o el CRS del layer.
+  x <- sf::st_read(ruta, layer = capa, quiet = TRUE, stringsAsFactors = FALSE)
+  .filtrar_atributos(x, filtros)
+}
+
+.filtrar_atributos <- function(x, filtros) {
+  for (campo in names(filtros)) x <- x[x[[campo]] %in% filtros[[campo]], ]
+  x
 }
 
 .finalizar <- function(x, crs) {
