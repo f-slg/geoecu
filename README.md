@@ -481,8 +481,8 @@ Rscript data-raw/21_figuras_tematicas.R referencias h0371-exposicion --salida=mi
 
 `figuras_tematicas()` genera las diez figuras y `--listar` muestra sus
 identificadores en la terminal. Para las figuras administrativas,
-`Rscript data-raw/03_figuras_readme.R` genera las seis composiciones y
-la lámina general de niveles. La reproducción exacta del PNG depende
+`Rscript data-raw/03_figuras_readme.R --salida=mis_mapas` genera las seis
+composiciones y la lámina general de niveles en la misma carpeta. La reproducción exacta del PNG depende
 también de la edición del insumo, las versiones de R y sus bibliotecas
 gráficas, y las fuentes del sistema. El extracto OSM puede cambiar entre
 descargas. Conserva la copia usada si necesitas regenerar ese mapa.

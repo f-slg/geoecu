@@ -6,13 +6,19 @@
 # del INEC que distribuye pobecu; nada simulado.
 #
 # Requisitos: geoecu, ggplot2, patchwork, pobecu
-# Uso:        Rscript data-raw/03_figuras_readme.R
+# Uso:        Rscript data-raw/03_figuras_readme.R [--salida=carpeta]
 # -----------------------------------------------------------------------------
 library(geoecu)
 library(ggplot2)
 library(patchwork)
 
-dir_fig <- "man/figures"
+argumentos <- if (sys.nframe() == 0L) commandArgs(trailingOnly = TRUE) else character()
+if (length(argumentos) > 1L ||
+    any(!startsWith(argumentos, "--salida=") | argumentos == "--salida=")) {
+  stop("Usa --salida=carpeta para elegir el directorio de destino.", call. = FALSE)
+}
+dir_fig <- if (length(argumentos)) sub("^--salida=", "", argumentos) else "man/figures"
+dir.create(dir_fig, recursive = TRUE, showWarnings = FALSE)
 
 azul   <- "#0F2233"
 dorado <- "#F2B705"
