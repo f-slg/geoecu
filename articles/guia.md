@@ -18,6 +18,7 @@ sus códigos oficiales, listas para mapear y para unir con tus tablas:
 
 | Nivel | Función | Unidades |
 |----|----|----|
+| Nacional | `geoecu_leer("pais")` | Continente, Galápagos y zonas en estudio |
 | Provincia | [`read_provincias()`](https://f-slg.github.io/geoecu/reference/read_dpa.md) | 24 provincias y 1 zona en estudio |
 | Cantón | [`read_cantones()`](https://f-slg.github.io/geoecu/reference/read_dpa.md) | 223 cantones y 2 zonas en estudio |
 | Parroquia | [`read_parroquias()`](https://f-slg.github.io/geoecu/reference/read_dpa.md) | 1048 parroquias (223 cabeceras cantonales y 825 rurales) y 3 zonas en estudio |
@@ -31,6 +32,14 @@ procesamiento](https://f-slg.github.io/geoecu/articles/datos.md).
 Los tres niveles **encajan exactamente**: cada cantón es la unión de sus
 parroquias y cada provincia la unión de sus cantones. Por eso puedes
 superponer capas sin huecos ni traslapes.
+
+El catálogo
+[`geoecu_capas()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
+también reúne hidrografía, estaciones, clima, cobertura del suelo y
+susceptibilidad a inundaciones. La guía de datos explica cómo calcular
+superficies por DPA y preparar los resultados para QGIS. [Cruce nacional
+de
+exposición](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
 
 ## 2. Instalación y primera descarga
 

@@ -82,7 +82,7 @@
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">bash</span> data-raw/01_simplificar.sh data-raw/insumos/ORGANIZACION_TERRITORIAL_PARROQUIAL.shp</span></code></pre></div>
 </li>
 <li>
-<p>Genera los GeoPackages y el catálogo <code>dpa</code>. El script imprime la huella MD5 de cada GeoPackage:</p>
+<p>Genera los GeoPackages y el catálogo <code>dpa</code>. Instala <code>RSQLite</code> para que el script pueda crear los índices. El script imprime la huella MD5 de cada GeoPackage:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="ex">Rscript</span> data-raw/02_construir_datos.R</span></code></pre></div>
 </li>
 <li><p>Si cambian los códigos, actualiza <code>dpa_equivalencias</code> con <code>data-raw/04_equivalencias.R</code> (compara con la versión anterior de los datos, que debes copiar en <code>data-raw/insumos/</code>).</p></li>
@@ -91,7 +91,7 @@
 <p>Publica el release de datos con esa etiqueta y los dos GeoPackages:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">gh</span> release create datos-v0.3.0 data-raw/release/geoecu_dpa_baja.gpkg data-raw/release/geoecu_dpa_alta.gpkg <span class="at">--title</span> <span class="st">"Datos geoecu 0.3.0"</span></span></code></pre></div>
 </li>
-<li><p>Actualiza la fecha de la versión de origen y los conteos en <code>R/datos.R</code>, <code>inst/COPYRIGHTS</code>, <code>inst/CITATION</code>, el README, los artículos de <code>vignettes/articles/</code> y las pruebas de <code>tests/testthat/</code>.</p></li>
+<li><p>Actualiza la fecha de la versión de origen y los conteos en <code>R/datos.R</code>, <code>R/capas.R</code>, <code>inst/COPYRIGHTS</code>, <code>inst/CITATION</code>, el README, los artículos de <code>vignettes/articles/</code> y las pruebas de <code>tests/testthat/</code>.</p></li>
 <li>
 <p>Regenera la documentación y las figuras, y verifica el paquete:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'roxygen2::roxygenise()'</span></span>
@@ -100,6 +100,7 @@
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="ex">R</span> CMD build . <span class="kw">&amp;&amp;</span> <span class="ex">R</span> CMD check <span class="at">--as-cran</span> geoecu_<span class="pp">*</span>.tar.gz</span></code></pre></div>
 </li>
 </ol><p>Los releases de datos anteriores no se borran: así las versiones anteriores del paquete siguen funcionando con sus datos.</p>
+<p>Para regenerar las localidades con los códigos del nuevo GeoPackage, apunta <code>GEOECU_CARPETA</code> a la carpeta de salida y ejecuta <code>Rscript data-raw/07_localidades.R</code>. El script acepta la ruta al ZIP de Natural Earth 5.1.2 como argumento.</p>
 </div>
 <div class="section level2">
 <h2 id="publicar-una-versión-en-cran">Publicar una versión en CRAN<a class="anchor" aria-label="anchor" href="#publicar-una-versi%C3%B3n-en-cran"></a></h2>

@@ -11,33 +11,44 @@ porque usa la columna `dpa_provin`.
 ## Usage
 
 ``` r
-reubicar_galapagos(x, separacion = 0.06)
+reubicar_galapagos(x, separacion = 0.06, referencia = NULL)
 ```
 
 ## Arguments
 
 - x:
 
-  Objeto `sf` de geoecu con la columna `dpa_provin` y polígonos del
-  continente y de Galápagos. Se recomienda un sistema proyectado, como
-  UTM 17S (`crs = 32717`).
+  Objeto `sf` con la columna `dpa_provin`. Se recomienda un sistema
+  proyectado, como UTM 17S (`crs = 32717`). Para alinear una capa que
+  solo contiene entidades de Galápagos, proporciona una referencia
+  nacional.
 
 - separacion:
 
   Separación entre Galápagos y el continente, como proporción del ancho
   del Ecuador continental. Por defecto `0.06`.
 
+- referencia:
+
+  Capa `sf` nacional con `dpa_provin`, en el mismo CRS que `x` y en su
+  posición original. Define el desplazamiento común para polígonos,
+  puntos o líneas. Por defecto se usa la extensión de `x`.
+
 ## Value
 
 El mismo objeto `sf`, con Galápagos trasladado. Si `x` no contiene
-Galápagos o no contiene el continente, se devuelve sin cambios.
+Galápagos, o si falta el continente y no se indica una referencia, se
+devuelve sin cambios. Las filas sin código provincial conservan su
+posición.
 
 ## Details
 
 El traslado es **solo para visualizar**: no uses el resultado para medir
 áreas o distancias de Galápagos. Si reubicas varias capas para
 superponerlas (por ejemplo, parroquias y límites provinciales), todas
-quedan alineadas porque comparten la misma geometría de origen.
+quedan alineadas porque comparten la misma geometría de origen. Para
+superponer capas temáticas, usa una misma `referencia` en todas las
+llamadas.
 
 ## See also
 

@@ -66,7 +66,8 @@ provincia la unión de sus cantones.</p>
 <span>  tipo <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  resolucion <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"baja"</span>, <span class="st">"alta"</span><span class="op">)</span>,</span>
 <span>  crs <span class="op">=</span> <span class="fl">4326</span>,</span>
-<span>  area <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  area <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  parroquia <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -115,6 +116,11 @@ código o indica también <code>provincia</code>.</p></dd>
 <dt id="arg-area">area<a class="anchor" aria-label="anchor" href="#arg-area"></a></dt>
 <dd><p>Obsoleto. Usa <code>tipo</code>. <code>"rural"</code> equivale a
 <code>tipo = "rural"</code> y <code>"urbana"</code> a <code>tipo = "cabecera"</code>.</p></dd>
+
+
+<dt id="arg-parroquia">parroquia<a class="anchor" aria-label="anchor" href="#arg-parroquia"></a></dt>
+<dd><p>Parroquias a incluir por nombre o código DPA. Puedes
+indicar el cantón para desambiguar nombres repetidos.</p></dd>
 
 </dl></div>
     <div class="section level2">

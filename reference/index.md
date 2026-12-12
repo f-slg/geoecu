@@ -2,6 +2,9 @@
 
 ## Leer capas
 
+- [`geoecu_capas()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
+  [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
+  : Consultar y leer las capas de geoecu
 - [`read_provincias()`](https://f-slg.github.io/geoecu/reference/read_dpa.md)
   [`read_cantones()`](https://f-slg.github.io/geoecu/reference/read_dpa.md)
   [`read_parroquias()`](https://f-slg.github.io/geoecu/reference/read_dpa.md)
@@ -15,6 +18,13 @@
   : Reubicar Galápagos junto al continente para mapas nacionales
 - [`marco_galapagos()`](https://f-slg.github.io/geoecu/reference/marco_galapagos.md)
   : Recuadro para Galápagos reubicado
+
+## Cuencas e inundaciones
+
+- [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
+  : Cruzar cuencas con los límites administrativos de Ecuador
+- [`geoecu_resumir_inundaciones()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_inundaciones.md)
+  : Resumir la susceptibilidad a inundaciones por territorio
 
 ## Catálogo DPA y utilidades
 

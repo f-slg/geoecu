@@ -54,7 +54,7 @@ capa de geoecu (provincias, cantones o parroquias) y con capas unidas con
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">reubicar_galapagos</span><span class="op">(</span><span class="va">x</span>, separacion <span class="op">=</span> <span class="fl">0.06</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">reubicar_galapagos</span><span class="op">(</span><span class="va">x</span>, separacion <span class="op">=</span> <span class="fl">0.06</span>, referencia <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -62,27 +62,35 @@ capa de geoecu (provincias, cantones o parroquias) y con capas unidas con
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>Objeto <code>sf</code> de geoecu con la columna <code>dpa_provin</code> y polígonos del
-continente y de Galápagos. Se recomienda un sistema proyectado, como UTM
-17S (<code>crs = 32717</code>).</p></dd>
+<dd><p>Objeto <code>sf</code> con la columna <code>dpa_provin</code>. Se recomienda un sistema
+proyectado, como UTM 17S (<code>crs = 32717</code>). Para alinear una capa que solo
+contiene entidades de Galápagos, proporciona una referencia nacional.</p></dd>
 
 
 <dt id="arg-separacion">separacion<a class="anchor" aria-label="anchor" href="#arg-separacion"></a></dt>
 <dd><p>Separación entre Galápagos y el continente, como
 proporción del ancho del Ecuador continental. Por defecto <code>0.06</code>.</p></dd>
 
+
+<dt id="arg-referencia">referencia<a class="anchor" aria-label="anchor" href="#arg-referencia"></a></dt>
+<dd><p>Capa <code>sf</code> nacional con <code>dpa_provin</code>, en el mismo CRS que
+<code>x</code> y en su posición original. Define el desplazamiento común para
+polígonos, puntos o líneas. Por defecto se usa la extensión de <code>x</code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>El mismo objeto <code>sf</code>, con Galápagos trasladado. Si <code>x</code> no contiene
-Galápagos o no contiene el continente, se devuelve sin cambios.</p>
+Galápagos, o si falta el continente y no se indica una referencia, se
+devuelve sin cambios. Las filas sin código provincial conservan su posición.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>El traslado es <strong>solo para visualizar</strong>: no uses el resultado para medir
 áreas o distancias de Galápagos. Si reubicas varias capas para superponerlas
 (por ejemplo, parroquias y límites provinciales), todas quedan alineadas
-porque comparten la misma geometría de origen.</p>
+porque comparten la misma geometría de origen. Para superponer capas
+temáticas, usa una misma <code>referencia</code> en todas las llamadas.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

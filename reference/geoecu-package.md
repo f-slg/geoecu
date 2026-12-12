@@ -1,7 +1,8 @@
 # geoecu: capas geográficas de la DPA del Ecuador
 
 Provincias, cantones y parroquias del Ecuador con códigos DPA, listos
-para mapear y unir con datos propios.
+para mapear y unir con datos propios. Incluye acceso a capas temáticas y
+análisis espacial por territorio.
 
 ## Details
 
@@ -16,6 +17,16 @@ para mapear y unir con datos propios.
 - [`geoecu_unir()`](https://f-slg.github.io/geoecu/reference/geoecu_unir.md)
   une una tabla propia (por ejemplo, casos o tasas) con la capa
   correspondiente usando el código DPA.
+
+- [`geoecu_capas()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
+  muestra la cobertura y fuente de cada capa. Usa
+  [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
+  para consultar límites y capas temáticas.
+
+- [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
+  y
+  [`geoecu_resumir_inundaciones()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_inundaciones.md)
+  calculan superficies por país, provincia, cantón o parroquia.
 
 - [dpa](https://f-slg.github.io/geoecu/reference/dpa.md) es el catálogo
   de códigos y nombres;
@@ -34,8 +45,8 @@ para mapear y unir con datos propios.
 
 ### Datos
 
-Las capas provienen de la Organización Territorial del Estado del Comité
-Nacional de Límites Internos (CONALI), Ministerio de Gobierno del
+Los límites provienen de la Organización Territorial del Estado del
+Comité Nacional de Límites Internos (CONALI), Ministerio de Gobierno del
 Ecuador, publicada como datos abiertos con licencia CC BY.
 
 Las geometrías no vienen dentro del paquete: se descargan la primera vez

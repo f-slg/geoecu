@@ -3,18 +3,42 @@
 **Español** ·
 [English](https://github.com/f-slg/geoecu/blob/main/README.en.md)
 
-**geoecu** da acceso en una línea de código a las capas de **provincias,
-cantones y parroquias del Ecuador**, con los **códigos de la División
-Político-Administrativa (DPA)**, listas para mapear y para unir con
-datos de salud, vigilancia epidemiológica o cualquier otra fuente. Las
-capas provienen de los [datos abiertos de la Organización Territorial
-del
+**geoecu** es un paquete independiente de R para **mapear y analizar el
+territorio ecuatoriano**. Usa los códigos de la División
+Político-Administrativa (DPA) para unir indicadores de salud, población
+y vigilancia epidemiológica con los límites de CONALI. Integra acceso a
+capas de hidrografía, clima y susceptibilidad a inundaciones. Ofrece un
+flujo para estudiar la exposición de servicios de salud y vías a
+inundaciones. [Límites de la Organización Territorial del
 Estado](https://www.datosabiertos.gob.ec/dataset/organizacion-territorial-parroquial)
-publicados por el CONALI (Ministerio de Gobierno).
 
-> **Nota:** geoecu es un paquete independiente, desarrollado a título
-> personal. No es un producto oficial de ninguna institución, ni del
-> CONALI ni del Ministerio de Gobierno.
+## Alcance actual
+
+Los límites de CONALI cubren **Ecuador continental y Galápagos**. Puedes
+trabajar a nivel **nacional, provincial, cantonal o parroquial**, y
+cruzar esos límites con las cuencas. Las parroquias urbanas forman parte
+de su cabecera cantonal. El catálogo indica la cobertura de cada fuente
+y su forma de acceso.
+
+| Qué quieres hacer | Datos y herramientas |
+|----|----|
+| Mapear o unir indicadores | `geoecu_leer("pais")`, [`read_provincias()`](https://f-slg.github.io/geoecu/reference/read_dpa.md), [`read_cantones()`](https://f-slg.github.io/geoecu/reference/read_dpa.md), [`read_parroquias()`](https://f-slg.github.io/geoecu/reference/read_dpa.md) y [`geoecu_unir()`](https://f-slg.github.io/geoecu/reference/geoecu_unir.md). |
+| Consultar ríos, estaciones y cuencas | Ríos y vías de OpenStreetMap, inventarios hidrológicos y meteorológicos del INAMHI (2017), y unidades hidrográficas MAE de nivel 5 (2022). [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md) mide el área de intersección por territorio. |
+| Explorar clima y cobertura del suelo | Temperatura mensual y humedad relativa del aire de NASA POWER, lluvia diaria estimada de CHIRPS v3 sat y cobertura ESA WorldCover. Los rásteres requieren `terra`. |
+| Medir susceptibilidad a inundaciones | Mapa continental MAG 2024 a escala 1:25.000. [`geoecu_resumir_inundaciones()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_inundaciones.md) mide la superficie por clase y territorio con el archivo de la fuente. |
+| Revisar qué servicios y accesos intersectan la clase alta | Cruce del MAG con el MSP y la red estatal MIT de 2026. El flujo del repositorio genera un GeoPackage y tablas por código DPA y cuenca para R y QGIS. |
+
+El análisis de exposición y el estudio de crecidas son dos aplicaciones
+del proyecto. El primero cruza un mapa de susceptibilidad con
+inventarios. El [piloto
+H0371](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
+explora cómo respondería una cuenca ante cambios de lluvia. Para estimar
+niveles o profundidades de un evento se necesitan mediciones y modelos
+calibrados en esa cuenca.
+
+[Primer mapa](#primer-mapa-en-rstudio) · [Cruce nacional de
+inundaciones](#cruce-nacional-de-inundaciones) · [Datos y
+metodología](https://f-slg.github.io/geoecu/articles/datos.html)
 
 ## Instalación
 
@@ -29,7 +53,9 @@ library(geoecu)
 library(ggplot2)
 ```
 
-**Versión en desarrollo (GitHub):**
+**Versión en desarrollo en GitHub.** Las capas temáticas y el análisis
+espacial avanzado de este README corresponden al desarrollo
+`0.4.2.9000`. El primer bloque instala la edición 0.4.2 de CRAN.
 
 ``` r
 
@@ -72,9 +98,8 @@ ggplot(provincias) +
   theme_void()
 ```
 
-Este es un **mapa introductorio**, no la composición temática de la
-galería. Los ejemplos siguientes reproducen las imágenes detalladas con
-sus mismas capas y estilos.
+La [galería](#galer%C3%ADa-de-mapas-y-c%C3%B3digo-reproducible) incluye
+ejemplos autónomos con las capas y los estilos de cada figura.
 
 ## Qué ofrece geoecu
 
@@ -131,6 +156,34 @@ elipsoide WGS84 con la resolución alta. Úsala en lugar de
 [`sf::st_area()`](https://r-spatial.github.io/sf/reference/geos_measures.html)
 sobre la capa en WGS84, que calcula sobre una esfera y da superficies un
 0,45 % mayores.
+
+### Explorar capas temáticas
+
+``` r
+
+geoecu_capas()
+localidades <- geoecu_leer("localidades", provincia = "Loja")
+# Consultas opcionales con descarga de datos
+# rios <- geoecu_leer("rios_osm", canton = "Puyango")
+# humedad <- geoecu_leer("humedad_aire_power", provincia = "Loja")
+# lluvia <- geoecu_leer("precipitacion_chirps", provincia = "Los Ríos",
+#                       fecha = "2026-12-05", preliminar = TRUE)
+
+# Usar el CSV oficial extraído del archivo de la IEDG
+# salud <- geoecu_leer("establecimientos_salud", provincia = "Loja",
+#                     archivo = "20260709_ESTABLECIMIENTOS_MSP_CONAGE.csv")
+```
+
+Las 37 localidades de [Natural
+Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)
+vienen incluidas y sirven como referencia para mapas nacionales. Para
+establecimientos, descarga la capa del MSP en la
+[IEDG](https://www.iedg.gob.ec/servicios/descargas/) y usa su CSV
+directamente. También puedes configurar su carpeta con
+[`geoecu_usar_carpeta()`](https://f-slg.github.io/geoecu/reference/geoecu_usar_carpeta.md).
+El [artículo de
+datos](https://f-slg.github.io/geoecu/articles/datos.html) describe las
+capas externas, sus licencias y su uso para estudiar crecidas.
 
 ### Unir una tabla propia con códigos DPA
 
@@ -223,6 +276,53 @@ La huella de cada archivo se comprueba al descargarlo y la primera vez
 que se usa en cada sesión: si quedó incompleto, se descarga de nuevo.
 [`geoecu_limpiar_cache()`](https://f-slg.github.io/geoecu/reference/geoecu_limpiar_cache.md)
 borra las capas descargadas.
+
+## Cruce nacional de inundaciones
+
+El cruce combina la susceptibilidad del MAG (2024), los establecimientos
+del MSP (julio de 2026), la red vial estatal del MIT (2026), los límites
+CONALI y las unidades hidrográficas MAE. Genera una tabla nacional,
+resúmenes para cada nivel DPA y para **570 registros de unidades
+hidrográficas**, y capas con el detalle espacial. Los archivos IGM de
+referencia pueden añadirse como insumos locales. [Inventarios MSP y
+MIT](https://www.iedg.gob.ec/servicios/descargas/) · [Mapa del
+MAG](https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000)
+
+En el cruce del **12 de diciembre de 2026**, la clase alta intersectó
+**32 establecimientos fijos**, **8 ubicaciones registradas de unidades
+móviles** y **454,78 km de vías estatales**. Las **2.032 ubicaciones**
+con categoría «No aplicable» se cuentan por separado. Otras 14 están en
+Galápagos, donde el mapa del MAG carece de cobertura. Estas cifras
+describen la exposición cartográfica y sirven para planificar
+verificaciones en campo.
+
+Para consultar superficies en R, usa el ZIP oficial del MAG. Se pueden
+elegir uno o varios niveles. Si se omiten los filtros, se analiza todo
+Ecuador y se informa la superficie sin cobertura.
+
+``` r
+
+library(geoecu)
+
+archivo_mag <- "ruta/al/shp_susceptibilidad_inundaciones_2024.zip"
+superficies <- geoecu_resumir_inundaciones(
+  archivo = archivo_mag,
+  provincia = "Los Ríos",
+  nivel = c("provincia", "canton", "parroquia")
+)
+subset(superficies, clase == "ALTA")
+```
+
+El cruce de infraestructura se genera desde el repositorio con el
+[script
+nacional](https://github.com/f-slg/geoecu/blob/main/data-raw/19_exposicion_inundaciones_ecuador.py).
+Los resultados locales quedan en
+`data-raw/build/exposicion-inundaciones-ecuador/`. Para verlos en QGIS,
+abre `exposicion_inundaciones_ecuador.qgz` junto al GeoPackage
+`ecuador_exposicion_inundaciones.gpkg`. En R puedes leer
+`resumen_dpa.csv` conservando `codigo_dpa` como texto para mantener los
+ceros iniciales. [Preparar los insumos y reproducir el
+cruce](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
 
 ## Galería de mapas y código reproducible
 
@@ -786,6 +886,7 @@ al participar, te comprometes a respetarlo.
 ## Licencia
 
 El código se distribuye bajo licencia
-[MIT](https://github.com/f-slg/geoecu/blob/main/LICENSE.md). Los datos
-son del CONALI, con licencia CC BY; ver
-[`inst/COPYRIGHTS`](https://github.com/f-slg/geoecu/blob/main/inst/COPYRIGHTS).
+[MIT](https://github.com/f-slg/geoecu/blob/main/LICENSE.md). Los límites
+de CONALI se distribuyen con licencia CC BY. Las capas temáticas
+conservan las licencias y condiciones de cada fuente. [Fuentes y
+licencias](https://github.com/f-slg/geoecu/blob/main/inst/COPYRIGHTS)

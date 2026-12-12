@@ -23,7 +23,8 @@ read_parroquias(
   tipo = NULL,
   resolucion = c("baja", "alta"),
   crs = 4326,
-  area = NULL
+  area = NULL,
+  parroquia = NULL
 )
 ```
 
@@ -73,6 +74,11 @@ CC BY:
 
   Obsoleto. Usa `tipo`. `"rural"` equivale a `tipo = "rural"` y
   `"urbana"` a `tipo = "cabecera"`.
+
+- parroquia:
+
+  Parroquias a incluir por nombre o código DPA. Puedes indicar el cantón
+  para desambiguar nombres repetidos.
 
 ## Value
 
