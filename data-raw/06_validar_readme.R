@@ -51,3 +51,24 @@ for (i in seq_along(comienzos)) {
 }
 
 message("Los seis ejemplos del README se ejecutaron correctamente.")
+
+# Las figuras de fuentes externas requieren insumos locales para regenerarse.
+# Comprueba que estén referenciadas y que los archivos PNG sean válidos.
+tematicas <- c("hidrografia", "osm-loja", "clima", "cobertura-suelo",
+               "susceptibilidad", "exposicion", "h0371-eventos", "h0371-simulacion")
+archivos <- paste0("README-", tematicas, ".png")
+for (pagina in c("README.md", "README.en.md", "vignettes/articles/galeria.Rmd")) {
+  texto <- paste(readLines(pagina, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  presentes <- vapply(archivos, grepl, logical(1), x = texto, fixed = TRUE)
+  if (!all(presentes)) {
+    stop(pagina, " debe incluir las figuras ", paste(archivos[!presentes], collapse = ", "))
+  }
+}
+firma_png <- as.raw(c(137, 80, 78, 71, 13, 10, 26, 10))
+for (figura in file.path("man/figures", archivos)) {
+  if (!file.exists(figura) || file.size(figura) < 1000L ||
+      !identical(readBin(figura, "raw", 8L), firma_png)) {
+    stop("La figura temática es inválida: ", figura)
+  }
+}
+message("Las ocho figuras temáticas están incluidas en ambos README y la galería web.")
