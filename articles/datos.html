@@ -786,6 +786,79 @@ susceptibilidad cartográfica por sí sola no determina inundación actual
 ni transitabilidad vial.</li>
 </ul>
 </div>
+<div class="section level3">
+<h3 id="figuras-tematicas">Insumos de las figuras temáticas<a class="anchor" aria-label="anchor" href="#figuras-tematicas"></a>
+</h3>
+<p>El <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R" class="external-link">generador
+de figuras temáticas</a> usa <code>geoecu</code>, <code>sf</code>,
+<code>terra</code>, <code>ggplot2</code>, <code>patchwork</code> y
+<code>scales</code>. Ejecuta los scripts de insumos desde la raíz del
+repositorio. Usa <code>GEOECU_CARPETA=data-raw/release</code> si ya
+tienes allí los dos GeoPackage CONALI.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Carpeta o archivo</th>
+<th>Preparación</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>data-raw/insumos/cuencas_mae_n5.geojson</code></td>
+<td>Guarda la copia del servicio de nivel 5 referenciado en
+<code><a href="../reference/geoecu_capas.html">geoecu_capas()</a></code>. El cruce nacional usa el campo
+<code>FID</code> de esa fuente.</td>
+</tr>
+<tr class="even">
+<td><code>data-raw/insumos/galeria/red_est*.zip</code></td>
+<td>Descarga las cuatro capas INAMHI de 2017 indicadas en el catálogo.
+Conserva los nombres del proveedor.</td>
+</tr>
+<tr class="odd">
+<td><code>data-raw/insumos/galeria/ecuador-latest.osm.pbf</code></td>
+<td>Descarga el <a href="https://download.geofabrik.de/south-america/ecuador.html" class="external-link">extracto
+de Ecuador</a>. El dibujo refleja el corte usado al generar la
+imagen.</td>
+</tr>
+<tr class="even">
+<td>
+<code>data-raw/insumos/galeria/T2M.csv</code> y
+<code>RH2M.csv</code>
+</td>
+<td>Respuestas CSV regionales de climatología de <a href="https://power.larc.nasa.gov/docs/services/api/temporal/climatology/" class="external-link">NASA
+POWER</a>, una por variable, comunidad <code>AG</code> y extensión de
+-81° a -78° de longitud y de -3° a -1° de latitud. La figura utiliza la
+celda de H0371 y el período informado por el servicio.</td>
+</tr>
+<tr class="odd">
+<td><code>data-raw/insumos/piloto-h0371/chirps-diario-prelim/</code></td>
+<td>GeoTIFF CHIRPS v3 sat preliminar del 5 de diciembre de 2026
+utilizado por el piloto. Conserva su nombre
+<code>chirps-v3.0.prelim.2026.12.05.tif</code>. Consulta las fuentes del
+episodio en la sección anterior.</td>
+</tr>
+<tr class="even">
+<td><code>data-raw/build/piloto-h0371/</code></td>
+<td>Cuenca, cobertura WorldCover, coberturas históricas MAE, series de
+simulación y series de los episodios recientes. Se generan con los <a href="#piloto-h0371">scripts del piloto</a>.</td>
+</tr>
+<tr class="odd">
+<td><code>data-raw/build/exposicion-inundaciones-ecuador/</code></td>
+<td>Genera el resumen DPA con el <a href="#exposicion-nacional">cruce
+nacional</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>En la consola de R, desde la raíz del repositorio:</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/21_figuras_tematicas.R"</span>, encoding <span class="op">=</span> <span class="st">"UTF-8"</span><span class="op">)</span></span></code></pre></div>
+<p>El generador escribe ocho PNG en <code>man/figures/</code>. Las otras
+imágenes del README se generan con
+<code>data-raw/03_figuras_readme.R</code>. Consulta las condiciones de
+atribución de cada fuente al reutilizar las figuras.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="actualizaciones">Actualizaciones<a class="anchor" aria-label="anchor" href="#actualizaciones"></a>

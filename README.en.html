@@ -62,7 +62,7 @@
 </tr><tr><td>Identify health services and roads in high-susceptibility areas</td>
 <td>The repository workflow intersects MAG polygons with the 2026 MSP inventory and MIT state roads, then exports a GeoPackage and tables by DPA code and watershed for R and QGIS.</td>
 </tr></tbody></table><p>The exposure analysis overlays mapped susceptibility and infrastructure. The <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">H0371 watershed pilot</a> explores how streamflow responds to rainfall. Event-specific water levels and flood depths require observations and models calibrated for the watershed.</p>
-<p><a href="#first-map">First map</a> · <a href="#national-flood-exposure-workflow">National flood exposure workflow</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html">Data and methods</a></p>
+<p><a href="#installation">Installation</a> · <a href="#thematic-maps-and-analysis">Eight thematic figures</a> · <a href="#national-flood-exposure-workflow">National flood exposure workflow</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html">Data and methods</a></p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a></h2>
@@ -143,6 +143,7 @@
 <code class="sourceCode R"><span><span class="fu"><a href="reference/geoecu_capas.html">geoecu_capas</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">places</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_leer</a></span><span class="op">(</span><span class="st">"localidades"</span>, provincia <span class="op">=</span> <span class="st">"Loja"</span><span class="op">)</span></span></code></pre></div>
 <p>The package includes 37 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/" class="external-link">Natural Earth</a> places for national maps. To read health facilities, extract <code>20260709_ESTABLECIMIENTOS_MSP_CONAGE.csv</code> from the <a href="https://www.iedg.gob.ec/servicios/descargas/" class="external-link">IEDG download</a> and pass its path as the <code>archivo</code> argument to <code>geoecu_leer("establecimientos_salud", ...)</code>.</p>
+<p>The <a href="https://github.com/f-slg/geoecu#cat%C3%A1logo-de-capas-y-modos-de-acceso" class="external-link">full catalogue in Spanish</a> lists administrative boundaries, Natural Earth and geoBoundaries references, OpenStreetMap, INAMHI, MAE, NASA POWER, CHIRPS, ESA WorldCover, MSP and MAG. Use <code>archivo</code> for local inputs, <code>recortar = TRUE</code> to clip thematic vectors and <code>actualizar = TRUE</code> for supported dynamic sources. Raster readers require <code>terra</code> and return <code>SpatRaster</code> objects.</p>
 </div>
 <div class="section level3">
 <h3 id="join-a-table-by-dpa-code">Join a table by DPA code<a class="anchor" aria-label="anchor" href="#join-a-table-by-dpa-code"></a></h3>
@@ -218,6 +219,50 @@
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">areas</span>, <span class="va">clase</span> <span class="op">==</span> <span class="st">"ALTA"</span><span class="op">)</span></span></code></pre></div>
 <p>The <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/19_exposicion_inundaciones_ecuador.py" class="external-link">national workflow script</a> writes the infrastructure results to <code>data-raw/build/exposicion-inundaciones-ecuador/</code>. Open <code>exposicion_inundaciones_ecuador.qgz</code> alongside <code>ecuador_exposicion_inundaciones.gpkg</code> in QGIS. In R, read <code>resumen_dpa.csv</code> with <code>codigo_dpa</code> as character text to preserve leading zeros. <a href="https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional">Input data and reproduction instructions in Spanish</a></p>
+</div>
+<div class="section level2">
+<h2 id="thematic-maps-and-analysis">Thematic maps and analysis<a class="anchor" aria-label="anchor" href="#thematic-maps-and-analysis"></a></h2>
+<p>Eight figures based on Ecuadorian data, from city detail to national and watershed analysis. Each figure identifies its sources, units and date. <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R" class="external-link">Figure generator</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Inputs and reproduction steps in Spanish</a></p>
+<div class="section level3">
+<h3 id="hydrography-stations-and-watersheds">Hydrography, stations and watersheds<a class="anchor" aria-label="anchor" href="#hydrography-stations-and-watersheds"></a></h3>
+<p><img src="reference/figures/README-hidrografia.png" width="100%" alt="Mainland map of MAE watersheds and INAMHI stations. Bars show H0371 area in five cantons."></p>
+<p>MAE polygons represent level 5 units. INAMHI points identify sites in the <strong>2017</strong> inventory. The bars show how much of the preliminary H0371 watershed falls in each canton. <code><a href="reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code> also reports national, provincial and parish intersections. Delineate the upstream area at the outlet to study a specific river reach. <a href="https://www.inamhi.gob.ec/geoinformacion-hidrometeorologica/" class="external-link">INAMHI</a> · <a href="https://www.arcgis.com/home/item.html?id=5c24bfc422e84d1aacc8c988a0a768b6" class="external-link">MAE watershed units</a></p>
+</div>
+<div class="section level3">
+<h3 id="rivers-roads-buildings-and-points-of-interest">Rivers, roads, buildings and points of interest<a class="anchor" aria-label="anchor" href="#rivers-roads-buildings-and-points-of-interest"></a></h3>
+<p><img src="reference/figures/README-osm-loja.png" width="100%" alt="Map of Loja with blue waterways, ochre roads, grey buildings and green points of interest."></p>
+<p>All four OpenStreetMap layers come from one Ecuador extract. The map shows the urban centre of Loja. DPA filters work for roads and waterways. Buildings and points of interest require a province, canton or parish filter. <a href="https://www.openstreetmap.org/copyright" class="external-link">Data © OpenStreetMap contributors</a> · <a href="https://download.geofabrik.de/south-america/ecuador.html" class="external-link">Geofabrik extract</a></p>
+</div>
+<div class="section level3">
+<h3 id="temperature-relative-humidity-and-rainfall">Temperature, relative humidity and rainfall<a class="anchor" aria-label="anchor" href="#temperature-relative-humidity-and-rainfall"></a></h3>
+<p><img src="reference/figures/README-clima.png" width="100%" alt="Monthly temperature and relative humidity near H0371, with a CHIRPS rainfall map for 5 December 2026."></p>
+<p>NASA POWER provides twelve monthly layers per variable. The curves use the 2001–2025 climatology. <code>humedad_aire_power</code> is relative <strong>air</strong> humidity at 2 m. The map overlays a daily preliminary CHIRPS v3 sat estimate with H0371. For daily time series, record the date and whether you used the preliminary or final product. <a href="https://power.larc.nasa.gov/docs/services/api/temporal/climatology/" class="external-link">NASA POWER</a> · <a href="https://www.chc.ucsb.edu/data/chirps3" class="external-link">CHIRPS v3</a></p>
+</div>
+<div class="section level3">
+<h3 id="land-cover-and-historical-mapping">Land cover and historical mapping<a class="anchor" aria-label="anchor" href="#land-cover-and-historical-mapping"></a></h3>
+<p><img src="reference/figures/README-cobertura-suelo.png" width="100%" alt="WorldCover 2021 map of H0371 with bars for broad MAE land-cover classes in 2014 and 2016."></p>
+<p>The pilot clips WorldCover 2021 to the watershed and resamples it to about <strong>100 m</strong>. A territory filter enables the <strong>10 m</strong> product. The bars summarize broad classes in the <strong>1:100,000</strong> historical MAE maps. Estimates of change require matching class definitions, methods and scale. <a href="https://esa-worldcover.org/en/data-access" class="external-link">ESA WorldCover</a> · <a href="https://snmb.ambiente.gob.ec/snmb/?page_id=713" class="external-link">MAE forest monitoring</a></p>
+</div>
+<div class="section level3">
+<h3 id="flood-susceptibility-by-territory">Flood susceptibility by territory<a class="anchor" aria-label="anchor" href="#flood-susceptibility-by-territory"></a></h3>
+<p><img src="reference/figures/README-susceptibilidad.png" width="100%" alt="Map of the share of each province in the high class, Galápagos in grey, and bars showing high-class area by province."></p>
+<p>The map uses the <strong>total area of each province</strong> as its denominator. The bars show absolute areas in km². With the MAG ZIP, <code><a href="reference/geoecu_resumir_inundaciones.html">geoecu_resumir_inundaciones()</a></code> reports the original classes and unmapped area, including Galápagos. The 1:25,000 scale supports territorial planning. <a href="https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000" class="external-link">MAG 2024 map</a></p>
+</div>
+<div class="section level3">
+<h3 id="health-facilities-and-state-roads">Health facilities and state roads<a class="anchor" aria-label="anchor" href="#health-facilities-and-state-roads"></a></h3>
+<p><img src="reference/figures/README-exposicion.png" width="100%" alt="Provincial bars for fixed health facilities and kilometres of state roads in the high class."></p>
+<p>The health chart counts <strong>fixed facilities</strong>. The workflow also records <strong>8 mobile-unit locations</strong> in the high class and distinguishes <em>Not applicable</em> from <em>Outside map coverage</em>. Road lengths refer to MIT segments within the high class. Outputs include DPA and MAE summaries and QGIS layers. Local IGM layers can be added as historical context. <a href="https://www.iedg.gob.ec/servicios/descargas/" class="external-link">MSP and MIT inventories</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional">Reproduce the national workflow</a></p>
+</div>
+<div class="section level3">
+<h3 id="recorded-river-levels-and-estimated-rainfall-at-h0371">Recorded river levels and estimated rainfall at H0371<a class="anchor" aria-label="anchor" href="#recorded-river-levels-and-estimated-rainfall-at-h0371"></a></h3>
+<p><img src="reference/figures/README-h0371-eventos.png" width="100%" alt="Highest available hourly water level per day and CHIRPS rainfall for two 2026 episodes at H0371."></p>
+<p>Daily maxima use the hourly INAMHI readings available on each day. Rainfall is the CHIRPS daily basin estimate. A cross marks a day with no rainfall data. The pilot preserves missing hours and includes nearby rain gauges and daily discharge values from ERFEN bulletins. <a href="https://inamhi.gob.ec/visor/" class="external-link">INAMHI viewer</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#dos-episodios-observados-de-2026">Pilot observations</a></p>
+</div>
+<div class="section level3">
+<h3 id="streamflow-simulation-and-rainfall-sensitivity">Streamflow simulation and rainfall sensitivity<a class="anchor" aria-label="anchor" href="#streamflow-simulation-and-rainfall-sensitivity"></a></h3>
+<p><img src="reference/figures/README-h0371-simulacion.png" width="100%" alt="Observed H0371 streamflow and two 2016 simulations with baseline rainfall and 20 percent additional rainfall."></p>
+<p>The linear-reservoir model uses five-day rainfall totals. On the 2016 evaluation set, its RMSE was <strong>45.6 m³/s</strong>, compared with <strong>44.0 m³/s</strong> when repeating the previous discharge. Adding 20% rainfall increased the simulated peak from <strong>233.8 to 280.3 m³/s</strong>. Event-specific stages, flood depths and warnings require local calibration and observations. <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">Pilot methods and results</a></p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="map-gallery">Map gallery<a class="anchor" aria-label="anchor" href="#map-gallery"></a></h2>

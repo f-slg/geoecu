@@ -51,7 +51,8 @@ explores how streamflow responds to rainfall. Event-specific water
 levels and flood depths require observations and models calibrated for
 the watershed.
 
-[First map](#first-map) · [National flood exposure
+[Installation](#installation) · [Eight thematic
+figures](#thematic-maps-and-analysis) · [National flood exposure
 workflow](#national-flood-exposure-workflow) · [Data and
 methods](https://f-slg.github.io/geoecu/articles/datos.html)
 
@@ -182,6 +183,15 @@ places for national maps. To read health facilities, extract
 download](https://www.iedg.gob.ec/servicios/descargas/) and pass its
 path as the `archivo` argument to
 `geoecu_leer("establecimientos_salud", ...)`.
+
+The [full catalogue in
+Spanish](https://github.com/f-slg/geoecu#cat%C3%A1logo-de-capas-y-modos-de-acceso)
+lists administrative boundaries, Natural Earth and geoBoundaries
+references, OpenStreetMap, INAMHI, MAE, NASA POWER, CHIRPS, ESA
+WorldCover, MSP and MAG. Use `archivo` for local inputs,
+`recortar = TRUE` to clip thematic vectors and `actualizar = TRUE` for
+supported dynamic sources. Raster readers require `terra` and return
+`SpatRaster` objects.
 
 ### Join a table by DPA code
 
@@ -317,6 +327,120 @@ writes the infrastructure results to
 `resumen_dpa.csv` with `codigo_dpa` as character text to preserve
 leading zeros. [Input data and reproduction instructions in
 Spanish](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
+## Thematic maps and analysis
+
+Eight figures based on Ecuadorian data, from city detail to national and
+watershed analysis. Each figure identifies its sources, units and date.
+[Figure
+generator](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R)
+· [Inputs and reproduction steps in
+Spanish](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
+
+### Hydrography, stations and watersheds
+
+![Mainland map of MAE watersheds and INAMHI stations. Bars show H0371
+area in five cantons.](reference/figures/README-hidrografia.png)
+
+MAE polygons represent level 5 units. INAMHI points identify sites in
+the **2017** inventory. The bars show how much of the preliminary H0371
+watershed falls in each canton.
+[`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
+also reports national, provincial and parish intersections. Delineate
+the upstream area at the outlet to study a specific river reach.
+[INAMHI](https://www.inamhi.gob.ec/geoinformacion-hidrometeorologica/) ·
+[MAE watershed
+units](https://www.arcgis.com/home/item.html?id=5c24bfc422e84d1aacc8c988a0a768b6)
+
+### Rivers, roads, buildings and points of interest
+
+![Map of Loja with blue waterways, ochre roads, grey buildings and green
+points of interest.](reference/figures/README-osm-loja.png)
+
+All four OpenStreetMap layers come from one Ecuador extract. The map
+shows the urban centre of Loja. DPA filters work for roads and
+waterways. Buildings and points of interest require a province, canton
+or parish filter. [Data © OpenStreetMap
+contributors](https://www.openstreetmap.org/copyright) · [Geofabrik
+extract](https://download.geofabrik.de/south-america/ecuador.html)
+
+### Temperature, relative humidity and rainfall
+
+![Monthly temperature and relative humidity near H0371, with a CHIRPS
+rainfall map for 5 December 2026.](reference/figures/README-clima.png)
+
+NASA POWER provides twelve monthly layers per variable. The curves use
+the 2001–2025 climatology. `humedad_aire_power` is relative **air**
+humidity at 2 m. The map overlays a daily preliminary CHIRPS v3 sat
+estimate with H0371. For daily time series, record the date and whether
+you used the preliminary or final product. [NASA
+POWER](https://power.larc.nasa.gov/docs/services/api/temporal/climatology/)
+· [CHIRPS v3](https://www.chc.ucsb.edu/data/chirps3)
+
+### Land cover and historical mapping
+
+![WorldCover 2021 map of H0371 with bars for broad MAE land-cover
+classes in 2014 and 2016.](reference/figures/README-cobertura-suelo.png)
+
+The pilot clips WorldCover 2021 to the watershed and resamples it to
+about **100 m**. A territory filter enables the **10 m** product. The
+bars summarize broad classes in the **1:100,000** historical MAE maps.
+Estimates of change require matching class definitions, methods and
+scale. [ESA WorldCover](https://esa-worldcover.org/en/data-access) ·
+[MAE forest monitoring](https://snmb.ambiente.gob.ec/snmb/?page_id=713)
+
+### Flood susceptibility by territory
+
+![Map of the share of each province in the high class, Galápagos in
+grey, and bars showing high-class area by
+province.](reference/figures/README-susceptibilidad.png)
+
+The map uses the **total area of each province** as its denominator. The
+bars show absolute areas in km². With the MAG ZIP,
+[`geoecu_resumir_inundaciones()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_inundaciones.md)
+reports the original classes and unmapped area, including Galápagos. The
+1:25,000 scale supports territorial planning. [MAG 2024
+map](https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000)
+
+### Health facilities and state roads
+
+![Provincial bars for fixed health facilities and kilometres of state
+roads in the high class.](reference/figures/README-exposicion.png)
+
+The health chart counts **fixed facilities**. The workflow also records
+**8 mobile-unit locations** in the high class and distinguishes *Not
+applicable* from *Outside map coverage*. Road lengths refer to MIT
+segments within the high class. Outputs include DPA and MAE summaries
+and QGIS layers. Local IGM layers can be added as historical context.
+[MSP and MIT inventories](https://www.iedg.gob.ec/servicios/descargas/)
+· [Reproduce the national
+workflow](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
+### Recorded river levels and estimated rainfall at H0371
+
+![Highest available hourly water level per day and CHIRPS rainfall for
+two 2026 episodes at H0371.](reference/figures/README-h0371-eventos.png)
+
+Daily maxima use the hourly INAMHI readings available on each day.
+Rainfall is the CHIRPS daily basin estimate. A cross marks a day with no
+rainfall data. The pilot preserves missing hours and includes nearby
+rain gauges and daily discharge values from ERFEN bulletins. [INAMHI
+viewer](https://inamhi.gob.ec/visor/) · [Pilot
+observations](https://f-slg.github.io/geoecu/articles/datos.html#dos-episodios-observados-de-2026)
+
+### Streamflow simulation and rainfall sensitivity
+
+![Observed H0371 streamflow and two 2016 simulations with baseline
+rainfall and 20 percent additional
+rainfall.](reference/figures/README-h0371-simulacion.png)
+
+The linear-reservoir model uses five-day rainfall totals. On the 2016
+evaluation set, its RMSE was **45.6 m³/s**, compared with **44.0 m³/s**
+when repeating the previous discharge. Adding 20% rainfall increased the
+simulated peak from **233.8 to 280.3 m³/s**. Event-specific stages,
+flood depths and warnings require local calibration and observations.
+[Pilot methods and
+results](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
 
 ## Map gallery
 

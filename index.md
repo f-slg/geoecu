@@ -36,8 +36,10 @@ explora cómo respondería una cuenca ante cambios de lluvia. Para estimar
 niveles o profundidades de un evento se necesitan mediciones y modelos
 calibrados en esa cuenca.
 
-[Primer mapa](#primer-mapa-en-rstudio) · [Cruce nacional de
-inundaciones](#cruce-nacional-de-inundaciones) · [Datos y
+[Instalación](#instalaci%C3%B3n) · [Ocho figuras
+temáticas](#galer%C3%ADa-de-capas-y-an%C3%A1lisis-tem%C3%A1ticos) ·
+[Cruce nacional de inundaciones](#cruce-nacional-de-inundaciones) ·
+[Datos y
 metodología](https://f-slg.github.io/geoecu/articles/datos.html)
 
 ## Instalación
@@ -185,6 +187,36 @@ El [artículo de
 datos](https://f-slg.github.io/geoecu/articles/datos.html) describe las
 capas externas, sus licencias y su uso para estudiar crecidas.
 
+### Catálogo de capas y modos de acceso
+
+[`geoecu_capas()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
+informa la fuente, el detalle espacial, la cobertura, la fecha y la
+disponibilidad local. La tabla resume las familias del catálogo.
+
+| Familia | Capa en [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md) | Acceso y cobertura |
+|----|----|----|
+| División administrativa | `pais`, `provincias`, `cantones`, `parroquias` | GeoPackage CONALI de Ecuador continental y Galápagos, en resolución alta o baja. |
+| Referencias de límites y poblados | `limite_naturalearth`, `adm0_geoboundaries`, `adm1_geoboundaries`, `adm2_geoboundaries`, `localidades` | Límites de referencia de Natural Earth y geoBoundaries; selección incluida de 37 localidades Natural Earth. |
+| Red y huella urbana | `rios_osm`, `vias_osm`, `edificios_osm`, `puntos_interes_osm` | Extracto PBF de Ecuador. Delimita edificios y puntos de interés con un filtro DPA. |
+| Hidrografía oficial | `cuencas_mae_n5` y cuatro capas `estaciones_*_inamhi` | Unidades de nivel 5 del MAE (2022) e inventarios hidrológicos y meteorológicos, automáticos y convencionales del INAMHI (2017). La red hidrológica del inventario es continental. |
+| Climatología mensual | `clima_power`, `humedad_aire_power` | NASA POWER. Temperatura en °C y humedad relativa del aire en %. |
+| Precipitación diaria | `precipitacion_chirps` | CHIRPS v3 sat en mm por día. Indica `fecha`; para un producto reciente, usa `preliminar = TRUE` si está disponible. |
+| Cobertura del suelo | `cobertura_worldcover` | ESA WorldCover 2021, cerca de 100 m o 10 m. Para 10 m indica un territorio. Los mapas históricos MAE se leen desde el flujo del piloto. |
+| Salud y susceptibilidad | `establecimientos_salud`, `susceptibilidad_inundaciones` | CSV MSP de julio de 2026 y cartografía MAG 2024 con archivo local. El mapa MAG cubre Ecuador continental. |
+
+Usa `archivo` para reutilizar un insumo local. `recortar = TRUE` corta
+las capas temáticas vectoriales por el límite seleccionado. Conserva los
+atributos de la fuente y calcula longitudes o superficies sobre la
+geometría recortada. `actualizar = TRUE` renueva las fuentes dinámicas
+admitidas. Los rásteres se devuelven como `SpatRaster`; instala `terra`
+para usarlos.
+
+``` r
+
+catalogo <- geoecu_capas()
+catalogo[c("capa", "cobertura", "detalle_espacial", "acceso", "disponible")]
+```
+
 ### Unir una tabla propia con códigos DPA
 
 Este ejemplo usa **datos ficticios identificados como demostración**,
@@ -323,6 +355,187 @@ abre `exposicion_inundaciones_ecuador.qgz` junto al GeoPackage
 `resumen_dpa.csv` conservando `codigo_dpa` como texto para mantener los
 ceros iniciales. [Preparar los insumos y reproducir el
 cruce](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
+## Galería de capas y análisis temáticos
+
+Ocho figuras generadas con datos de Ecuador, desde el detalle urbano
+hasta el análisis nacional y por cuenca. Cada figura conserva sus
+fuentes, unidades y fecha. [Generador de las
+figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R)
+· [Insumos y pasos de
+reproducción](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
+
+### Hidrografía, estaciones y cuencas
+
+![Mapa continental con cuencas MAE y estaciones INAMHI. Barras de
+superficie de H0371 en cinco
+cantones.](reference/figures/README-hidrografia.png)
+
+Las unidades MAE son polígonos de nivel 5 y las estaciones corresponden
+al inventario INAMHI **2017**. El recuadro de barras mide cuántos km² de
+la cuenca preliminar H0371 se encuentran dentro de cada cantón.
+[`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
+calcula también el total nacional y los cruces provincial y parroquial.
+Para un cauce concreto, delimita el área aportante al punto de control.
+[INAMHI](https://www.inamhi.gob.ec/geoinformacion-hidrometeorologica/) ·
+[Unidades hidrográficas del
+MAE](https://www.arcgis.com/home/item.html?id=5c24bfc422e84d1aacc8c988a0a768b6)
+
+Ejemplo en R
+
+``` r
+
+library(geoecu)
+cuencas <- geoecu_leer("cuencas_mae_n5", provincia = "Los Ríos")
+estaciones <- geoecu_leer("estaciones_hidrologicas_automaticas_inamhi",
+                          provincia = "Los Ríos")
+areas <- geoecu_cruzar_cuencas(cuencas, codigo = "FID")
+subset(areas, nivel == "canton")
+```
+
+### Ríos, vías, edificios y puntos de interés
+
+![Mapa de Loja con cursos de agua en azul, vías en ocre, edificios en
+gris y puntos de interés en
+verde.](reference/figures/README-osm-loja.png)
+
+Cuatro capas de OpenStreetMap provienen del mismo extracto de Ecuador,
+lo que permite superponerlas con un solo insumo. El mapa amplía la
+cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por
+DPA. Los edificios y puntos de interés requieren indicar al menos una
+provincia, cantón o parroquia. [Datos © OpenStreetMap y sus
+colaboradores](https://www.openstreetmap.org/copyright) · [Extracto de
+Geofabrik](https://download.geofabrik.de/south-america/ecuador.html)
+
+Ejemplo en R
+
+``` r
+
+library(geoecu)
+capas <- c("vias_osm", "rios_osm", "edificios_osm", "puntos_interes_osm")
+loja <- lapply(capas, function(capa) {
+  geoecu_leer(capa, parroquia = "110150", crs = 32717)
+})
+```
+
+### Temperatura, humedad relativa y precipitación
+
+![Series mensuales de temperatura y humedad cerca de H0371 y mapa CHIRPS
+de lluvia estimada el 5 de diciembre de
+2026.](reference/figures/README-clima.png)
+
+NASA POWER aporta doce capas por variable, con el período 2001–2025 para
+las curvas mostradas. `humedad_aire_power` mide humedad relativa del
+**aire** a 2 m. El mapa combina un corte diario de CHIRPS v3 sat
+preliminar con la cuenca H0371. Para series diarias, puedes iterar sobre
+fechas y conservar la modalidad preliminar o final en tus metadatos.
+[NASA
+POWER](https://power.larc.nasa.gov/docs/services/api/temporal/climatology/)
+· [CHIRPS v3](https://www.chc.ucsb.edu/data/chirps3)
+
+Ejemplo en R
+
+``` r
+
+library(geoecu)
+temperatura <- geoecu_leer("clima_power", provincia = "Los Ríos")
+humedad <- geoecu_leer("humedad_aire_power", provincia = "Los Ríos")
+lluvia <- geoecu_leer("precipitacion_chirps", provincia = "Los Ríos",
+                      fecha = "2026-12-05", preliminar = TRUE)
+terra::plot(lluvia)
+```
+
+### Cobertura del suelo y mapas históricos
+
+![Mapa WorldCover 2021 de H0371 y barras de clases generales de
+cobertura de MAE 2014 y
+2016.](reference/figures/README-cobertura-suelo.png)
+
+El piloto recorta WorldCover 2021 a la cuenca y lo remuestrea a cerca de
+**100 m**. Puedes consultar el producto de **10 m** delimitando un
+territorio. Las barras resumen las clases generales que figuran en los
+mapas históricos MAE a **1:100.000**. Para medir cambios entre fechas,
+hace falta homologar leyendas, métodos y escalas. [ESA
+WorldCover](https://esa-worldcover.org/en/data-access) · [Monitoreo de
+Bosques del MAE](https://snmb.ambiente.gob.ec/snmb/?page_id=713)
+
+Ejemplo en R
+
+``` r
+
+library(geoecu)
+cobertura <- geoecu_leer("cobertura_worldcover", canton = "Montalvo",
+                         resolucion = "alta")
+terra::plot(cobertura)
+```
+
+### Susceptibilidad a inundaciones por territorio
+
+![Mapa del porcentaje de cada provincia en clase alta, Galápagos en
+gris, y barras de superficie alta por
+provincia.](reference/figures/README-susceptibilidad.png)
+
+El color del mapa se calcula sobre la **superficie total de cada
+provincia**. Las barras muestran área absoluta en km². Con el ZIP MAG,
+[`geoecu_resumir_inundaciones()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_inundaciones.md)
+devuelve las clases originales y la superficie sin cobertura. Galápagos
+entra en esa última categoría. La escala 1:25.000 orienta el análisis
+territorial. [Cartografía MAG
+2024](https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000)
+
+### Establecimientos de salud y red vial estatal
+
+![Barras provinciales de establecimientos fijos y kilómetros de vías
+estatales en clase alta.](reference/figures/README-exposicion.png)
+
+El panel de salud cuenta establecimientos **fijos**. El cruce conserva
+también las **8 ubicaciones registradas de unidades móviles** en clase
+alta y los registros con «No aplicable» o «Sin cobertura». El panel vial
+mide únicamente los segmentos intersectados de la red MIT. Los
+resultados incluyen tablas DPA, unidades MAE y capas para QGIS. Las
+capas históricas IGM se pueden añadir como insumo local. [Inventarios
+MSP y MIT](https://www.iedg.gob.ec/servicios/descargas/) · [Reproducir
+el cruce
+nacional](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
+Ejemplo en R
+
+``` r
+
+library(geoecu)
+ruta <- "data-raw/build/exposicion-inundaciones-ecuador/resumen_dpa.csv"
+exposicion <- read.csv(ruta, colClasses = c(codigo_dpa = "character"))
+subset(exposicion, nivel == "canton" & msp_fijos_en_alta > 0)
+```
+
+### Nivel observado y lluvia estimada en H0371
+
+![Nivel máximo horario disponible por día y lluvia CHIRPS para dos
+episodios de 2026 en la estación
+H0371.](reference/figures/README-h0371-eventos.png)
+
+Los máximos diarios se calculan con las horas disponibles del INAMHI. La
+lluvia diaria es una estimación media de CHIRPS sobre la cuenca. El
+signo × indica un día sin dato de lluvia. En el piloto puedes revisar
+qué horas faltan, comparar las series con estaciones cercanas y
+consultar los caudales medios diarios de los boletines ERFEN. [Visor
+INAMHI](https://inamhi.gob.ec/visor/) · [Series y episodios del
+piloto](https://f-slg.github.io/geoecu/articles/datos.html#dos-episodios-observados-de-2026)
+
+### Simulación de crecidas y sensibilidad a la lluvia
+
+![Caudal observado en H0371 y dos curvas simuladas para 2016, con lluvia
+de referencia y con 20 por ciento
+adicional.](reference/figures/README-h0371-simulacion.png)
+
+El reservorio lineal usa totales de cinco días. En la evaluación de 2016
+el error RMSE fue **45,6 m³/s** frente a **44,0 m³/s** al repetir el
+caudal anterior. Con +20 % de lluvia, el pico simulado pasó de **233,8 a
+280,3 m³/s**. Sirve para explorar sensibilidad histórica al caudal. Una
+alerta, una estimación de nivel o un mapa de profundidad requieren datos
+y calibración específicos de la cuenca, el evento y el cauce. [Método y
+resultados del
+piloto](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
 
 ## Galería de mapas y código reproducible
 

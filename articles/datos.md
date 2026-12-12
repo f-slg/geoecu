@@ -687,6 +687,36 @@ conservar los ceros iniciales de los códigos.
   susceptibilidad cartográfica por sí sola no determina inundación
   actual ni transitabilidad vial.
 
+### Insumos de las figuras temáticas
+
+El [generador de figuras
+temáticas](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R)
+usa `geoecu`, `sf`, `terra`, `ggplot2`, `patchwork` y `scales`. Ejecuta
+los scripts de insumos desde la raíz del repositorio. Usa
+`GEOECU_CARPETA=data-raw/release` si ya tienes allí los dos GeoPackage
+CONALI.
+
+| Carpeta o archivo | Preparación |
+|----|----|
+| `data-raw/insumos/cuencas_mae_n5.geojson` | Guarda la copia del servicio de nivel 5 referenciado en [`geoecu_capas()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md). El cruce nacional usa el campo `FID` de esa fuente. |
+| `data-raw/insumos/galeria/red_est*.zip` | Descarga las cuatro capas INAMHI de 2017 indicadas en el catálogo. Conserva los nombres del proveedor. |
+| `data-raw/insumos/galeria/ecuador-latest.osm.pbf` | Descarga el [extracto de Ecuador](https://download.geofabrik.de/south-america/ecuador.html). El dibujo refleja el corte usado al generar la imagen. |
+| `data-raw/insumos/galeria/T2M.csv` y `RH2M.csv` | Respuestas CSV regionales de climatología de [NASA POWER](https://power.larc.nasa.gov/docs/services/api/temporal/climatology/), una por variable, comunidad `AG` y extensión de -81° a -78° de longitud y de -3° a -1° de latitud. La figura utiliza la celda de H0371 y el período informado por el servicio. |
+| `data-raw/insumos/piloto-h0371/chirps-diario-prelim/` | GeoTIFF CHIRPS v3 sat preliminar del 5 de diciembre de 2026 utilizado por el piloto. Conserva su nombre `chirps-v3.0.prelim.2026.12.05.tif`. Consulta las fuentes del episodio en la sección anterior. |
+| `data-raw/build/piloto-h0371/` | Cuenca, cobertura WorldCover, coberturas históricas MAE, series de simulación y series de los episodios recientes. Se generan con los [scripts del piloto](#piloto-h0371). |
+| `data-raw/build/exposicion-inundaciones-ecuador/` | Genera el resumen DPA con el [cruce nacional](#exposicion-nacional). |
+
+En la consola de R, desde la raíz del repositorio:
+
+``` r
+
+source("data-raw/21_figuras_tematicas.R", encoding = "UTF-8")
+```
+
+El generador escribe ocho PNG en `man/figures/`. Las otras imágenes del
+README se generan con `data-raw/03_figuras_readme.R`. Consulta las
+condiciones de atribución de cada fuente al reutilizar las figuras.
+
 ## Actualizaciones
 
 El CONALI actualiza la OTE cuando se crean cantones o parroquias por ley

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Galería cartográfica: provincias, cantones y parroquias • geoecu</title>
+<title>Galería cartográfica del Ecuador • geoecu</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -16,9 +16,9 @@
 <link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Galería cartográfica: provincias, cantones y parroquias">
-<meta name="description" content="Mapas reproducibles, con ejemplos en R por nivel administrativo, datos oficiales CONALI y un detalle parroquial de Puyango (Loja).">
-<meta property="og:description" content="Mapas reproducibles, con ejemplos en R por nivel administrativo, datos oficiales CONALI y un detalle parroquial de Puyango (Loja).">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Galería cartográfica del Ecuador">
+<meta name="description" content="Mapas administrativos, urbanos y de cuencas, cartografía temática y series de clima, susceptibilidad, exposición a inundaciones y crecidas en R.">
+<meta property="og:description" content="Mapas administrativos, urbanos y de cuencas, cartografía temática y series de clima, susceptibilidad, exposición a inundaciones y crecidas en R.">
 <meta property="og:image" content="https://f-slg.github.io/geoecu/logo.png">
 </head>
 <body>
@@ -62,7 +62,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Galería cartográfica: provincias, cantones y parroquias</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Galería cartográfica del Ecuador</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/f-slg/geoecu/blob/main/vignettes/articles/galeria.Rmd" class="external-link"><code>vignettes/articles/galeria.Rmd</code></a></small>
@@ -212,6 +212,113 @@ análisis de distancias o áreas se requiere elegir un CRS proyectado
 adecuado al ámbito de estudio. <strong>No calcules medidas sobre
 geometrías reubicadas</strong> mediante
 <code><a href="../reference/reubicar_galapagos.html">reubicar_galapagos()</a></code>.</p>
+</div>
+<div class="section level2">
+<h2 id="galeria-tematica">Galería de capas y análisis temáticos<a class="anchor" aria-label="anchor" href="#galeria-tematica"></a>
+</h2>
+<p>Ocho figuras generadas con datos de Ecuador, desde el detalle urbano
+hasta el análisis nacional y por cuenca. Cada figura conserva sus
+fuentes, unidades y fecha. <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R" class="external-link">Generador
+de las figuras</a> · <a href="datos.html#figuras-tematicas">Insumos y
+pasos de reproducción</a></p>
+<div class="section level3">
+<h3 id="hidrografía-estaciones-y-cuencas">Hidrografía, estaciones y cuencas<a class="anchor" aria-label="anchor" href="#hidrograf%C3%ADa-estaciones-y-cuencas"></a>
+</h3>
+<p><img src="../reference/figures/README-hidrografia.png" width="100%" alt="Mapa continental con cuencas MAE y estaciones INAMHI. Barras de superficie de H0371 en cinco cantones."></p>
+<p>Las unidades MAE son polígonos de nivel 5 y las estaciones
+corresponden al inventario INAMHI <strong>2017</strong>. El recuadro de
+barras mide cuántos km² de la cuenca preliminar H0371 se encuentran
+dentro de cada cantón. <code><a href="../reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code> calcula
+también el total nacional y los cruces provincial y parroquial. Para un
+cauce concreto, delimita el área aportante al punto de control. <a href="https://www.inamhi.gob.ec/geoinformacion-hidrometeorologica/" class="external-link">INAMHI</a>
+· <a href="https://www.arcgis.com/home/item.html?id=5c24bfc422e84d1aacc8c988a0a768b6" class="external-link">Unidades
+hidrográficas del MAE</a></p>
+</div>
+<div class="section level3">
+<h3 id="ríos-vías-edificios-y-puntos-de-interés">Ríos, vías, edificios y puntos de interés<a class="anchor" aria-label="anchor" href="#r%C3%ADos-v%C3%ADas-edificios-y-puntos-de-inter%C3%A9s"></a>
+</h3>
+<p><img src="../reference/figures/README-osm-loja.png" width="100%" alt="Mapa de Loja con cursos de agua en azul, vías en ocre, edificios en gris y puntos de interés en verde."></p>
+<p>Cuatro capas de OpenStreetMap provienen del mismo extracto de
+Ecuador, lo que permite superponerlas con un solo insumo. El mapa amplía
+la cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por
+DPA. Los edificios y puntos de interés requieren indicar al menos una
+provincia, cantón o parroquia. <a href="https://www.openstreetmap.org/copyright" class="external-link">Datos © OpenStreetMap y
+sus colaboradores</a> · <a href="https://download.geofabrik.de/south-america/ecuador.html" class="external-link">Extracto
+de Geofabrik</a></p>
+</div>
+<div class="section level3">
+<h3 id="temperatura-humedad-relativa-y-precipitación">Temperatura, humedad relativa y precipitación<a class="anchor" aria-label="anchor" href="#temperatura-humedad-relativa-y-precipitaci%C3%B3n"></a>
+</h3>
+<p><img src="../reference/figures/README-clima.png" width="100%" alt="Series mensuales de temperatura y humedad cerca de H0371 y mapa CHIRPS de lluvia estimada el 5 de diciembre de 2026."></p>
+<p>NASA POWER aporta doce capas por variable, con el período 2001–2025
+para las curvas mostradas. <code>humedad_aire_power</code> mide humedad
+relativa del <strong>aire</strong> a 2 m. El mapa combina un corte
+diario de CHIRPS v3 sat preliminar con la cuenca H0371. Para series
+diarias, puedes iterar sobre fechas y conservar la modalidad preliminar
+o final en tus metadatos. <a href="https://power.larc.nasa.gov/docs/services/api/temporal/climatology/" class="external-link">NASA
+POWER</a> · <a href="https://www.chc.ucsb.edu/data/chirps3" class="external-link">CHIRPS
+v3</a></p>
+</div>
+<div class="section level3">
+<h3 id="cobertura-del-suelo-y-mapas-históricos">Cobertura del suelo y mapas históricos<a class="anchor" aria-label="anchor" href="#cobertura-del-suelo-y-mapas-hist%C3%B3ricos"></a>
+</h3>
+<p><img src="../reference/figures/README-cobertura-suelo.png" width="100%" alt="Mapa WorldCover 2021 de H0371 y barras de clases generales de cobertura de MAE 2014 y 2016."></p>
+<p>El piloto recorta WorldCover 2021 a la cuenca y lo remuestrea a cerca
+de <strong>100 m</strong>. Puedes consultar el producto de <strong>10
+m</strong> delimitando un territorio. Las barras resumen las clases
+generales que figuran en los mapas históricos MAE a
+<strong>1:100.000</strong>. Para medir cambios entre fechas, hace falta
+homologar leyendas, métodos y escalas. <a href="https://esa-worldcover.org/en/data-access" class="external-link">ESA WorldCover</a> · <a href="https://snmb.ambiente.gob.ec/snmb/?page_id=713" class="external-link">Monitoreo de
+Bosques del MAE</a></p>
+</div>
+<div class="section level3">
+<h3 id="susceptibilidad-a-inundaciones-por-territorio">Susceptibilidad a inundaciones por territorio<a class="anchor" aria-label="anchor" href="#susceptibilidad-a-inundaciones-por-territorio"></a>
+</h3>
+<p><img src="../reference/figures/README-susceptibilidad.png" width="100%" alt="Mapa del porcentaje de cada provincia en clase alta, Galápagos en gris, y barras de superficie alta por provincia."></p>
+<p>El color del mapa se calcula sobre la <strong>superficie total de
+cada provincia</strong>. Las barras muestran área absoluta en km². Con
+el ZIP MAG, <code><a href="../reference/geoecu_resumir_inundaciones.html">geoecu_resumir_inundaciones()</a></code> devuelve las
+clases originales y la superficie sin cobertura. Galápagos entra en esa
+última categoría. La escala 1:25.000 orienta el análisis territorial. <a href="https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000" class="external-link">Cartografía
+MAG 2024</a></p>
+</div>
+<div class="section level3">
+<h3 id="establecimientos-de-salud-y-red-vial-estatal">Establecimientos de salud y red vial estatal<a class="anchor" aria-label="anchor" href="#establecimientos-de-salud-y-red-vial-estatal"></a>
+</h3>
+<p><img src="../reference/figures/README-exposicion.png" width="100%" alt="Barras provinciales de establecimientos fijos y kilómetros de vías estatales en clase alta."></p>
+<p>El panel de salud cuenta establecimientos <strong>fijos</strong>. El
+cruce conserva también las <strong>8 ubicaciones registradas de unidades
+móviles</strong> en clase alta y los registros con «No aplicable» o «Sin
+cobertura». El panel vial mide únicamente los segmentos intersectados de
+la red MIT. Los resultados incluyen tablas DPA, unidades MAE y capas
+para QGIS. Las capas históricas IGM se pueden añadir como insumo local.
+<a href="https://www.iedg.gob.ec/servicios/descargas/" class="external-link">Inventarios MSP y
+MIT</a> · <a href="datos.html#exposicion-nacional">Reproducir el cruce
+nacional</a></p>
+</div>
+<div class="section level3">
+<h3 id="nivel-observado-y-lluvia-estimada-en-h0371">Nivel observado y lluvia estimada en H0371<a class="anchor" aria-label="anchor" href="#nivel-observado-y-lluvia-estimada-en-h0371"></a>
+</h3>
+<p><img src="../reference/figures/README-h0371-eventos.png" width="100%" alt="Nivel máximo horario disponible por día y lluvia CHIRPS para dos episodios de 2026 en la estación H0371."></p>
+<p>Los máximos diarios se calculan con las horas disponibles del INAMHI.
+La lluvia diaria es una estimación media de CHIRPS sobre la cuenca. El
+signo × indica un día sin dato de lluvia. En el piloto puedes revisar
+qué horas faltan, comparar las series con estaciones cercanas y
+consultar los caudales medios diarios de los boletines ERFEN. <a href="https://inamhi.gob.ec/visor/" class="external-link">Visor INAMHI</a> · <a href="datos.html#dos-episodios-observados-de-2026">Series y episodios
+del piloto</a></p>
+</div>
+<div class="section level3">
+<h3 id="simulación-de-crecidas-y-sensibilidad-a-la-lluvia">Simulación de crecidas y sensibilidad a la lluvia<a class="anchor" aria-label="anchor" href="#simulaci%C3%B3n-de-crecidas-y-sensibilidad-a-la-lluvia"></a>
+</h3>
+<p><img src="../reference/figures/README-h0371-simulacion.png" width="100%" alt="Caudal observado en H0371 y dos curvas simuladas para 2016, con lluvia de referencia y con 20 por ciento adicional."></p>
+<p>El reservorio lineal usa totales de cinco días. En la evaluación de
+2016 el error RMSE fue <strong>45,6 m³/s</strong> frente a <strong>44,0
+m³/s</strong> al repetir el caudal anterior. Con +20 % de lluvia, el
+pico simulado pasó de <strong>233,8 a 280,3 m³/s</strong>. Sirve para
+explorar sensibilidad histórica al caudal. Una alerta, una estimación de
+nivel o un mapa de profundidad requieren datos y calibración específicos
+de la cuenca, el evento y el cauce. <a href="datos.html#piloto-h0371">Método y resultados del piloto</a></p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="reproducir-las-imágenes-de-la-página-principal">Reproducir las imágenes de la página principal<a class="anchor" aria-label="anchor" href="#reproducir-las-im%C3%A1genes-de-la-p%C3%A1gina-principal"></a>

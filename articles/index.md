@@ -7,11 +7,12 @@
   Paso a paso: leer las capas, filtrar, unir datos propios, hacer mapas
   temáticos, reubicar Galápagos y trabajar sin conexión.
 
-- [Galería cartográfica: provincias, cantones y
-  parroquias](https://f-slg.github.io/geoecu/articles/galeria.md):
+- [Galería cartográfica del
+  Ecuador](https://f-slg.github.io/geoecu/articles/galeria.md):
 
-  Mapas reproducibles, con ejemplos en R por nivel administrativo, datos
-  oficiales CONALI y un detalle parroquial de Puyango (Loja).
+  Mapas administrativos, urbanos y de cuencas, cartografía temática y
+  series de clima, susceptibilidad, exposición a inundaciones y crecidas
+  en R.
 
 - [Datos: fuente y
   procesamiento](https://f-slg.github.io/geoecu/articles/datos.md):

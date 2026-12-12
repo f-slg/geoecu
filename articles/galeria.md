@@ -1,4 +1,4 @@
-# Galería cartográfica: provincias, cantones y parroquias
+# Galería cartográfica del Ecuador
 
 La galería muestra **mapas generados directamente con las capas de
 geoecu**. Los ejemplos son ejecutables: las geometrías provienen de los
@@ -163,6 +163,132 @@ análisis de distancias o áreas se requiere elegir un CRS proyectado
 adecuado al ámbito de estudio. **No calcules medidas sobre geometrías
 reubicadas** mediante
 [`reubicar_galapagos()`](https://f-slg.github.io/geoecu/reference/reubicar_galapagos.md).
+
+## Galería de capas y análisis temáticos
+
+Ocho figuras generadas con datos de Ecuador, desde el detalle urbano
+hasta el análisis nacional y por cuenca. Cada figura conserva sus
+fuentes, unidades y fecha. [Generador de las
+figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R)
+· [Insumos y pasos de
+reproducción](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
+
+### Hidrografía, estaciones y cuencas
+
+![Mapa continental con cuencas MAE y estaciones INAMHI. Barras de
+superficie de H0371 en cinco
+cantones.](../reference/figures/README-hidrografia.png)
+
+Las unidades MAE son polígonos de nivel 5 y las estaciones corresponden
+al inventario INAMHI **2017**. El recuadro de barras mide cuántos km² de
+la cuenca preliminar H0371 se encuentran dentro de cada cantón.
+[`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
+calcula también el total nacional y los cruces provincial y parroquial.
+Para un cauce concreto, delimita el área aportante al punto de control.
+[INAMHI](https://www.inamhi.gob.ec/geoinformacion-hidrometeorologica/) ·
+[Unidades hidrográficas del
+MAE](https://www.arcgis.com/home/item.html?id=5c24bfc422e84d1aacc8c988a0a768b6)
+
+### Ríos, vías, edificios y puntos de interés
+
+![Mapa de Loja con cursos de agua en azul, vías en ocre, edificios en
+gris y puntos de interés en
+verde.](../reference/figures/README-osm-loja.png)
+
+Cuatro capas de OpenStreetMap provienen del mismo extracto de Ecuador,
+lo que permite superponerlas con un solo insumo. El mapa amplía la
+cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por
+DPA. Los edificios y puntos de interés requieren indicar al menos una
+provincia, cantón o parroquia. [Datos © OpenStreetMap y sus
+colaboradores](https://www.openstreetmap.org/copyright) · [Extracto de
+Geofabrik](https://download.geofabrik.de/south-america/ecuador.html)
+
+### Temperatura, humedad relativa y precipitación
+
+![Series mensuales de temperatura y humedad cerca de H0371 y mapa CHIRPS
+de lluvia estimada el 5 de diciembre de
+2026.](../reference/figures/README-clima.png)
+
+NASA POWER aporta doce capas por variable, con el período 2001–2025 para
+las curvas mostradas. `humedad_aire_power` mide humedad relativa del
+**aire** a 2 m. El mapa combina un corte diario de CHIRPS v3 sat
+preliminar con la cuenca H0371. Para series diarias, puedes iterar sobre
+fechas y conservar la modalidad preliminar o final en tus metadatos.
+[NASA
+POWER](https://power.larc.nasa.gov/docs/services/api/temporal/climatology/)
+· [CHIRPS v3](https://www.chc.ucsb.edu/data/chirps3)
+
+### Cobertura del suelo y mapas históricos
+
+![Mapa WorldCover 2021 de H0371 y barras de clases generales de
+cobertura de MAE 2014 y
+2016.](../reference/figures/README-cobertura-suelo.png)
+
+El piloto recorta WorldCover 2021 a la cuenca y lo remuestrea a cerca de
+**100 m**. Puedes consultar el producto de **10 m** delimitando un
+territorio. Las barras resumen las clases generales que figuran en los
+mapas históricos MAE a **1:100.000**. Para medir cambios entre fechas,
+hace falta homologar leyendas, métodos y escalas. [ESA
+WorldCover](https://esa-worldcover.org/en/data-access) · [Monitoreo de
+Bosques del MAE](https://snmb.ambiente.gob.ec/snmb/?page_id=713)
+
+### Susceptibilidad a inundaciones por territorio
+
+![Mapa del porcentaje de cada provincia en clase alta, Galápagos en
+gris, y barras de superficie alta por
+provincia.](../reference/figures/README-susceptibilidad.png)
+
+El color del mapa se calcula sobre la **superficie total de cada
+provincia**. Las barras muestran área absoluta en km². Con el ZIP MAG,
+[`geoecu_resumir_inundaciones()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_inundaciones.md)
+devuelve las clases originales y la superficie sin cobertura. Galápagos
+entra en esa última categoría. La escala 1:25.000 orienta el análisis
+territorial. [Cartografía MAG
+2024](https://www.datosabiertos.gob.ec/dataset/mapa-susceptibilidad-a-inundaciones-escala-1-25-000)
+
+### Establecimientos de salud y red vial estatal
+
+![Barras provinciales de establecimientos fijos y kilómetros de vías
+estatales en clase alta.](../reference/figures/README-exposicion.png)
+
+El panel de salud cuenta establecimientos **fijos**. El cruce conserva
+también las **8 ubicaciones registradas de unidades móviles** en clase
+alta y los registros con «No aplicable» o «Sin cobertura». El panel vial
+mide únicamente los segmentos intersectados de la red MIT. Los
+resultados incluyen tablas DPA, unidades MAE y capas para QGIS. Las
+capas históricas IGM se pueden añadir como insumo local. [Inventarios
+MSP y MIT](https://www.iedg.gob.ec/servicios/descargas/) · [Reproducir
+el cruce
+nacional](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
+### Nivel observado y lluvia estimada en H0371
+
+![Nivel máximo horario disponible por día y lluvia CHIRPS para dos
+episodios de 2026 en la estación
+H0371.](../reference/figures/README-h0371-eventos.png)
+
+Los máximos diarios se calculan con las horas disponibles del INAMHI. La
+lluvia diaria es una estimación media de CHIRPS sobre la cuenca. El
+signo × indica un día sin dato de lluvia. En el piloto puedes revisar
+qué horas faltan, comparar las series con estaciones cercanas y
+consultar los caudales medios diarios de los boletines ERFEN. [Visor
+INAMHI](https://inamhi.gob.ec/visor/) · [Series y episodios del
+piloto](https://f-slg.github.io/geoecu/articles/datos.html#dos-episodios-observados-de-2026)
+
+### Simulación de crecidas y sensibilidad a la lluvia
+
+![Caudal observado en H0371 y dos curvas simuladas para 2016, con lluvia
+de referencia y con 20 por ciento
+adicional.](../reference/figures/README-h0371-simulacion.png)
+
+El reservorio lineal usa totales de cinco días. En la evaluación de 2016
+el error RMSE fue **45,6 m³/s** frente a **44,0 m³/s** al repetir el
+caudal anterior. Con +20 % de lluvia, el pico simulado pasó de **233,8 a
+280,3 m³/s**. Sirve para explorar sensibilidad histórica al caudal. Una
+alerta, una estimación de nivel o un mapa de profundidad requieren datos
+y calibración específicos de la cuenca, el evento y el cauce. [Método y
+resultados del
+piloto](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
 
 ## Reproducir las imágenes de la página principal
 
