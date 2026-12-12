@@ -806,6 +806,17 @@ tienes allí los dos GeoPackage CONALI.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td>Referencias Natural Earth y geoBoundaries</td>
+<td>El generador las obtiene mediante <code><a href="../reference/geoecu_capas.html">geoecu_leer()</a></code> y
+reutiliza su copia en caché.</td>
+</tr>
+<tr class="even">
+<td><code>data-raw/build/piloto-h0371/ficha_msp_h0371/h0371_exposicion_msp.gpkg</code></td>
+<td>GeoPackage de la ficha MSP del piloto. Prepáralo con el <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/18_ficha_msp_h0371.py" class="external-link">script
+18</a>, después de generar el recorte de susceptibilidad y el contexto
+local.</td>
+</tr>
+<tr class="odd">
 <td><code>data-raw/insumos/cuencas_mae_n5.geojson</code></td>
 <td>Guarda la copia del servicio de nivel 5 referenciado en
 <code><a href="../reference/geoecu_capas.html">geoecu_capas()</a></code>. El cruce nacional usa el campo
@@ -853,9 +864,11 @@ nacional</a>.</td>
 </table>
 <p>En la consola de R, desde la raíz del repositorio:</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/21_figuras_tematicas.R"</span>, encoding <span class="op">=</span> <span class="st">"UTF-8"</span><span class="op">)</span></span></code></pre></div>
-<p>El generador escribe ocho PNG en <code>man/figures/</code>. Las otras
-imágenes del README se generan con
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/21_figuras_tematicas.R"</span>, encoding <span class="op">=</span> <span class="st">"UTF-8"</span><span class="op">)</span></span>
+<span><span class="fu">figuras_tematicas</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">figuras_tematicas</span><span class="op">(</span><span class="st">"h0371-exposicion"</span>, salida <span class="op">=</span> <span class="st">"mis_mapas"</span><span class="op">)</span></span></code></pre></div>
+<p>El generador escribe diez PNG en <code>man/figures/</code> de forma
+predeterminada. Las otras imágenes del README se generan con
 <code>data-raw/03_figuras_readme.R</code>. Consulta las condiciones de
 atribución de cada fuente al reutilizar las figuras.</p>
 </div>

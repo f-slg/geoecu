@@ -106,7 +106,7 @@
 </tbody>
 </table>
 <p>El análisis de exposición y el estudio de crecidas son dos aplicaciones del proyecto. El primero cruza un mapa de susceptibilidad con inventarios. El <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">piloto H0371</a> explora cómo respondería una cuenca ante cambios de lluvia. Para estimar niveles o profundidades de un evento se necesitan mediciones y modelos calibrados en esa cuenca.</p>
-<p><a href="#instalaci%C3%B3n">Instalación</a> · <a href="#galer%C3%ADa-de-capas-y-an%C3%A1lisis-tem%C3%A1ticos">Ocho figuras temáticas</a> · <a href="#cruce-nacional-de-inundaciones">Cruce nacional de inundaciones</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html">Datos y metodología</a></p>
+<p><a href="#instalaci%C3%B3n">Instalación</a> · <a href="#galer%C3%ADa-de-capas-y-an%C3%A1lisis-tem%C3%A1ticos">Diez figuras temáticas</a> · <a href="#cruce-nacional-de-inundaciones">Cruce nacional de inundaciones</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html">Datos y metodología</a></p>
 </div>
 <div class="section level2">
 <h2 id="instalación">Instalación<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n"></a>
@@ -383,7 +383,13 @@
 <div class="section level2">
 <h2 id="galería-de-capas-y-análisis-temáticos">Galería de capas y análisis temáticos<a class="anchor" aria-label="anchor" href="#galer%C3%ADa-de-capas-y-an%C3%A1lisis-tem%C3%A1ticos"></a>
 </h2>
-<p>Ocho figuras generadas con datos de Ecuador, desde el detalle urbano hasta el análisis nacional y por cuenca. Cada figura conserva sus fuentes, unidades y fecha. <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R" class="external-link">Generador de las figuras</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Insumos y pasos de reproducción</a></p>
+<p>Diez figuras generadas con datos de Ecuador, desde el detalle urbano hasta el análisis nacional y por cuenca. Cada figura conserva sus fuentes, unidades y fecha. <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R" class="external-link">Generador de las figuras</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Insumos y pasos de reproducción</a></p>
+<div class="section level3">
+<h3 id="límites-de-referencia-localidades-y-detalle-cantonal">Límites de referencia, localidades y detalle cantonal<a class="anchor" aria-label="anchor" href="#l%C3%ADmites-de-referencia-localidades-y-detalle-cantonal"></a>
+</h3>
+<p><img src="reference/figures/README-referencias.png" width="100%" alt="Mapa de Ecuador continental con localidades y contornos de referencia. Acercamiento a Puyango con parroquias CONALI y el contorno ADM2 de geoBoundaries."></p>
+<p>CONALI proporciona las geometrías y códigos para uniones DPA. Natural Earth aporta un contorno general y 37 localidades de referencia. geoBoundaries ofrece ADM0, ADM1 y ADM2 con versiones y niveles de detalle propios. El acercamiento a Puyango muestra cómo superponer estas fuentes cuando necesitas contexto para un mapa a distintas escalas. <a href="https://www.naturalearthdata.com/" class="external-link">Natural Earth</a> · <a href="https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU" class="external-link">geoBoundaries gbOpen Ecuador</a></p>
+</div>
 <div class="section level3">
 <h3 id="hidrografía-estaciones-y-cuencas">Hidrografía, estaciones y cuencas<a class="anchor" aria-label="anchor" href="#hidrograf%C3%ADa-estaciones-y-cuencas"></a>
 </h3>
@@ -466,6 +472,12 @@ Ejemplo en R
 </details>
 </div>
 <div class="section level3">
+<h3 id="mapa-de-establecimientos-y-accesos-en-h0371">Mapa de establecimientos y accesos en H0371<a class="anchor" aria-label="anchor" href="#mapa-de-establecimientos-y-accesos-en-h0371"></a>
+</h3>
+<p><img src="reference/figures/README-h0371-exposicion.png" width="100%" alt="Cuenca H0371 con polígonos de susceptibilidad alta, puntos del MSP y la E491. El segundo panel amplía el sector de 24 de Mayo en Montalvo."></p>
+<p>El mapa ubica los puntos de <strong>24 de Mayo</strong> y <strong>Estero de la Plata</strong> en la cuenca y amplía el tramo de la <strong>E491</strong> alrededor de Montalvo. El registro de Estero de la Plata requiere verificar la coordenada con el distrito. El cruce ayuda a priorizar la revisión de accesos y la continuidad de servicios. Datos de operación y transitabilidad se verifican con las instituciones responsables. <a href="https://www.iedg.gob.ec/servicios/descargas/" class="external-link">Inventarios MSP y MIT</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional">Cruce y productos para QGIS</a></p>
+</div>
+<div class="section level3">
 <h3 id="nivel-observado-y-lluvia-estimada-en-h0371">Nivel observado y lluvia estimada en H0371<a class="anchor" aria-label="anchor" href="#nivel-observado-y-lluvia-estimada-en-h0371"></a>
 </h3>
 <p><img src="reference/figures/README-h0371-eventos.png" width="100%" alt="Nivel máximo horario disponible por día y lluvia CHIRPS para dos episodios de 2026 en la estación H0371."></p>
@@ -476,6 +488,177 @@ Ejemplo en R
 </h3>
 <p><img src="reference/figures/README-h0371-simulacion.png" width="100%" alt="Caudal observado en H0371 y dos curvas simuladas para 2016, con lluvia de referencia y con 20 por ciento adicional."></p>
 <p>El reservorio lineal usa totales de cinco días. En la evaluación de 2016 el error RMSE fue <strong>45,6 m³/s</strong> frente a <strong>44,0 m³/s</strong> al repetir el caudal anterior. Con +20 % de lluvia, el pico simulado pasó de <strong>233,8 a 280,3 m³/s</strong>. Sirve para explorar sensibilidad histórica al caudal. Una alerta, una estimación de nivel o un mapa de profundidad requieren datos y calibración específicos de la cuenca, el evento y el cauce. <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">Método y resultados del piloto</a></p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="reproducir-los-mismos-mapas-en-r">Reproducir los mismos mapas en R<a class="anchor" aria-label="anchor" href="#reproducir-los-mismos-mapas-en-r"></a>
+</h2>
+<p>El generador utiliza los mismos datos, tamaños en pulgadas, resolución, paletas, leyendas y extensiones que las figuras publicadas. Ejecuta desde la raíz del repositorio con la versión de desarrollo instalada. Puedes guardar los PNG en otra carpeta para compararlos con los que están en <code>man/figures/</code>. <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Insumos de cada figura</a></p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/21_figuras_tematicas.R"</span>, encoding <span class="op">=</span> <span class="st">"UTF-8"</span><span class="op">)</span></span>
+<span><span class="va">png</span> <span class="op">&lt;-</span> <span class="fu">figuras_tematicas</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"referencias"</span>, <span class="st">"h0371-exposicion"</span><span class="op">)</span>, salida <span class="op">=</span> <span class="st">"mis_mapas"</span><span class="op">)</span></span>
+<span><span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/md5sum.html" class="external-link">md5sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="st">"man/figures"</span>, <span class="fu"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">(</span><span class="va">png</span><span class="op">)</span><span class="op">)</span>, <span class="va">png</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>En una terminal, el mismo ejemplo se ejecuta así:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="ex">Rscript</span> data-raw/21_figuras_tematicas.R referencias h0371-exposicion <span class="at">--salida</span><span class="op">=</span>mis_mapas</span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Identificador</th>
+<th>Qué genera</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>referencias</code></td>
+<td>Contorno de Ecuador, localidades y detalle CONALI/geoBoundaries en Puyango.</td>
+</tr>
+<tr>
+<td><code>hidrografia</code></td>
+<td>Cuencas MAE, inventario INAMHI y cruce de H0371 por cantón.</td>
+</tr>
+<tr>
+<td><code>osm-loja</code></td>
+<td>Mapa urbano de vías, ríos, edificios y puntos de interés.</td>
+</tr>
+<tr>
+<td><code>clima</code></td>
+<td>Temperatura y humedad mensual, con un mapa de lluvia diaria.</td>
+</tr>
+<tr>
+<td><code>cobertura-suelo</code></td>
+<td>WorldCover y resumen de clases históricas del MAE.</td>
+</tr>
+<tr>
+<td><code>susceptibilidad</code></td>
+<td>Mapa provincial y superficie de susceptibilidad alta.</td>
+</tr>
+<tr>
+<td><code>exposicion</code></td>
+<td>Comparación provincial de servicios de salud y vías estatales.</td>
+</tr>
+<tr>
+<td><code>h0371-exposicion</code></td>
+<td>Mapa de establecimientos y tramo E491, con detalle de Montalvo.</td>
+</tr>
+<tr>
+<td><code>h0371-eventos</code></td>
+<td>Nivel observado y lluvia estimada durante dos episodios.</td>
+</tr>
+<tr>
+<td><code>h0371-simulacion</code></td>
+<td>Caudal observado y sensibilidad del reservorio a más lluvia.</td>
+</tr>
+</tbody>
+</table>
+<p><code>figuras_tematicas()</code> genera las diez figuras y <code>--listar</code> muestra sus identificadores en la terminal. Para las figuras administrativas, <code>Rscript data-raw/03_figuras_readme.R --salida=mis_mapas</code> genera las seis composiciones y la lámina general de niveles en la misma carpeta. La reproducción exacta del PNG depende también de la edición del insumo, las versiones de R y sus bibliotecas gráficas, y las fuentes del sistema. El extracto OSM puede cambiar entre descargas. Conserva la copia usada si necesitas regenerar ese mapa.</p>
+</div>
+<div class="section level2">
+<h2 id="casos-de-uso-paso-a-paso">Casos de uso paso a paso<a class="anchor" aria-label="anchor" href="#casos-de-uso-paso-a-paso"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Pregunta</th>
+<th>Capas y operación</th>
+<th>Resultado práctico</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>¿En qué territorio están mis indicadores de salud o población?</td>
+<td>Agrega los datos al nivel elegido y enlázalos con CONALI por código DPA mediante <code><a href="reference/geoecu_unir.html">geoecu_unir()</a></code>.</td>
+<td>Mapas de tasas, cobertura o densidad por provincia, cantón y parroquia.</td>
+</tr>
+<tr>
+<td>¿Dónde están los servicios y cómo se conectan por carretera?</td>
+<td>Ubicaciones MSP, red vial OSM o MIT y límites DPA.</td>
+<td>Mapa de referencia para revisar accesos, priorizar visitas y preparar rutas en QGIS.</td>
+</tr>
+<tr>
+<td>¿Cuánta superficie de una cuenca queda en un cantón?</td>
+<td>Cuenca MAE o delimitada para una estación, con <code><a href="reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code>.</td>
+<td>Tabla de km² y fracción de cuenca por territorio para unir con indicadores.</td>
+</tr>
+<tr>
+<td>¿Qué condiciones meteorológicas caracterizan un territorio?</td>
+<td>Climatología mensual NASA POWER, lluvia diaria CHIRPS y límites o una cuenca.</td>
+<td>Series y mapas con unidades y períodos explícitos.</td>
+</tr>
+<tr>
+<td>¿Qué servicios cruzan áreas de susceptibilidad alta?</td>
+<td>Cartografía MAG, ubicaciones MSP, tramos MIT y límites CONALI.</td>
+<td>Inventario de cruces para planificar verificaciones territoriales.</td>
+</tr>
+<tr>
+<td>¿Cómo cambia el caudal cuando aumenta la lluvia?</td>
+<td>Lluvia y caudal de H0371, con el reservorio lineal del piloto.</td>
+<td>Comparación retrospectiva del caudal ante un escenario de lluvia.</td>
+</tr>
+</tbody>
+</table>
+<div class="section level3">
+<h3 id="inventario-de-salud-por-cantón-con-códigos-dpa">Inventario de salud por cantón con códigos DPA<a class="anchor" aria-label="anchor" href="#inventario-de-salud-por-cant%C3%B3n-con-c%C3%B3digos-dpa"></a>
+</h3>
+<p>Usa el CSV oficial del MSP. El lector filtra por los códigos publicados en el inventario. Para comparar ese DPA con el que resulta de la coordenada, usa las columnas del cruce nacional de exposición. El conteo siguiente resume ubicaciones del inventario, que incluye unidades móviles. <a href="https://www.iedg.gob.ec/servicios/descargas/" class="external-link">Inventario del MSP</a></p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">archivo_msp</span> <span class="op">&lt;-</span> <span class="st">"ruta/al/20260709_ESTABLECIMIENTOS_MSP_CONAGE.csv"</span></span>
+<span><span class="va">salud</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_leer</a></span><span class="op">(</span><span class="st">"establecimientos_salud"</span>, provincia <span class="op">=</span> <span class="st">"Loja"</span>,</span>
+<span>                     archivo <span class="op">=</span> <span class="va">archivo_msp</span><span class="op">)</span></span>
+<span><span class="va">conteo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">salud</span><span class="op">$</span><span class="va">dpa_canton</span><span class="op">)</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">conteo</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"codigo_dpa"</span>, <span class="st">"ubicaciones"</span><span class="op">)</span></span>
+<span><span class="va">mapa</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_unir.html">geoecu_unir</a></span><span class="op">(</span><span class="va">conteo</span>, codigo <span class="op">=</span> <span class="st">"codigo_dpa"</span>, nivel <span class="op">=</span> <span class="st">"canton"</span>,</span>
+<span>                    provincia <span class="op">=</span> <span class="st">"Loja"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mapa</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsf.html" class="external-link">geom_sf</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="va">ubicaciones</span><span class="op">)</span>, color <span class="op">=</span> <span class="st">"white"</span>, linewidth <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html" class="external-link">scale_fill_gradient</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"#D8ECEB"</span>, high <span class="op">=</span> <span class="st">"#176D85"</span>, na.value <span class="op">=</span> <span class="st">"grey90"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Ubicaciones del inventario MSP por cantón"</span>, fill <span class="op">=</span> <span class="st">"Ubicaciones"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_void</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="lluvia-diaria-promedio-sobre-una-cuenca">Lluvia diaria promedio sobre una cuenca<a class="anchor" aria-label="anchor" href="#lluvia-diaria-promedio-sobre-una-cuenca"></a>
+</h3>
+<p>La extracción pondera el valor de cada celda por el área que intersecta H0371. Conserva la fracción de superficie con datos antes de comparar días o productos. Para un evento rápido, revisa la resolución temporal de las series y compárala con las observaciones del INAMHI. <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">Insumos del piloto</a></p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">cuenca</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">st_read</a></span><span class="op">(</span><span class="st">"data-raw/build/piloto-h0371/h0371_cuenca_preliminar.gpkg"</span>,</span>
+<span>                     layer <span class="op">=</span> <span class="st">"cuenca"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">archivo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"data-raw/insumos/piloto-h0371/chirps-diario-prelim/"</span>,</span>
+<span>                  <span class="st">"chirps-v3.0.prelim.2026.12.05.tif"</span><span class="op">)</span></span>
+<span><span class="va">lluvia</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_leer</a></span><span class="op">(</span><span class="st">"precipitacion_chirps"</span>, archivo <span class="op">=</span> <span class="va">archivo</span>,</span>
+<span>                      fecha <span class="op">=</span> <span class="st">"2026-12-05"</span>, preliminar <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">area</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/cellSize.html" class="external-link">cellSize</a></span><span class="op">(</span><span class="va">lluvia</span>, unit <span class="op">=</span> <span class="st">"km"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">area</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="st">"km2"</span></span>
+<span><span class="va">zona</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/project.html" class="external-link">project</a></span><span class="op">(</span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/vect.html" class="external-link">vect</a></span><span class="op">(</span><span class="va">cuenca</span><span class="op">)</span>, <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/crs.html" class="external-link">crs</a></span><span class="op">(</span><span class="va">lluvia</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">celdas</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/extract.html" class="external-link">extract</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">lluvia</span>, <span class="va">area</span><span class="op">)</span>, <span class="va">zona</span>, exact <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">peso</span> <span class="op">&lt;-</span> <span class="va">celdas</span><span class="op">$</span><span class="va">km2</span> <span class="op">*</span> <span class="va">celdas</span><span class="op">$</span><span class="va">fraction</span></span>
+<span><span class="va">valida</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/is.finite.html" class="external-link">is.finite</a></span><span class="op">(</span><span class="va">celdas</span><span class="op">$</span><span class="va">precipitacion_mm</span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/is.finite.html" class="external-link">is.finite</a></span><span class="op">(</span><span class="va">peso</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  lluvia_media_mm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html" class="external-link">weighted.mean</a></span><span class="op">(</span><span class="va">celdas</span><span class="op">$</span><span class="va">precipitacion_mm</span><span class="op">[</span><span class="va">valida</span><span class="op">]</span>, <span class="va">peso</span><span class="op">[</span><span class="va">valida</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>  fraccion_con_datos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">peso</span><span class="op">[</span><span class="va">valida</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">peso</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="exportar-capas-temáticas-a-qgis-y-reutilizarlas-sin-conexión">Exportar capas temáticas a QGIS y reutilizarlas sin conexión<a class="anchor" aria-label="anchor" href="#exportar-capas-tem%C3%A1ticas-a-qgis-y-reutilizarlas-sin-conexi%C3%B3n"></a>
+</h3>
+<p>El ejemplo recorta los ríos a Montalvo y exporta dos capas en un mismo GeoPackage. Las geometrías conservan un CRS común en metros. El cruce nacional también genera un proyecto QGIS con fuentes, leyendas e indicadores ya configurados. <a href="https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional">Proyecto nacional y salidas</a></p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">parroquias</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/read_dpa.html">read_parroquias</a></span><span class="op">(</span>canton <span class="op">=</span> <span class="st">"Montalvo"</span>, resolucion <span class="op">=</span> <span class="st">"alta"</span>, crs <span class="op">=</span> <span class="fl">32717</span><span class="op">)</span></span>
+<span><span class="va">rios</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_leer</a></span><span class="op">(</span><span class="st">"rios_osm"</span>, canton <span class="op">=</span> <span class="st">"Montalvo"</span>, recortar <span class="op">=</span> <span class="cn">TRUE</span>, crs <span class="op">=</span> <span class="fl">32717</span><span class="op">)</span></span>
+<span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_write.html" class="external-link">st_write</a></span><span class="op">(</span><span class="va">parroquias</span>, <span class="st">"montalvo.gpkg"</span>, layer <span class="op">=</span> <span class="st">"parroquias"</span><span class="op">)</span></span>
+<span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_write.html" class="external-link">st_write</a></span><span class="op">(</span><span class="va">rios</span>, <span class="st">"montalvo.gpkg"</span>, layer <span class="op">=</span> <span class="st">"rios"</span><span class="op">)</span></span></code></pre></div>
+<p>Para trabajar sin conexión configura la carpeta de los GeoPackage CONALI con <code><a href="reference/geoecu_usar_carpeta.html">geoecu_usar_carpeta()</a></code> y pasa cada insumo temático local mediante <code>archivo</code>. El catálogo indica qué fuentes pueden renovarse con <code>actualizar = TRUE</code>. Mide áreas o longitudes con la geometría original en el CRS adecuado. La herramienta <code><a href="reference/reubicar_galapagos.html">reubicar_galapagos()</a></code> se usa al componer un mapa nacional con recuadro.</p>
 </div>
 </div>
 <div class="section level2">
@@ -517,7 +700,7 @@ Ejemplo en R
 <p>Muestra <strong>24 provincias</strong> y una zona en estudio. Los colores reflejan regiones naturales y los nombres provinciales aparecen sobre el continente.</p>
 <p><img src="reference/figures/README-provincias.png" width="100%" alt="Ecuador: mapa provincial por región natural, nombres oficiales y Galápagos en recuadro"></p>
 <details><summary><strong>Ver y copiar el código R exacto de esta figura</strong>
-</summary><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+</summary><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
@@ -589,7 +772,7 @@ Ejemplo en R
 <p>Mapa temático de <strong>223 cantones</strong> y dos zonas en estudio, con un indicador verificable obtenido directamente del catálogo <code>dpa</code>. La escala de colores es <strong>logarítmica</strong>.</p>
 <p><img src="reference/figures/README-cantones.png" width="100%" alt="Mapa nacional de cantones por número de parroquias, límites provinciales y Galápagos"></p>
 <details><summary><strong>Ver y copiar el código R exacto de esta figura</strong>
-</summary><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+</summary><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
@@ -648,7 +831,7 @@ Ejemplo en R
 <p>Combina dos vistas: clasificación de <strong>1048 parroquias</strong> y tres zonas en estudio, y detalle de <strong>Puyango (Loja)</strong> con sus nombres parroquiales en resolución alta.</p>
 <p><img src="reference/figures/README-parroquias.png" width="100%" alt="Mapa nacional de parroquias según tipo y acercamiento de Puyango Loja con etiquetas parroquiales"></p>
 <details><summary><strong>Ver y copiar el código R exacto de esta figura</strong>
-</summary><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+</summary><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com" class="external-link">patchwork</a></span><span class="op">)</span></span>
@@ -719,7 +902,7 @@ Ejemplo en R
 <p>El recuadro muestra <strong>Galápagos reubicado</strong>, superpuesto a un mapa de cantones coloreados por número de parroquias. Es una composición <strong>solo para visualización</strong>, no para cálculos de área o distancias.</p>
 <p><img src="reference/figures/README-nacional.png" width="100%" alt="Mapa temático cantonal por número de parroquias y Galápagos reubicado"></p>
 <details><summary><strong>Ver y copiar el código R exacto de esta figura</strong>
-</summary><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+</summary><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
@@ -772,7 +955,7 @@ Ejemplo en R
 <p>Ejemplo de detalle con los <strong>16 cantones y 94 parroquias de Loja</strong>, límites cantonales resaltados y nombres de cantón. Se utilizan las capas de alta resolución.</p>
 <p><img src="reference/figures/README-loja.png" width="100%" alt="Mapa de Loja con 16 cantones y 94 parroquias etiquetadas por cantón"></p>
 <details><summary><strong>Ver y copiar el código R exacto de esta figura</strong>
-</summary><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+</summary><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
@@ -824,7 +1007,7 @@ Ejemplo en R
 <p>Combina <code>area_km2</code> de geoecu con la <strong>población 2026 del INEC</strong>, disponible en el paquete hermano <a href="https://f-slg.github.io/pobecu/" class="external-link">pobecu</a>, para obtener <strong>habitantes por km²</strong> en los tres niveles con una <strong>escala logarítmica común</strong>. La población usa las divisiones del Censo 2022, así que las unidades creadas después se suman a aquella de la que se separaron: los cantones Borbón y Sevilla Don Bosco, y las parroquias Sosote, Shuar Pastaza, Juan Montalvo, La Magdalena, La Primavera y Miss Ecuador. Las cifras parroquiales son una estimación de pobecu, no oficial.</p>
 <p><img src="reference/figures/README-densidad.png" width="100%" alt="Tres mapas de Ecuador con la densidad poblacional en habitantes por kilómetro cuadrado por provincia, cantón y parroquia, con una escala común y Galápagos en recuadro"></p>
 <details><summary><strong>Ver y copiar el código R exacto de esta figura</strong>
-</summary><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+</summary><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pobecu")</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
@@ -983,15 +1166,15 @@ Ejemplo en R
 <p>Salas Guerrero, R. F. (2026). <em>geoecu: Maps of the Provinces, Cantons and Parishes of Ecuador (Mapas de Provincias, Cantones y Parroquias del Ecuador)</em>. R package version 0.4.2. <a href="https://doi.org/10.32614/CRAN.package.geoecu" class="external-link uri">https://doi.org/10.32614/CRAN.package.geoecu</a></p>
 </blockquote>
 <p>En BibTeX:</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="va">@Manual</span>{<span class="ot">geoecu</span>,</span>
-<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>  <span class="dt">title</span>  = {geoecu: Maps of the Provinces, Cantons and Parishes of Ecuador</span>
-<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>            (Mapas de Provincias, Cantones y Parroquias del Ecuador)},</span>
-<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>  <span class="dt">author</span> = {Ronald Fabricio {Salas Guerrero}},</span>
-<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
-<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>  <span class="dt">note</span>   = {R package version 0.4.2},</span>
-<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>  <span class="dt">doi</span>    = {10.32614/CRAN.package.geoecu},</span>
-<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a>  <span class="dt">url</span>    = {https://CRAN.R-project.org/package=geoecu},</span>
-<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="va">@Manual</span>{<span class="ot">geoecu</span>,</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>  <span class="dt">title</span>  = {geoecu: Maps of the Provinces, Cantons and Parishes of Ecuador</span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>            (Mapas de Provincias, Cantones y Parroquias del Ecuador)},</span>
+<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>  <span class="dt">author</span> = {Ronald Fabricio {Salas Guerrero}},</span>
+<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
+<span id="cb29-6"><a href="#cb29-6" tabindex="-1"></a>  <span class="dt">note</span>   = {R package version 0.4.2},</span>
+<span id="cb29-7"><a href="#cb29-7" tabindex="-1"></a>  <span class="dt">doi</span>    = {10.32614/CRAN.package.geoecu},</span>
+<span id="cb29-8"><a href="#cb29-8" tabindex="-1"></a>  <span class="dt">url</span>    = {https://CRAN.R-project.org/package=geoecu},</span>
+<span id="cb29-9"><a href="#cb29-9" tabindex="-1"></a>}</span></code></pre></div>
 <p>Desde R, <code>citation("geoecu")</code> devuelve la misma referencia, y en GitHub el botón <strong>Cite this repository</strong> la ofrece en APA y BibTeX.</p>
 <p>Al usar los datos, cita también la fuente, como pide el CONALI:</p>
 <pre><code>Comité Nacional de Límites Internos (CONALI), Ministerio de Gobierno del

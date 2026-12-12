@@ -2,10 +2,11 @@
 
 ## geoecu (development version)
 
-- Los README y la galería web incluyen ocho figuras temáticas
+- Los README y la galería web incluyen diez figuras temáticas
   reproducibles de hidrografía, OpenStreetMap, clima, cobertura del
   suelo, susceptibilidad, exposición y análisis de crecidas. El artículo
-  de datos enumera los insumos.
+  de datos enumera los insumos. El generador permite elegir figuras y
+  carpeta de salida desde R o Rscript.
 
 - El repositorio incorpora un flujo reproducible de exposición a
   inundaciones con datos MAG, MSP, MIT y MAE. Genera tablas nacionales,

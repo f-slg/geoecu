@@ -166,12 +166,27 @@ reubicadas** mediante
 
 ## Galería de capas y análisis temáticos
 
-Ocho figuras generadas con datos de Ecuador, desde el detalle urbano
+Diez figuras generadas con datos de Ecuador, desde el detalle urbano
 hasta el análisis nacional y por cuenca. Cada figura conserva sus
 fuentes, unidades y fecha. [Generador de las
 figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R)
 · [Insumos y pasos de
 reproducción](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
+
+### Límites de referencia, localidades y detalle cantonal
+
+![Mapa de Ecuador continental con localidades y contornos de referencia.
+Acercamiento a Puyango con parroquias CONALI y el contorno ADM2 de
+geoBoundaries.](../reference/figures/README-referencias.png)
+
+CONALI proporciona las geometrías y códigos para uniones DPA. Natural
+Earth aporta un contorno general y 37 localidades de referencia.
+geoBoundaries ofrece ADM0, ADM1 y ADM2 con versiones y niveles de
+detalle propios. El acercamiento a Puyango muestra cómo superponer estas
+fuentes cuando necesitas contexto para un mapa a distintas escalas.
+[Natural Earth](https://www.naturalearthdata.com/) · [geoBoundaries
+gbOpen
+Ecuador](https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU)
 
 ### Hidrografía, estaciones y cuencas
 
@@ -261,6 +276,22 @@ MSP y MIT](https://www.iedg.gob.ec/servicios/descargas/) · [Reproducir
 el cruce
 nacional](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
 
+### Mapa de establecimientos y accesos en H0371
+
+![Cuenca H0371 con polígonos de susceptibilidad alta, puntos del MSP y
+la E491. El segundo panel amplía el sector de 24 de Mayo en
+Montalvo.](../reference/figures/README-h0371-exposicion.png)
+
+El mapa ubica los puntos de **24 de Mayo** y **Estero de la Plata** en
+la cuenca y amplía el tramo de la **E491** alrededor de Montalvo. El
+registro de Estero de la Plata requiere verificar la coordenada con el
+distrito. El cruce ayuda a priorizar la revisión de accesos y la
+continuidad de servicios. Datos de operación y transitabilidad se
+verifican con las instituciones responsables. [Inventarios MSP y
+MIT](https://www.iedg.gob.ec/servicios/descargas/) · [Cruce y productos
+para
+QGIS](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
 ### Nivel observado y lluvia estimada en H0371
 
 ![Nivel máximo horario disponible por día y lluvia CHIRPS para dos
@@ -299,6 +330,8 @@ usa una copia del repositorio y ejecuta:
 
 # Desde la raíz del repositorio, en la consola de R:
 source("data-raw/03_figuras_readme.R")
+source("data-raw/21_figuras_tematicas.R", encoding = "UTF-8")
+figuras_tematicas(c("referencias", "h0371-exposicion"), salida = "mis_mapas")
 ```
 
 Este script utiliza `ggplot2`, `patchwork` y `scales`. Las figuras

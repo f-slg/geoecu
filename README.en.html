@@ -62,7 +62,7 @@
 </tr><tr><td>Identify health services and roads in high-susceptibility areas</td>
 <td>The repository workflow intersects MAG polygons with the 2026 MSP inventory and MIT state roads, then exports a GeoPackage and tables by DPA code and watershed for R and QGIS.</td>
 </tr></tbody></table><p>The exposure analysis overlays mapped susceptibility and infrastructure. The <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">H0371 watershed pilot</a> explores how streamflow responds to rainfall. Event-specific water levels and flood depths require observations and models calibrated for the watershed.</p>
-<p><a href="#installation">Installation</a> · <a href="#thematic-maps-and-analysis">Eight thematic figures</a> · <a href="#national-flood-exposure-workflow">National flood exposure workflow</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html">Data and methods</a></p>
+<p><a href="#installation">Installation</a> · <a href="#thematic-maps-and-analysis">Ten thematic figures</a> · <a href="#national-flood-exposure-workflow">National flood exposure workflow</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html">Data and methods</a></p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a></h2>
@@ -222,7 +222,12 @@
 </div>
 <div class="section level2">
 <h2 id="thematic-maps-and-analysis">Thematic maps and analysis<a class="anchor" aria-label="anchor" href="#thematic-maps-and-analysis"></a></h2>
-<p>Eight figures based on Ecuadorian data, from city detail to national and watershed analysis. Each figure identifies its sources, units and date. <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R" class="external-link">Figure generator</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Inputs and reproduction steps in Spanish</a></p>
+<p>Ten figures based on Ecuadorian data, from city detail to national and watershed analysis. Each figure identifies its sources, units and date. <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R" class="external-link">Figure generator</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Inputs and reproduction steps in Spanish</a></p>
+<div class="section level3">
+<h3 id="reference-boundaries-populated-places-and-canton-detail">Reference boundaries, populated places and canton detail<a class="anchor" aria-label="anchor" href="#reference-boundaries-populated-places-and-canton-detail"></a></h3>
+<p><img src="reference/figures/README-referencias.png" width="100%" alt="Mainland Ecuador with populated places and reference boundaries, alongside Puyango with CONALI parishes and the geoBoundaries ADM2 outline."></p>
+<p>CONALI supplies official DPA geometries and join keys. Natural Earth adds a national reference outline and 37 selected populated places. geoBoundaries provides ADM0, ADM1 and ADM2 summaries. The Puyango detail shows how these sources appear when they are overlaid. <a href="https://www.naturalearthdata.com/" class="external-link">Natural Earth</a> · <a href="https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU" class="external-link">geoBoundaries gbOpen Ecuador</a></p>
+</div>
 <div class="section level3">
 <h3 id="hydrography-stations-and-watersheds">Hydrography, stations and watersheds<a class="anchor" aria-label="anchor" href="#hydrography-stations-and-watersheds"></a></h3>
 <p><img src="reference/figures/README-hidrografia.png" width="100%" alt="Mainland map of MAE watersheds and INAMHI stations. Bars show H0371 area in five cantons."></p>
@@ -254,6 +259,11 @@
 <p>The health chart counts <strong>fixed facilities</strong>. The workflow also records <strong>8 mobile-unit locations</strong> in the high class and distinguishes <em>Not applicable</em> from <em>Outside map coverage</em>. Road lengths refer to MIT segments within the high class. Outputs include DPA and MAE summaries and QGIS layers. Local IGM layers can be added as historical context. <a href="https://www.iedg.gob.ec/servicios/descargas/" class="external-link">MSP and MIT inventories</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional">Reproduce the national workflow</a></p>
 </div>
 <div class="section level3">
+<h3 id="health-facilities-and-access-routes-in-h0371">Health facilities and access routes in H0371<a class="anchor" aria-label="anchor" href="#health-facilities-and-access-routes-in-h0371"></a></h3>
+<p><img src="reference/figures/README-h0371-exposicion.png" width="100%" alt="H0371 watershed with high-susceptibility polygons, MSP facilities and the E491. An inset zooms in on 24 de Mayo in Montalvo."></p>
+<p>The map shows <strong>24 de Mayo</strong> and <strong>Estero de la Plata</strong> in the watershed and zooms in on the <strong>E491</strong> near Montalvo. The health district should verify the recorded Estero de la Plata coordinates. The overlay helps prioritize access checks and continuity of care. <a href="https://www.iedg.gob.ec/servicios/descargas/" class="external-link">MSP and MIT inventories</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional">Workflow and QGIS outputs</a></p>
+</div>
+<div class="section level3">
 <h3 id="recorded-river-levels-and-estimated-rainfall-at-h0371">Recorded river levels and estimated rainfall at H0371<a class="anchor" aria-label="anchor" href="#recorded-river-levels-and-estimated-rainfall-at-h0371"></a></h3>
 <p><img src="reference/figures/README-h0371-eventos.png" width="100%" alt="Highest available hourly water level per day and CHIRPS rainfall for two 2026 episodes at H0371."></p>
 <p>Daily maxima use the hourly INAMHI readings available on each day. Rainfall is the CHIRPS daily basin estimate. A cross marks a day with no rainfall data. The pilot preserves missing hours and includes nearby rain gauges and daily discharge values from ERFEN bulletins. <a href="https://inamhi.gob.ec/visor/" class="external-link">INAMHI viewer</a> · <a href="https://f-slg.github.io/geoecu/articles/datos.html#dos-episodios-observados-de-2026">Pilot observations</a></p>
@@ -263,6 +273,14 @@
 <p><img src="reference/figures/README-h0371-simulacion.png" width="100%" alt="Observed H0371 streamflow and two 2016 simulations with baseline rainfall and 20 percent additional rainfall."></p>
 <p>The linear-reservoir model uses five-day rainfall totals. On the 2016 evaluation set, its RMSE was <strong>45.6 m³/s</strong>, compared with <strong>44.0 m³/s</strong> when repeating the previous discharge. Adding 20% rainfall increased the simulated peak from <strong>233.8 to 280.3 m³/s</strong>. Event-specific stages, flood depths and warnings require local calibration and observations. <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">Pilot methods and results</a></p>
 </div>
+</div>
+<div class="section level2">
+<h2 id="reproduce-the-same-figures-in-r">Reproduce the same figures in R<a class="anchor" aria-label="anchor" href="#reproduce-the-same-figures-in-r"></a></h2>
+<p>Run from the repository root with the development package installed. The generator uses the inputs and plot settings of the published figures. Save a separate copy to compare with the PNGs in <code>man/figures/</code>. <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Inputs and reproduction instructions</a></p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/21_figuras_tematicas.R"</span>, encoding <span class="op">=</span> <span class="st">"UTF-8"</span><span class="op">)</span></span>
+<span><span class="fu">figuras_tematicas</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"referencias"</span>, <span class="st">"h0371-exposicion"</span><span class="op">)</span>, salida <span class="op">=</span> <span class="st">"my_maps"</span><span class="op">)</span></span></code></pre></div>
+<p>From a terminal, use <code>Rscript data-raw/21_figuras_tematicas.R --listar</code> for all figure IDs. With no figure IDs, the script renders all ten. Exact PNG comparison also depends on source editions, R, graphic libraries and system fonts. <a href="https://github.com/f-slg/geoecu#casos-de-uso-paso-a-paso" class="external-link">Worked use cases in Spanish</a></p>
 </div>
 <div class="section level2">
 <h2 id="map-gallery">Map gallery<a class="anchor" aria-label="anchor" href="#map-gallery"></a></h2>
@@ -375,15 +393,15 @@
 <p>Salas Guerrero, R. F. (2026). <em>geoecu: Maps of the Provinces, Cantons and Parishes of Ecuador (Mapas de Provincias, Cantones y Parroquias del Ecuador)</em>. R package version 0.4.2. <a href="https://doi.org/10.32614/CRAN.package.geoecu" class="external-link uri">https://doi.org/10.32614/CRAN.package.geoecu</a></p>
 </blockquote>
 <p>BibTeX:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="va">@Manual</span>{<span class="ot">geoecu</span>,</span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="dt">title</span>  = {geoecu: Maps of the Provinces, Cantons and Parishes of Ecuador</span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>            (Mapas de Provincias, Cantones y Parroquias del Ecuador)},</span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="dt">author</span> = {Ronald Fabricio {Salas Guerrero}},</span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  <span class="dt">note</span>   = {R package version 0.4.2},</span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>  <span class="dt">doi</span>    = {10.32614/CRAN.package.geoecu},</span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  <span class="dt">url</span>    = {https://CRAN.R-project.org/package=geoecu},</span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="va">@Manual</span>{<span class="ot">geoecu</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="dt">title</span>  = {geoecu: Maps of the Provinces, Cantons and Parishes of Ecuador</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>            (Mapas de Provincias, Cantones y Parroquias del Ecuador)},</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="dt">author</span> = {Ronald Fabricio {Salas Guerrero}},</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="dt">note</span>   = {R package version 0.4.2},</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="dt">doi</span>    = {10.32614/CRAN.package.geoecu},</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>  <span class="dt">url</span>    = {https://CRAN.R-project.org/package=geoecu},</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>}</span></code></pre></div>
 <p>From R, <code>citation("geoecu")</code> returns the same reference, and on GitHub the <strong>Cite this repository</strong> button offers it in APA and BibTeX.</p>
 <p>When using the data, please also cite the source, as CONALI requests:</p>
 <pre><code>Comité Nacional de Límites Internos (CONALI), Ministerio de Gobierno del

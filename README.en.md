@@ -51,7 +51,7 @@ explores how streamflow responds to rainfall. Event-specific water
 levels and flood depths require observations and models calibrated for
 the watershed.
 
-[Installation](#installation) · [Eight thematic
+[Installation](#installation) · [Ten thematic
 figures](#thematic-maps-and-analysis) · [National flood exposure
 workflow](#national-flood-exposure-workflow) · [Data and
 methods](https://f-slg.github.io/geoecu/articles/datos.html)
@@ -330,12 +330,25 @@ Spanish](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
 
 ## Thematic maps and analysis
 
-Eight figures based on Ecuadorian data, from city detail to national and
+Ten figures based on Ecuadorian data, from city detail to national and
 watershed analysis. Each figure identifies its sources, units and date.
 [Figure
 generator](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R)
 · [Inputs and reproduction steps in
 Spanish](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
+
+### Reference boundaries, populated places and canton detail
+
+![Mainland Ecuador with populated places and reference boundaries,
+alongside Puyango with CONALI parishes and the geoBoundaries ADM2
+outline.](reference/figures/README-referencias.png)
+
+CONALI supplies official DPA geometries and join keys. Natural Earth
+adds a national reference outline and 37 selected populated places.
+geoBoundaries provides ADM0, ADM1 and ADM2 summaries. The Puyango detail
+shows how these sources appear when they are overlaid. [Natural
+Earth](https://www.naturalearthdata.com/) · [geoBoundaries gbOpen
+Ecuador](https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU)
 
 ### Hydrography, stations and watersheds
 
@@ -416,6 +429,20 @@ and QGIS layers. Local IGM layers can be added as historical context.
 · [Reproduce the national
 workflow](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
 
+### Health facilities and access routes in H0371
+
+![H0371 watershed with high-susceptibility polygons, MSP facilities and
+the E491. An inset zooms in on 24 de Mayo in
+Montalvo.](reference/figures/README-h0371-exposicion.png)
+
+The map shows **24 de Mayo** and **Estero de la Plata** in the watershed
+and zooms in on the **E491** near Montalvo. The health district should
+verify the recorded Estero de la Plata coordinates. The overlay helps
+prioritize access checks and continuity of care. [MSP and MIT
+inventories](https://www.iedg.gob.ec/servicios/descargas/) · [Workflow
+and QGIS
+outputs](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
 ### Recorded river levels and estimated rainfall at H0371
 
 ![Highest available hourly water level per day and CHIRPS rainfall for
@@ -441,6 +468,26 @@ simulated peak from **233.8 to 280.3 m³/s**. Event-specific stages,
 flood depths and warnings require local calibration and observations.
 [Pilot methods and
 results](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
+
+## Reproduce the same figures in R
+
+Run from the repository root with the development package installed. The
+generator uses the inputs and plot settings of the published figures.
+Save a separate copy to compare with the PNGs in `man/figures/`. [Inputs
+and reproduction
+instructions](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
+
+``` r
+
+source("data-raw/21_figuras_tematicas.R", encoding = "UTF-8")
+figuras_tematicas(c("referencias", "h0371-exposicion"), salida = "my_maps")
+```
+
+From a terminal, use `Rscript data-raw/21_figuras_tematicas.R --listar`
+for all figure IDs. With no figure IDs, the script renders all ten.
+Exact PNG comparison also depends on source editions, R, graphic
+libraries and system fonts. [Worked use cases in
+Spanish](https://github.com/f-slg/geoecu#casos-de-uso-paso-a-paso)
 
 ## Map gallery
 

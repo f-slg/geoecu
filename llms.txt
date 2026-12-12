@@ -36,7 +36,7 @@ explora cómo respondería una cuenca ante cambios de lluvia. Para estimar
 niveles o profundidades de un evento se necesitan mediciones y modelos
 calibrados en esa cuenca.
 
-[Instalación](#instalaci%C3%B3n) · [Ocho figuras
+[Instalación](#instalaci%C3%B3n) · [Diez figuras
 temáticas](#galer%C3%ADa-de-capas-y-an%C3%A1lisis-tem%C3%A1ticos) ·
 [Cruce nacional de inundaciones](#cruce-nacional-de-inundaciones) ·
 [Datos y
@@ -358,12 +358,27 @@ cruce](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
 
 ## Galería de capas y análisis temáticos
 
-Ocho figuras generadas con datos de Ecuador, desde el detalle urbano
+Diez figuras generadas con datos de Ecuador, desde el detalle urbano
 hasta el análisis nacional y por cuenca. Cada figura conserva sus
 fuentes, unidades y fecha. [Generador de las
 figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R)
 · [Insumos y pasos de
 reproducción](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
+
+### Límites de referencia, localidades y detalle cantonal
+
+![Mapa de Ecuador continental con localidades y contornos de referencia.
+Acercamiento a Puyango con parroquias CONALI y el contorno ADM2 de
+geoBoundaries.](reference/figures/README-referencias.png)
+
+CONALI proporciona las geometrías y códigos para uniones DPA. Natural
+Earth aporta un contorno general y 37 localidades de referencia.
+geoBoundaries ofrece ADM0, ADM1 y ADM2 con versiones y niveles de
+detalle propios. El acercamiento a Puyango muestra cómo superponer estas
+fuentes cuando necesitas contexto para un mapa a distintas escalas.
+[Natural Earth](https://www.naturalearthdata.com/) · [geoBoundaries
+gbOpen
+Ecuador](https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU)
 
 ### Hidrografía, estaciones y cuencas
 
@@ -508,6 +523,22 @@ exposicion <- read.csv(ruta, colClasses = c(codigo_dpa = "character"))
 subset(exposicion, nivel == "canton" & msp_fijos_en_alta > 0)
 ```
 
+### Mapa de establecimientos y accesos en H0371
+
+![Cuenca H0371 con polígonos de susceptibilidad alta, puntos del MSP y
+la E491. El segundo panel amplía el sector de 24 de Mayo en
+Montalvo.](reference/figures/README-h0371-exposicion.png)
+
+El mapa ubica los puntos de **24 de Mayo** y **Estero de la Plata** en
+la cuenca y amplía el tramo de la **E491** alrededor de Montalvo. El
+registro de Estero de la Plata requiere verificar la coordenada con el
+distrito. El cruce ayuda a priorizar la revisión de accesos y la
+continuidad de servicios. Datos de operación y transitabilidad se
+verifican con las instituciones responsables. [Inventarios MSP y
+MIT](https://www.iedg.gob.ec/servicios/descargas/) · [Cruce y productos
+para
+QGIS](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
 ### Nivel observado y lluvia estimada en H0371
 
 ![Nivel máximo horario disponible por día y lluvia CHIRPS para dos
@@ -536,6 +567,147 @@ alerta, una estimación de nivel o un mapa de profundidad requieren datos
 y calibración específicos de la cuenca, el evento y el cauce. [Método y
 resultados del
 piloto](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
+
+## Reproducir los mismos mapas en R
+
+El generador utiliza los mismos datos, tamaños en pulgadas, resolución,
+paletas, leyendas y extensiones que las figuras publicadas. Ejecuta
+desde la raíz del repositorio con la versión de desarrollo instalada.
+Puedes guardar los PNG en otra carpeta para compararlos con los que
+están en `man/figures/`. [Insumos de cada
+figura](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
+
+``` r
+
+source("data-raw/21_figuras_tematicas.R", encoding = "UTF-8")
+png <- figuras_tematicas(c("referencias", "h0371-exposicion"), salida = "mis_mapas")
+tools::md5sum(c(file.path("man/figures", basename(png)), png))
+```
+
+En una terminal, el mismo ejemplo se ejecuta así:
+
+``` sh
+Rscript data-raw/21_figuras_tematicas.R referencias h0371-exposicion --salida=mis_mapas
+```
+
+| Identificador | Qué genera |
+|----|----|
+| `referencias` | Contorno de Ecuador, localidades y detalle CONALI/geoBoundaries en Puyango. |
+| `hidrografia` | Cuencas MAE, inventario INAMHI y cruce de H0371 por cantón. |
+| `osm-loja` | Mapa urbano de vías, ríos, edificios y puntos de interés. |
+| `clima` | Temperatura y humedad mensual, con un mapa de lluvia diaria. |
+| `cobertura-suelo` | WorldCover y resumen de clases históricas del MAE. |
+| `susceptibilidad` | Mapa provincial y superficie de susceptibilidad alta. |
+| `exposicion` | Comparación provincial de servicios de salud y vías estatales. |
+| `h0371-exposicion` | Mapa de establecimientos y tramo E491, con detalle de Montalvo. |
+| `h0371-eventos` | Nivel observado y lluvia estimada durante dos episodios. |
+| `h0371-simulacion` | Caudal observado y sensibilidad del reservorio a más lluvia. |
+
+`figuras_tematicas()` genera las diez figuras y `--listar` muestra sus
+identificadores en la terminal. Para las figuras administrativas,
+`Rscript data-raw/03_figuras_readme.R --salida=mis_mapas` genera las
+seis composiciones y la lámina general de niveles en la misma carpeta.
+La reproducción exacta del PNG depende también de la edición del insumo,
+las versiones de R y sus bibliotecas gráficas, y las fuentes del
+sistema. El extracto OSM puede cambiar entre descargas. Conserva la
+copia usada si necesitas regenerar ese mapa.
+
+## Casos de uso paso a paso
+
+| Pregunta | Capas y operación | Resultado práctico |
+|----|----|----|
+| ¿En qué territorio están mis indicadores de salud o población? | Agrega los datos al nivel elegido y enlázalos con CONALI por código DPA mediante [`geoecu_unir()`](https://f-slg.github.io/geoecu/reference/geoecu_unir.md). | Mapas de tasas, cobertura o densidad por provincia, cantón y parroquia. |
+| ¿Dónde están los servicios y cómo se conectan por carretera? | Ubicaciones MSP, red vial OSM o MIT y límites DPA. | Mapa de referencia para revisar accesos, priorizar visitas y preparar rutas en QGIS. |
+| ¿Cuánta superficie de una cuenca queda en un cantón? | Cuenca MAE o delimitada para una estación, con [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md). | Tabla de km² y fracción de cuenca por territorio para unir con indicadores. |
+| ¿Qué condiciones meteorológicas caracterizan un territorio? | Climatología mensual NASA POWER, lluvia diaria CHIRPS y límites o una cuenca. | Series y mapas con unidades y períodos explícitos. |
+| ¿Qué servicios cruzan áreas de susceptibilidad alta? | Cartografía MAG, ubicaciones MSP, tramos MIT y límites CONALI. | Inventario de cruces para planificar verificaciones territoriales. |
+| ¿Cómo cambia el caudal cuando aumenta la lluvia? | Lluvia y caudal de H0371, con el reservorio lineal del piloto. | Comparación retrospectiva del caudal ante un escenario de lluvia. |
+
+### Inventario de salud por cantón con códigos DPA
+
+Usa el CSV oficial del MSP. El lector filtra por los códigos publicados
+en el inventario. Para comparar ese DPA con el que resulta de la
+coordenada, usa las columnas del cruce nacional de exposición. El conteo
+siguiente resume ubicaciones del inventario, que incluye unidades
+móviles. [Inventario del
+MSP](https://www.iedg.gob.ec/servicios/descargas/)
+
+``` r
+
+library(geoecu)
+library(ggplot2)
+
+archivo_msp <- "ruta/al/20260709_ESTABLECIMIENTOS_MSP_CONAGE.csv"
+salud <- geoecu_leer("establecimientos_salud", provincia = "Loja",
+                     archivo = archivo_msp)
+conteo <- as.data.frame(table(salud$dpa_canton), stringsAsFactors = FALSE)
+names(conteo) <- c("codigo_dpa", "ubicaciones")
+mapa <- geoecu_unir(conteo, codigo = "codigo_dpa", nivel = "canton",
+                    provincia = "Loja")
+
+ggplot(mapa) +
+  geom_sf(aes(fill = ubicaciones), color = "white", linewidth = 0.25) +
+  scale_fill_gradient(low = "#D8ECEB", high = "#176D85", na.value = "grey90") +
+  labs(title = "Ubicaciones del inventario MSP por cantón", fill = "Ubicaciones") +
+  theme_void()
+```
+
+### Lluvia diaria promedio sobre una cuenca
+
+La extracción pondera el valor de cada celda por el área que intersecta
+H0371. Conserva la fracción de superficie con datos antes de comparar
+días o productos. Para un evento rápido, revisa la resolución temporal
+de las series y compárala con las observaciones del INAMHI. [Insumos del
+piloto](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
+
+``` r
+
+library(geoecu)
+
+cuenca <- sf::st_read("data-raw/build/piloto-h0371/h0371_cuenca_preliminar.gpkg",
+                     layer = "cuenca", quiet = TRUE)
+archivo <- paste0("data-raw/insumos/piloto-h0371/chirps-diario-prelim/",
+                  "chirps-v3.0.prelim.2026.12.05.tif")
+lluvia <- geoecu_leer("precipitacion_chirps", archivo = archivo,
+                      fecha = "2026-12-05", preliminar = TRUE)
+area <- terra::cellSize(lluvia, unit = "km")
+names(area) <- "km2"
+zona <- terra::project(terra::vect(cuenca), terra::crs(lluvia))
+celdas <- terra::extract(c(lluvia, area), zona, exact = TRUE)
+peso <- celdas$km2 * celdas$fraction
+valida <- is.finite(celdas$precipitacion_mm) & is.finite(peso)
+c(
+  lluvia_media_mm = weighted.mean(celdas$precipitacion_mm[valida], peso[valida]),
+  fraccion_con_datos = sum(peso[valida]) / sum(peso, na.rm = TRUE)
+)
+```
+
+### Exportar capas temáticas a QGIS y reutilizarlas sin conexión
+
+El ejemplo recorta los ríos a Montalvo y exporta dos capas en un mismo
+GeoPackage. Las geometrías conservan un CRS común en metros. El cruce
+nacional también genera un proyecto QGIS con fuentes, leyendas e
+indicadores ya configurados. [Proyecto nacional y
+salidas](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
+``` r
+
+library(geoecu)
+
+parroquias <- read_parroquias(canton = "Montalvo", resolucion = "alta", crs = 32717)
+rios <- geoecu_leer("rios_osm", canton = "Montalvo", recortar = TRUE, crs = 32717)
+sf::st_write(parroquias, "montalvo.gpkg", layer = "parroquias")
+sf::st_write(rios, "montalvo.gpkg", layer = "rios")
+```
+
+Para trabajar sin conexión configura la carpeta de los GeoPackage CONALI
+con
+[`geoecu_usar_carpeta()`](https://f-slg.github.io/geoecu/reference/geoecu_usar_carpeta.md)
+y pasa cada insumo temático local mediante `archivo`. El catálogo indica
+qué fuentes pueden renovarse con `actualizar = TRUE`. Mide áreas o
+longitudes con la geometría original en el CRS adecuado. La herramienta
+[`reubicar_galapagos()`](https://f-slg.github.io/geoecu/reference/reubicar_galapagos.md)
+se usa al componer un mapa nacional con recuadro.
 
 ## Galería de mapas y código reproducible
 

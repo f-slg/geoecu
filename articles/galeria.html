@@ -216,11 +216,22 @@ geometrías reubicadas</strong> mediante
 <div class="section level2">
 <h2 id="galeria-tematica">Galería de capas y análisis temáticos<a class="anchor" aria-label="anchor" href="#galeria-tematica"></a>
 </h2>
-<p>Ocho figuras generadas con datos de Ecuador, desde el detalle urbano
+<p>Diez figuras generadas con datos de Ecuador, desde el detalle urbano
 hasta el análisis nacional y por cuenca. Cada figura conserva sus
 fuentes, unidades y fecha. <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R" class="external-link">Generador
 de las figuras</a> · <a href="datos.html#figuras-tematicas">Insumos y
 pasos de reproducción</a></p>
+<div class="section level3">
+<h3 id="límites-de-referencia-localidades-y-detalle-cantonal">Límites de referencia, localidades y detalle cantonal<a class="anchor" aria-label="anchor" href="#l%C3%ADmites-de-referencia-localidades-y-detalle-cantonal"></a>
+</h3>
+<p><img src="../reference/figures/README-referencias.png" width="100%" alt="Mapa de Ecuador continental con localidades y contornos de referencia. Acercamiento a Puyango con parroquias CONALI y el contorno ADM2 de geoBoundaries."></p>
+<p>CONALI proporciona las geometrías y códigos para uniones DPA. Natural
+Earth aporta un contorno general y 37 localidades de referencia.
+geoBoundaries ofrece ADM0, ADM1 y ADM2 con versiones y niveles de
+detalle propios. El acercamiento a Puyango muestra cómo superponer estas
+fuentes cuando necesitas contexto para un mapa a distintas escalas. <a href="https://www.naturalearthdata.com/" class="external-link">Natural Earth</a> · <a href="https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU" class="external-link">geoBoundaries
+gbOpen Ecuador</a></p>
+</div>
 <div class="section level3">
 <h3 id="hidrografía-estaciones-y-cuencas">Hidrografía, estaciones y cuencas<a class="anchor" aria-label="anchor" href="#hidrograf%C3%ADa-estaciones-y-cuencas"></a>
 </h3>
@@ -297,6 +308,20 @@ MIT</a> · <a href="datos.html#exposicion-nacional">Reproducir el cruce
 nacional</a></p>
 </div>
 <div class="section level3">
+<h3 id="mapa-de-establecimientos-y-accesos-en-h0371">Mapa de establecimientos y accesos en H0371<a class="anchor" aria-label="anchor" href="#mapa-de-establecimientos-y-accesos-en-h0371"></a>
+</h3>
+<p><img src="../reference/figures/README-h0371-exposicion.png" width="100%" alt="Cuenca H0371 con polígonos de susceptibilidad alta, puntos del MSP y la E491. El segundo panel amplía el sector de 24 de Mayo en Montalvo."></p>
+<p>El mapa ubica los puntos de <strong>24 de Mayo</strong> y
+<strong>Estero de la Plata</strong> en la cuenca y amplía el tramo de la
+<strong>E491</strong> alrededor de Montalvo. El registro de Estero de la
+Plata requiere verificar la coordenada con el distrito. El cruce ayuda a
+priorizar la revisión de accesos y la continuidad de servicios. Datos de
+operación y transitabilidad se verifican con las instituciones
+responsables. <a href="https://www.iedg.gob.ec/servicios/descargas/" class="external-link">Inventarios MSP y
+MIT</a> · <a href="datos.html#exposicion-nacional">Cruce y productos
+para QGIS</a></p>
+</div>
+<div class="section level3">
 <h3 id="nivel-observado-y-lluvia-estimada-en-h0371">Nivel observado y lluvia estimada en H0371<a class="anchor" aria-label="anchor" href="#nivel-observado-y-lluvia-estimada-en-h0371"></a>
 </h3>
 <p><img src="../reference/figures/README-h0371-eventos.png" width="100%" alt="Nivel máximo horario disponible por día y lluvia CHIRPS para dos episodios de 2026 en la estación H0371."></p>
@@ -327,7 +352,9 @@ de la cuenca, el evento y el cauce. <a href="datos.html#piloto-h0371">Método y 
 README, usa una copia del repositorio y ejecuta:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Desde la raíz del repositorio, en la consola de R:</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/03_figuras_readme.R"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/03_figuras_readme.R"</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/21_figuras_tematicas.R"</span>, encoding <span class="op">=</span> <span class="st">"UTF-8"</span><span class="op">)</span></span>
+<span><span class="fu">figuras_tematicas</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"referencias"</span>, <span class="st">"h0371-exposicion"</span><span class="op">)</span>, salida <span class="op">=</span> <span class="st">"mis_mapas"</span><span class="op">)</span></span></code></pre></div>
 <p>Este script utiliza <code>ggplot2</code>, <code>patchwork</code> y
 <code>scales</code>. Las figuras <code>README-provincias.png</code>,
 <code>README-cantones.png</code> y <code>README-parroquias.png</code> se

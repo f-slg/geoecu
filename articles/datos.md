@@ -698,6 +698,8 @@ CONALI.
 
 | Carpeta o archivo | Preparación |
 |----|----|
+| Referencias Natural Earth y geoBoundaries | El generador las obtiene mediante [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md) y reutiliza su copia en caché. |
+| `data-raw/build/piloto-h0371/ficha_msp_h0371/h0371_exposicion_msp.gpkg` | GeoPackage de la ficha MSP del piloto. Prepáralo con el [script 18](https://github.com/f-slg/geoecu/blob/main/data-raw/18_ficha_msp_h0371.py), después de generar el recorte de susceptibilidad y el contexto local. |
 | `data-raw/insumos/cuencas_mae_n5.geojson` | Guarda la copia del servicio de nivel 5 referenciado en [`geoecu_capas()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md). El cruce nacional usa el campo `FID` de esa fuente. |
 | `data-raw/insumos/galeria/red_est*.zip` | Descarga las cuatro capas INAMHI de 2017 indicadas en el catálogo. Conserva los nombres del proveedor. |
 | `data-raw/insumos/galeria/ecuador-latest.osm.pbf` | Descarga el [extracto de Ecuador](https://download.geofabrik.de/south-america/ecuador.html). El dibujo refleja el corte usado al generar la imagen. |
@@ -711,11 +713,14 @@ En la consola de R, desde la raíz del repositorio:
 ``` r
 
 source("data-raw/21_figuras_tematicas.R", encoding = "UTF-8")
+figuras_tematicas()
+figuras_tematicas("h0371-exposicion", salida = "mis_mapas")
 ```
 
-El generador escribe ocho PNG en `man/figures/`. Las otras imágenes del
-README se generan con `data-raw/03_figuras_readme.R`. Consulta las
-condiciones de atribución de cada fuente al reutilizar las figuras.
+El generador escribe diez PNG en `man/figures/` de forma predeterminada.
+Las otras imágenes del README se generan con
+`data-raw/03_figuras_readme.R`. Consulta las condiciones de atribución
+de cada fuente al reutilizar las figuras.
 
 ## Actualizaciones
 
