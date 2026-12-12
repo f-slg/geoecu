@@ -156,7 +156,18 @@ mediante `reubicar_galapagos()`.
 
 ## Galería de capas y análisis temáticos {#galeria-tematica}
 
-Ocho figuras generadas con datos de Ecuador, desde el detalle urbano hasta el análisis nacional y por cuenca. Cada figura conserva sus fuentes, unidades y fecha. [Generador de las figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R) · [Insumos y pasos de reproducción](datos.html#figuras-tematicas)
+Diez figuras generadas con datos de Ecuador, desde el detalle urbano hasta el análisis nacional y por cuenca. Cada figura conserva sus fuentes, unidades y fecha. [Generador de las figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/21_figuras_tematicas.R) · [Insumos y pasos de reproducción](datos.html#figuras-tematicas)
+
+### Límites de referencia, localidades y detalle cantonal
+
+<img src="../reference/figures/README-referencias.png" width="100%" alt="Mapa de Ecuador continental con localidades y contornos de referencia. Acercamiento a Puyango con parroquias CONALI y el contorno ADM2 de geoBoundaries." />
+
+CONALI proporciona las geometrías y códigos para uniones DPA. Natural Earth
+aporta un contorno general y 37 localidades de referencia. geoBoundaries
+ofrece ADM0, ADM1 y ADM2 con versiones y niveles de detalle propios. El
+acercamiento a Puyango muestra cómo superponer estas fuentes cuando
+necesitas contexto para un mapa a distintas escalas.
+[Natural Earth](https://www.naturalearthdata.com/) · [geoBoundaries gbOpen Ecuador](https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU)
 
 ### Hidrografía, estaciones y cuencas
 
@@ -194,6 +205,18 @@ El color del mapa se calcula sobre la **superficie total de cada provincia**. La
 
 El panel de salud cuenta establecimientos **fijos**. El cruce conserva también las **8 ubicaciones registradas de unidades móviles** en clase alta y los registros con «No aplicable» o «Sin cobertura». El panel vial mide únicamente los segmentos intersectados de la red MIT. Los resultados incluyen tablas DPA, unidades MAE y capas para QGIS. Las capas históricas IGM se pueden añadir como insumo local. [Inventarios MSP y MIT](https://www.iedg.gob.ec/servicios/descargas/) · [Reproducir el cruce nacional](datos.html#exposicion-nacional)
 
+### Mapa de establecimientos y accesos en H0371
+
+<img src="../reference/figures/README-h0371-exposicion.png" width="100%" alt="Cuenca H0371 con polígonos de susceptibilidad alta, puntos del MSP y la E491. El segundo panel amplía el sector de 24 de Mayo en Montalvo." />
+
+El mapa ubica los puntos de **24 de Mayo** y **Estero de la Plata** en la
+cuenca y amplía el tramo de la **E491** alrededor de Montalvo. El registro
+de Estero de la Plata requiere verificar la coordenada con el distrito.
+El cruce ayuda a priorizar la revisión de accesos y la continuidad de
+servicios. Datos de operación y transitabilidad se verifican con las
+instituciones responsables.
+[Inventarios MSP y MIT](https://www.iedg.gob.ec/servicios/descargas/) · [Cruce y productos para QGIS](datos.html#exposicion-nacional)
+
 ### Nivel observado y lluvia estimada en H0371
 
 <img src="../reference/figures/README-h0371-eventos.png" width="100%" alt="Nivel máximo horario disponible por día y lluvia CHIRPS para dos episodios de 2026 en la estación H0371." />
@@ -214,6 +237,8 @@ usa una copia del repositorio y ejecuta:
 ```r
 # Desde la raíz del repositorio, en la consola de R:
 source("data-raw/03_figuras_readme.R")
+source("data-raw/21_figuras_tematicas.R", encoding = "UTF-8")
+figuras_tematicas(c("referencias", "h0371-exposicion"), salida = "mis_mapas")
 ```
 
 Este script utiliza `ggplot2`, `patchwork` y `scales`. Las figuras
