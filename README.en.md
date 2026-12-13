@@ -13,6 +13,7 @@ or other indicators by Political-Administrative Division (DPA) code.
 The data cover mainland Ecuador and the Galápagos Islands.
 
 [Installation](#installation) · [First map](#first-map) ·
+[Technical note](#test-the-github-version-before-cran) ·
 [Thematic layers](#thematic-layers) · [Examples](EXAMPLES.md) · [Español](README.md)
 
 ![Ecuador by natural region, canton and parish, with Galápagos shown in insets.](man/figures/README-niveles.png)
@@ -53,6 +54,16 @@ Building `sf` from source requires the GDAL, GEOS, PROJ and UDUNITS2
 development libraries.
 
 </details>
+
+## Test the GitHub version before CRAN
+
+The technical note for `geoecu` 0.4.2.9000 shows how to overlay the
+H0371 watershed on canton boundaries and join `pobecu` population projections
+to a map by DPA code. It includes R code and data sources.
+
+<img src="man/figures/README-nota-tecnica.jpg" width="100%" alt="Map of the preliminary H0371 watershed boundary overlaid on canton boundaries in Bolívar and Los Ríos." />
+
+[Read the technical note in Spanish (PDF)](https://github.com/f-slg/geoecu/blob/main/difusion/geoecu-nota-tecnica.pdf)
 
 ## First map
 

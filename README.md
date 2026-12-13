@@ -13,6 +13,7 @@ Político-Administrativa (DPA) para unirlos con indicadores de población, salud
 o de tu propia tabla. Los datos cubren Ecuador continental y Galápagos.
 
 [Instalación](#instalación) · [Primer mapa](#primer-mapa-en-rstudio) ·
+[Nota técnica](#prueba-la-versión-de-github-antes-de-cran) ·
 [Capas temáticas](#catálogo-de-capas-y-modos-de-acceso) ·
 [Documentación](https://f-slg.github.io/geoecu/) ·
 [English](https://github.com/f-slg/geoecu/blob/main/README.en.md)
@@ -57,6 +58,16 @@ Desde la terminal del sistema, puedes instalar el binario de `sf` con
 bibliotecas de desarrollo de GDAL, GEOS, PROJ y UDUNITS2.
 
 </details>
+
+## Prueba la versión de GitHub antes de CRAN
+
+La nota técnica de `geoecu` 0.4.2.9000 muestra cómo cruzar la cuenca
+H0371 con los límites cantonales y cómo unir las proyecciones de `pobecu`
+a un mapa por código DPA. Incluye el código y las fuentes de los ejemplos.
+
+<img src="man/figures/README-nota-tecnica.jpg" width="100%" alt="Mapa de la delimitación preliminar de la cuenca H0371 superpuesta a los límites de los cantones de Bolívar y Los Ríos." />
+
+[Leer la nota técnica de siete láminas (PDF)](https://github.com/f-slg/geoecu/blob/main/difusion/geoecu-nota-tecnica.pdf)
 
 ## Primer mapa en RStudio
 
