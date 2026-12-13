@@ -37,7 +37,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="geoecu-development-version">geoecu (development version)<a class="anchor" aria-label="anchor" href="#geoecu-development-version"></a></h2>
-<ul><li><p>Los README y la galería web incluyen diez figuras temáticas reproducibles de hidrografía, OpenStreetMap, clima, cobertura del suelo, susceptibilidad, exposición y análisis de crecidas. El artículo de datos enumera los insumos. El generador permite elegir figuras y carpeta de salida desde R o Rscript.</p></li>
+<ul><li><p>Se reparan las huellas inválidas de los edificios de OpenStreetMap conservando sus atributos y las partes con superficie.</p></li>
+<li><p>Los README ofrecen una introducción y ejemplos de inicio en español e inglés. Las galerías con código reproducible se enlazan por separado.</p></li>
+<li><p>Las descargas de NASA POWER se comprueban antes de sustituir el CSV en caché. Se verifica la variable, los datos mensuales y que puedan leerse como ráster.</p></li>
+<li><p>El generador de figuras temáticas puede comprobar las huellas de sus insumos locales. El registro incluye el corte de Geofabrik y el período de NASA POWER. Se documenta la asignación DPA en el cruce del MSP.</p></li>
+<li><p>Las páginas de ejemplos y la galería web incluyen diez figuras temáticas reproducibles de hidrografía, OpenStreetMap, clima, cobertura del suelo, susceptibilidad, exposición y análisis de crecidas. El artículo de datos enumera los insumos. El generador permite elegir figuras y carpeta de salida desde R o Rscript.</p></li>
 <li><p>El repositorio incorpora un flujo reproducible de exposición a inundaciones con datos MAG, MSP, MIT y MAE. Genera tablas nacionales, por provincia, cantón, parroquia y cuenca, y un GeoPackage con el detalle espacial. El proyecto QGIS abre el resultado con leyendas y vistas guardadas.</p></li>
 <li><p>Los README en español e inglés, la guía y el artículo de datos documentan los nuevos usos, los requisitos de cada fuente y la cobertura del análisis.</p></li>
 <li><p>Se incorpora la susceptibilidad a inundaciones del MAG de 2024 como capa local. <code><a href="../reference/geoecu_resumir_inundaciones.html">geoecu_resumir_inundaciones()</a></code> calcula las superficies y porcentajes por clase y código DPA.</p></li>

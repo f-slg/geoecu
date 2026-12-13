@@ -118,7 +118,9 @@ límites administrativos siguen su lógica habitual.</p></dd>
 <dd><p>Si es <code>TRUE</code>, descarga de nuevo la fuente del MAE,
 OpenStreetMap o NASA POWER, o el archivo CHIRPS de la fecha indicada.
 Usa esta opción sin <code>archivo</code>. La descarga validada sustituye la
-copia de la caché. Los archivos de la carpeta configurada se conservan.</p></dd>
+copia de la caché. Los archivos de la carpeta configurada se conservan.
+En NASA POWER se comprueban el parámetro y los datos mensuales antes
+de reemplazar el CSV en caché.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -145,12 +147,17 @@ generales. Sus códigos DPA se asignaron por intersección con CONALI.</p>
 y extrae <code>20260709_ESTABLECIMIENTOS_MSP_CONAGE.csv</code>. Pasa la ruta en
 <code>archivo</code> o coloca ese CSV en la carpeta de <code><a href="geoecu_usar_carpeta.html">geoecu_usar_carpeta()</a></code>.
 La capa devuelve el identificador, el nombre y los códigos DPA publicados
-por el MSP. Los filtros usan el catálogo CONALI y comparan esos códigos.</p>
+por el MSP. Por defecto se filtra por esos códigos, con los nombres y
+códigos de consulta resueltos en el catálogo CONALI. Usa
+<code>recortar = TRUE</code> para seleccionar por la coordenada y el límite
+CONALI. En ambos casos se conservan los códigos del inventario.</p>
 <p>Las capas externas de Natural Earth y geoBoundaries son referencias
 cartográficas. OpenStreetMap se lee desde un extracto compartido de
 Geofabrik. <code>puntos_interes_osm</code> incluye nodos etiquetados como lugares de
 interés. Los filtros territoriales seleccionan vectores por intersección
-y recortan los rásteres con los límites de CONALI.</p>
+y recortan los rásteres con los límites de CONALI.
+En edificios de OSM se reparan las huellas inválidas y se conservan las
+partes con superficie y sus atributos originales.</p>
 <p>Las redes de estaciones del INAMHI corresponden a un inventario de 2017.
 Se conserva el código institucional en <code>codigo_estacion</code>. Las unidades
 hidrográficas de nivel 5 del MAE conservan su geometría y llevan el código
@@ -383,14 +390,14 @@ deriva de IMERG. Estas capas se leen con el paquete opcional <code>terra</code>.
 <span class="r-out co"><span class="r-pr">#&gt;</span> 28                             &lt;NA&gt;           descarga      FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 29                             &lt;NA&gt;      archivo local      FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             fecha_cache</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2026-12-12T19:55:26Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2026-12-12T19:55:27Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2026-12-12T19:55:26Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2026-12-12T19:55:27Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2026-12-12T19:55:26Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2026-12-12T19:55:27Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2026-12-12T19:55:26Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2026-12-12T19:55:27Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2026-12-13T01:17:52Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2026-12-13T01:17:53Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2026-12-13T01:17:52Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2026-12-13T01:17:53Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2026-12-13T01:17:52Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2026-12-13T01:17:53Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2026-12-13T01:17:52Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2026-12-13T01:17:53Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 9                  &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10                 &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 11                 &lt;NA&gt;</span>

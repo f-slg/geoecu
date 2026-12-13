@@ -77,7 +77,9 @@ geoecu_leer(
   Si es `TRUE`, descarga de nuevo la fuente del MAE, OpenStreetMap o
   NASA POWER, o el archivo CHIRPS de la fecha indicada. Usa esta opción
   sin `archivo`. La descarga validada sustituye la copia de la caché.
-  Los archivos de la carpeta configurada se conservan.
+  Los archivos de la carpeta configurada se conservan. En NASA POWER se
+  comprueban el parámetro y los datos mensuales antes de reemplazar el
+  CSV en caché.
 
 ## Value
 
@@ -106,14 +108,18 @@ IEDG y extrae `20260709_ESTABLECIMIENTOS_MSP_CONAGE.csv`. Pasa la ruta
 en `archivo` o coloca ese CSV en la carpeta de
 [`geoecu_usar_carpeta()`](https://f-slg.github.io/geoecu/reference/geoecu_usar_carpeta.md).
 La capa devuelve el identificador, el nombre y los códigos DPA
-publicados por el MSP. Los filtros usan el catálogo CONALI y comparan
-esos códigos.
+publicados por el MSP. Por defecto se filtra por esos códigos, con los
+nombres y códigos de consulta resueltos en el catálogo CONALI. Usa
+`recortar = TRUE` para seleccionar por la coordenada y el límite CONALI.
+En ambos casos se conservan los códigos del inventario.
 
 Las capas externas de Natural Earth y geoBoundaries son referencias
 cartográficas. OpenStreetMap se lee desde un extracto compartido de
 Geofabrik. `puntos_interes_osm` incluye nodos etiquetados como lugares
 de interés. Los filtros territoriales seleccionan vectores por
-intersección y recortan los rásteres con los límites de CONALI.
+intersección y recortan los rásteres con los límites de CONALI. En
+edificios de OSM se reparan las huellas inválidas y se conservan las
+partes con superficie y sus atributos originales.
 
 Las redes de estaciones del INAMHI corresponden a un inventario de 2017.
 Se conserva el código institucional en `codigo_estacion`. Las unidades
@@ -350,14 +356,14 @@ geoecu_capas()
 #> 28                             <NA>           descarga      FALSE
 #> 29                             <NA>      archivo local      FALSE
 #>             fecha_cache
-#> 1  2026-12-12T19:55:26Z
-#> 2  2026-12-12T19:55:27Z
-#> 3  2026-12-12T19:55:26Z
-#> 4  2026-12-12T19:55:27Z
-#> 5  2026-12-12T19:55:26Z
-#> 6  2026-12-12T19:55:27Z
-#> 7  2026-12-12T19:55:26Z
-#> 8  2026-12-12T19:55:27Z
+#> 1  2026-12-13T01:17:52Z
+#> 2  2026-12-13T01:17:53Z
+#> 3  2026-12-13T01:17:52Z
+#> 4  2026-12-13T01:17:53Z
+#> 5  2026-12-13T01:17:52Z
+#> 6  2026-12-13T01:17:53Z
+#> 7  2026-12-13T01:17:52Z
+#> 8  2026-12-13T01:17:53Z
 #> 9                  <NA>
 #> 10                 <NA>
 #> 11                 <NA>

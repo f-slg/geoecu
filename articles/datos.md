@@ -673,6 +673,12 @@ conservar los ceros iniciales de los códigos.
 - La asignación territorial utiliza la geometría del punto y conserva el
   DPA informado por el MSP para contrastarlo. Se distinguen las
   ubicaciones de unidades móviles de los establecimientos fijos.
+  `establecimientos_msp.csv` guarda `dpa_parroquia_msp`, `dpa_parroq`
+  (asignada con CONALI) y `asignacion_dpa`. Usa `msp_dpa_discrepa` en
+  `resumen_dpa.csv` para contar las diferencias de parroquia por
+  territorio asignado. En el corte del 12 de diciembre de 2026 hubo 840
+  diferencias entre 2.671 ubicaciones. Para 821 de esas ubicaciones, el
+  código del MSP no figuraba en el catálogo CONALI utilizado.
 - `msp_no_aplicable` cuenta ubicaciones donde el MAG marca «No
   aplicable». `msp_sin_cobertura` cuenta ubicaciones fuera del mapa. En
   Galápagos el MAG carece de cobertura y la superficie alta y los
@@ -696,6 +702,16 @@ los scripts de insumos desde la raíz del repositorio. Usa
 `GEOECU_CARPETA=data-raw/release` si ya tienes allí los dos GeoPackage
 CONALI.
 
+El [registro de
+insumos](https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv)
+identifica las ediciones y huellas MD5 de los archivos locales usados
+para las figuras publicadas. Incluye el corte de Geofabrik del 11 de
+diciembre de 2026 a las 21:21:20 UTC y la climatología NASA POWER de
+2001 a 2025. Los límites CONALI, Natural Earth y geoBoundaries se
+identifican en
+[`geoecu_capas()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md).
+La verificación se limita a los archivos del registro.
+
 | Carpeta o archivo | Preparación |
 |----|----|
 | Referencias Natural Earth y geoBoundaries | El generador las obtiene mediante [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md) y reutiliza su copia en caché. |
@@ -714,13 +730,15 @@ En la consola de R, desde la raíz del repositorio:
 
 source("data-raw/21_figuras_tematicas.R", encoding = "UTF-8")
 figuras_tematicas()
-figuras_tematicas("h0371-exposicion", salida = "mis_mapas")
+figuras_tematicas("h0371-exposicion", salida = "mis_mapas", verificar_insumos = TRUE)
 ```
 
 El generador escribe diez PNG en `man/figures/` de forma predeterminada.
 Las otras imágenes del README se generan con
 `data-raw/03_figuras_readme.R`. Consulta las condiciones de atribución
 de cada fuente al reutilizar las figuras.
+
+En una terminal, `--verificar-insumos` activa la misma comprobación.
 
 ## Actualizaciones
 
