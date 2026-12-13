@@ -1,6 +1,18 @@
 # geoecu (development version)
 
-- Los README y la galería web incluyen diez figuras temáticas reproducibles
+- Se reparan las huellas inválidas de los edificios de OpenStreetMap
+  conservando sus atributos y las partes con superficie.
+- Los README ofrecen una introducción y ejemplos de inicio en español e
+  inglés. Las galerías con código reproducible se enlazan por separado.
+
+- Las descargas de NASA POWER se comprueban antes de sustituir el CSV
+  en caché. Se verifica la variable, los datos mensuales y que puedan
+  leerse como ráster.
+- El generador de figuras temáticas puede comprobar las huellas de sus
+  insumos locales. El registro incluye el corte de Geofabrik y el período
+  de NASA POWER. Se documenta la asignación DPA en el cruce del MSP.
+
+- Las páginas de ejemplos y la galería web incluyen diez figuras temáticas reproducibles
   de hidrografía, OpenStreetMap, clima, cobertura del suelo, susceptibilidad,
   exposición y análisis de crecidas. El artículo de datos enumera los insumos.
   El generador permite elegir figuras y carpeta de salida desde R o Rscript.

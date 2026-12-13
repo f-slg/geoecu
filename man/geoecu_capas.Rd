@@ -54,7 +54,9 @@ límites administrativos siguen su lógica habitual.}
 \item{actualizar}{Si es \code{TRUE}, descarga de nuevo la fuente del MAE,
 OpenStreetMap o NASA POWER, o el archivo CHIRPS de la fecha indicada.
 Usa esta opción sin \code{archivo}. La descarga validada sustituye la
-copia de la caché. Los archivos de la carpeta configurada se conservan.}
+copia de la caché. Los archivos de la carpeta configurada se conservan.
+En NASA POWER se comprueban el parámetro y los datos mensuales antes
+de reemplazar el CSV en caché.}
 }
 \value{
 \code{geoecu_capas()} devuelve un \code{data.frame}. La columna \code{disponible}
@@ -84,13 +86,18 @@ Para establecimientos de salud, descarga el archivo del MSP desde la IEDG
 y extrae \verb{20260709_ESTABLECIMIENTOS_MSP_CONAGE.csv}. Pasa la ruta en
 \code{archivo} o coloca ese CSV en la carpeta de \code{\link[=geoecu_usar_carpeta]{geoecu_usar_carpeta()}}.
 La capa devuelve el identificador, el nombre y los códigos DPA publicados
-por el MSP. Los filtros usan el catálogo CONALI y comparan esos códigos.
+por el MSP. Por defecto se filtra por esos códigos, con los nombres y
+códigos de consulta resueltos en el catálogo CONALI. Usa
+\code{recortar = TRUE} para seleccionar por la coordenada y el límite
+CONALI. En ambos casos se conservan los códigos del inventario.
 
 Las capas externas de Natural Earth y geoBoundaries son referencias
 cartográficas. OpenStreetMap se lee desde un extracto compartido de
 Geofabrik. \code{puntos_interes_osm} incluye nodos etiquetados como lugares de
 interés. Los filtros territoriales seleccionan vectores por intersección
 y recortan los rásteres con los límites de CONALI.
+En edificios de OSM se reparan las huellas inválidas y se conservan las
+partes con superficie y sus atributos originales.
 
 Las redes de estaciones del INAMHI corresponden a un inventario de 2017.
 Se conserva el código institucional en \code{codigo_estacion}. Las unidades

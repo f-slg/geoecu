@@ -11,5 +11,7 @@
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
 ^README\.en\.md$
+^EJEMPLOS\.md$
+^EXAMPLES\.md$
 ^CITATION\.cff$
 ^\.flujo$

@@ -181,6 +181,51 @@ test_that("actualizar valida la descarga antes de reemplazar la caché", {
   expect_match(.fecha_cache(destino), "Z$")
 })
 
+test_that("NASA POWER conserva la caché si falla la validación de la nueva climatología", {
+  skip_if_not_installed("terra")
+  carpeta <- tempfile("geoecu-power-")
+  dir.create(carpeta)
+  anterior <- Sys.getenv("R_USER_CACHE_DIR", unset = NA_character_)
+  Sys.setenv(R_USER_CACHE_DIR = carpeta)
+  on.exit({
+    if (is.na(anterior)) Sys.unsetenv("R_USER_CACHE_DIR")
+    else Sys.setenv(R_USER_CACHE_DIR = anterior)
+    unlink(carpeta, recursive = TRUE)
+  }, add = TRUE)
+  origen <- file.path(carpeta, "power.csv")
+  fuente <- subset(.fuentes_clima(), capa == "humedad_aire_power")
+  fuente$archivo <- "RH2M-continente.csv"
+  fuente$carpeta <- "nasa-power-climatologia"
+  prefijo <- if (.Platform$OS.type == "windows") "file:///" else "file://"
+  fuente$descarga <- paste0(prefijo, utils::URLencode(normalizePath(carpeta, winslash = "/")),
+                            "/power.csv")
+  cabecera <- c("-BEGIN HEADER-", "-END HEADER-",
+                paste(c("PARAMETER", "LAT", "LON", toupper(month.abb)), collapse = ","))
+  celdas <- expand.grid(lat = c(-4.5, -4), lon = c(-80, -79.375))
+  filas <- vapply(seq_len(nrow(celdas)), function(i) {
+    paste(c("RH2M", celdas$lat[i], celdas$lon[i], rep(80, 12)), collapse = ",")
+  }, character(1))
+  completo <- c(cabecera, filas)
+  writeLines(completo, origen)
+  destino <- suppressMessages(.fuente_local(fuente, NULL))
+  expect_identical(readLines(destino), completo)
+
+  incompletos <- list(cabecera[1L], cabecera, c(cabecera, sub("RH2M", "T2M", filas)),
+                       c(cabecera, sub("80$", "dato", filas)),
+                       c(cabecera, filas[-1L], sub(",80$", "", filas[1L])))
+  for (invalido in incompletos) {
+    writeLines(invalido, origen)
+    expect_error(suppressMessages(.fuente_local(fuente, NULL, TRUE)), "no coincide")
+    expect_identical(readLines(destino), completo)
+  }
+
+  writeLines(cabecera[1L], destino)
+  actualizado <- c(cabecera, sub("80$", "-999", filas))
+  writeLines(actualizado, origen)
+  expect_identical(suppressMessages(.fuente_local(fuente, NULL)), destino)
+  expect_identical(readLines(destino), actualizado)
+})
+
 test_that("el recorte OSM conserva un río que entra y sale entre nodos exteriores", {
   skip_if_not(geoecu_datos_disponibles("alta"))
   skip_if_not("OSM" %in% sf::st_drivers()$name)
@@ -201,4 +246,25 @@ test_that("el recorte OSM conserva un río que entra y sale entre nodos exterior
   expect_identical(rios$waterway, "river")
   expect_gt(as.numeric(sf::st_length(rios)), 0)
   expect_lt(as.numeric(sf::st_length(rios)), 50000)
+})
+
+test_that("el lector de edificios OSM repara huellas con cruces y conserva sus atributos", {
+  skip_if_not(geoecu_datos_disponibles("alta"))
+  skip_if_not("OSM" %in% sf::st_drivers()$name)
+  archivo <- tempfile(fileext = ".osm")
+  on.exit(unlink(archivo), add = TRUE)
+  writeLines(c(
+    '<?xml version="1.0" encoding="UTF-8"?>', '<osm version="0.6">',
+    '<node id="1" lat="-4.001" lon="-79.201"/>',
+    '<node id="2" lat="-4.000" lon="-79.200"/>',
+    '<node id="3" lat="-4.001" lon="-79.200"/>',
+    '<node id="4" lat="-4.000" lon="-79.201"/>',
+    '<way id="5"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="1"/>',
+    '<tag k="building" v="yes"/><tag k="name" v="Edificio de prueba"/></way>', '</osm>'
+  ), archivo)
+  edificios <- geoecu_leer("edificios_osm", canton = 1101, archivo = archivo, crs = 32717)
+  expect_identical(edificios$name, "Edificio de prueba")
+  expect_true(all(sf::st_is_valid(edificios)))
+  expect_identical(as.character(sf::st_geometry_type(edificios)), "MULTIPOLYGON")
+  expect_gt(as.numeric(sf::st_area(edificios)), 0)
 })

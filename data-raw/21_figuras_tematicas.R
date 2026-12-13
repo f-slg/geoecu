@@ -2,7 +2,8 @@
 # Rscript data-raw/21_figuras_tematicas.R clima osm-loja --salida=galeria
 # En R: source("data-raw/21_figuras_tematicas.R"); figuras_tematicas("clima")
 
-figuras_tematicas <- function(figuras = NULL, salida = "man/figures") {
+figuras_tematicas <- function(figuras = NULL, salida = "man/figures",
+                              verificar_insumos = FALSE) {
   library(geoecu)
   library(ggplot2)
   library(patchwork)
@@ -99,6 +100,7 @@ figuras_tematicas <- function(figuras = NULL, salida = "man/figures") {
       geom_sf(data = dpa, aes(color = "Cantón CONALI"), fill = NA, linewidth = .48) +
       scale_fill_manual(values = c("Parroquias CONALI" = "#D7EBE7")) +
       scale_color_manual(values = c("Cantón CONALI" = tinta, "geoBoundaries ADM2" = oro)) +
+      guides(color = guide_legend(order = 1), fill = guide_legend(order = 2)) +
       coord_sf(xlim = bb[c("xmin", "xmax")] + c(-.02, .02),
                ylim = bb[c("ymin", "ymax")] + c(-.02, .02), expand = FALSE) +
       labs(title = "Detalle de Puyango", subtitle = "Comparación de representaciones cartográficas",
@@ -169,7 +171,8 @@ figuras_tematicas <- function(figuras = NULL, salida = "man/figures") {
       geom_sf(data = loja$puntos_interes_osm, aes(color = "Punto de interés"), size = .72, alpha = .65) +
       scale_fill_manual(values = c(Edificio = "#CBD4D7")) +
       scale_color_manual(values = c("Vía" = "#BD8B52", "Curso de agua" = azul, "Punto de interés" = verde)) +
-      guides(color = guide_legend(override.aes = list(alpha = 1, linewidth = .75))) +
+      guides(color = guide_legend(order = 1, override.aes = list(alpha = 1, linewidth = .75)),
+             fill = guide_legend(order = 2)) +
       coord_sf(crs = sf::st_crs(4326), xlim = ventana[c("xmin", "xmax")],
                ylim = ventana[c("ymin", "ymax")], expand = FALSE) +
       labs(color = NULL, fill = NULL) + tema_mapa
@@ -427,6 +430,20 @@ figuras_tematicas <- function(figuras = NULL, salida = "man/figures") {
   if (length(desconocidas)) {
     stop("Figuras desconocidas: ", paste(desconocidas, collapse = ", "), call. = FALSE)
   }
+  if (verificar_insumos) {
+    registro <- utils::read.csv("data-raw/insumos-galeria.csv", fileEncoding = "UTF-8",
+                                colClasses = "character")
+    requeridos <- unique(registro[registro$figura %in% figuras, c("archivo", "md5")])
+    existe <- file.exists(requeridos$archivo)
+    huellas <- rep(NA_character_, nrow(requeridos))
+    if (any(existe)) huellas[existe] <- tools::md5sum(requeridos$archivo[existe])
+    distintos <- is.na(huellas) | is.na(requeridos$md5) | huellas != requeridos$md5
+    if (any(distintos)) {
+      motivo <- ifelse(existe[distintos], "Huella distinta para ", "Falta ")
+      stop("Los insumos no coinciden con los de la galería publicada.\n",
+           paste0(motivo, requeridos$archivo[distintos], collapse = "\n"), call. = FALSE)
+    }
+  }
   dir.create(salida, recursive = TRUE, showWarnings = FALSE)
   for (crear in disponibles[unique(figuras)]) crear()
   invisible(file.path(salida, paste0("README-", unique(figuras), ".png")))
@@ -435,7 +452,7 @@ figuras_tematicas <- function(figuras = NULL, salida = "man/figures") {
 if (sys.nframe() == 0L) {
   argumentos <- commandArgs(trailingOnly = TRUE)
   salida <- grep("^--salida=", argumentos, value = TRUE)
-  figuras <- argumentos[!startsWith(argumentos, "--salida=")]
+  figuras <- argumentos[!startsWith(argumentos, "--salida=") & argumentos != "--verificar-insumos"]
   if (length(salida) > 1L || any(salida == "--salida=")) {
     stop("Usa una carpeta con --salida=ruta.", call. = FALSE)
   }
@@ -444,7 +461,8 @@ if (sys.nframe() == 0L) {
   } else {
     figuras_tematicas(
       if (length(figuras)) figuras,
-      if (length(salida)) sub("^--salida=", "", salida) else "man/figures"
+      if (length(salida)) sub("^--salida=", "", salida) else "man/figures",
+      verificar_insumos = "--verificar-insumos" %in% argumentos
     )
   }
 }

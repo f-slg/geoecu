@@ -1,0 +1,21 @@
+figura,archivo,edicion,md5
+hidrografia,data-raw/build/piloto-h0371/h0371_cuenca_preliminar.gpkg,Delimitación preliminar H0371,7d037b54727f87aa4683e1858ea906e9
+hidrografia,data-raw/insumos/cuencas_mae_n5.geojson,MAE nivel 5 de noviembre de 2022,487db571d16a3f86e2a672bff52ca613
+hidrografia,data-raw/insumos/galeria/red_est_hid_autom.zip,INAMHI inventario 2017,bcb72a72a78ac083cec29eb42c887eb0
+hidrografia,data-raw/insumos/galeria/red_est-Hid_convencional.zip,INAMHI inventario 2017,02df1fedade19429689c590ef591407d
+hidrografia,data-raw/insumos/galeria/red_est_autom.zip,INAMHI inventario 2017,94144d3bfbb7ca2709ec38f95a9f7829
+hidrografia,data-raw/insumos/galeria/red_est_convencio.zip,INAMHI inventario 2017,5bd9c790cab43923b8d54a92bc7f4357
+osm-loja,data-raw/insumos/galeria/ecuador-latest.osm.pbf,Geofabrik Ecuador 2026-12-11T21:21:20Z (secuencia 5001),d42afb68ccf5b53bb88d8f0c481352bb
+clima,data-raw/build/piloto-h0371/h0371_cuenca_preliminar.gpkg,Delimitación preliminar H0371,7d037b54727f87aa4683e1858ea906e9
+clima,data-raw/insumos/galeria/T2M.csv,NASA POWER climatología 2001–2025 AG región H0371,fc396bae2573ab9f67e3857353aeb9ad
+clima,data-raw/insumos/galeria/RH2M.csv,NASA POWER climatología 2001–2025 AG región H0371,d583c7dc5092f2056a7c7e31990a5f69
+clima,data-raw/insumos/piloto-h0371/chirps-diario-prelim/chirps-v3.0.prelim.2026.12.05.tif,CHIRPS v3 sat preliminar 2026-12-05,2d9505a030e6d1a42d8d73ead7fcc434
+cobertura-suelo,data-raw/build/piloto-h0371/h0371_cuenca_preliminar.gpkg,Delimitación preliminar H0371,7d037b54727f87aa4683e1858ea906e9
+cobertura-suelo,data-raw/build/piloto-h0371/h0371_cobertura_worldcover_2021.tif,ESA WorldCover 2021 v200 recorte H0371,560b86a71d9cc852700f4875119671bc
+cobertura-suelo,data-raw/build/piloto-h0371/h0371_cobertura_mae.csv,Mapas de cobertura MAE 2014 y 2016 recorte H0371,30c7c9e964b262462149b6f4fd64977f
+susceptibilidad,data-raw/build/exposicion-inundaciones-ecuador/resumen_dpa.csv,Cruce nacional de exposición 2026-12-12,9a84902e15b754a1d6c7f11baafa1050
+exposicion,data-raw/build/exposicion-inundaciones-ecuador/resumen_dpa.csv,Cruce nacional de exposición 2026-12-12,9a84902e15b754a1d6c7f11baafa1050
+h0371-exposicion,data-raw/build/piloto-h0371/ficha_msp_h0371/h0371_exposicion_msp.gpkg,Cruce H0371 MAG 2024 MSP y MIT 2026,53215819a9495e81ce9fd6a0fca40a7f
+h0371-eventos,data-raw/build/piloto-h0371/h0371_eventos_2026_diario.csv,Eventos H0371 de noviembre y diciembre de 2026,811f9b60b6bc361a0f4a752b2a282800
+h0371-simulacion,data-raw/build/piloto-h0371/h0371_simulacion_pentadas.csv,Simulación retrospectiva por pentadas H0371 2014–2016,d8d671151a72be0d67ef06bd16d7bb06
+h0371-simulacion,data-raw/build/piloto-h0371/h0371_picos_pentadas_2016.csv,Picos de simulación en H0371 de 2016,ad07ce09a5c16dc6b5b2b03416ccb16a

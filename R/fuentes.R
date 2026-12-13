@@ -99,8 +99,11 @@
       return(any(vapply(firmas, function(firma) identical(cabecera, as.raw(firma)), logical(1))))
     }
     if (extension == "csv") {
-      linea <- readLines(ruta, n = 1L, warn = FALSE)
-      return(identical(trimws(linea), "-BEGIN HEADER-"))
+      return(tryCatch({
+        datos <- .power_csv(ruta, .power_parametro(fuente$capa))$datos
+        .power_raster(datos)
+        TRUE
+      }, error = function(e) FALSE, warning = function(w) FALSE))
     }
     TRUE
   }
@@ -210,4 +213,26 @@
   x <- sf::st_read(destino, layer = capa, quiet = TRUE, stringsAsFactors = FALSE,
                    wkt_filter = ventana)
   .filtrar_geometrias(x, territorio, recortar)
+}
+
+.reparar_edificios_osm <- function(x) {
+  huellas <- sf::st_geometry(x)
+  planas <- if (isTRUE(sf::st_is_longlat(huellas))) sf::st_transform(huellas, 6933) else huellas
+  validas <- sf::st_is_valid(planas)
+  invalidas <- which(is.na(validas) | !validas)
+  if (!length(invalidas)) return(x)
+
+  reparadas <- lapply(sf::st_make_valid(planas[invalidas]), function(huella) {
+    if (inherits(huella, "GEOMETRYCOLLECTION")) {
+      partes <- suppressWarnings(sf::st_collection_extract(sf::st_sfc(huella), "POLYGON"))
+      if (!length(partes)) return(sf::st_multipolygon())
+      huella <- sf::st_combine(partes)[[1L]]
+    }
+    if (!inherits(huella, c("POLYGON", "MULTIPOLYGON"))) return(sf::st_multipolygon())
+    sf::st_cast(huella, "MULTIPOLYGON")
+  })
+  reparadas <- sf::st_sfc(reparadas, crs = sf::st_crs(planas))
+  huellas[invalidas] <- sf::st_transform(reparadas, sf::st_crs(huellas))
+  con_superficie <- !sf::st_is_empty(huellas)
+  sf::st_set_geometry(x, huellas)[con_superficie, ]
 }
