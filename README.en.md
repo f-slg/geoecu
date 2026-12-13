@@ -12,9 +12,13 @@ Read CONALI boundaries as `sf` objects and join them to health,
 population or other indicators by Political-Administrative Division
 (DPA) code. The data cover mainland Ecuador and the Galápagos Islands.
 
-[Installation](#installation) · [First map](#first-map) · [Thematic
-layers](#thematic-layers) ·
-[Examples](https://f-slg.github.io/geoecu/EXAMPLES.md) ·
+[Versions](#version-scope) · [Installation](#installation) · [Technical
+note](#test-the-github-version-before-cran) · [First map](#first-map) ·
+[DPA joins](#queries-and-joining-your-own-data) · [Thematic
+layers](#thematic-layers) · [Watersheds and
+rainfall](#watersheds-and-rainfall) · [Flood
+exposure](#national-flood-exposure-workflow) ·
+[QGIS](#clip-layers-and-export-them-to-qgis) · [Gallery](#map-gallery) ·
 [Español](https://f-slg.github.io/geoecu/README.md)
 
 ![Ecuador by natural region, canton and parish, with Galápagos shown in
@@ -22,6 +26,16 @@ insets.](reference/figures/README-niveles.png)
 
 Ecuador by natural region, canton and parish, with Galápagos shown in
 insets.
+
+## Version scope
+
+| Version | What you can do |
+|----|----|
+| **CRAN 0.4.2** | Read CONALI boundaries as `sf` objects, clean and update DPA codes, join indicators, and make maps with a Galápagos inset. |
+| **GitHub 0.4.2.9000** | Inspect the layer catalogue, read the national boundary, select a parish with [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md), clip thematic layers, intersect watersheds and summarize flood susceptibility. |
+
+Vector layers are `sf` objects. Raster readers return `SpatRaster`
+objects and require `terra`.
 
 ## Installation
 
@@ -59,6 +73,21 @@ Run `sudo apt install r-cran-sf` in your system terminal to install
 `sf`. Building `sf` from source requires the GDAL, GEOS, PROJ and
 UDUNITS2 development libraries.
 
+## Test the GitHub version before CRAN
+
+The technical note for `geoecu` 0.4.2.9000 shows how to overlay the
+H0371 watershed on canton boundaries and join `pobecu` population
+projections to a map by DPA code. It covers clipped waterways,
+area-weighted rainfall, flood susceptibility overlays and review of MSP
+codes.
+
+![Map of the preliminary H0371 watershed boundary overlaid on canton
+boundaries in Bolívar and Los
+Ríos.](reference/figures/README-nota-tecnica.jpg)
+
+[Read the technical note in Spanish
+(PDF)](https://github.com/f-slg/geoecu/blob/main/difusion/geoecu-nota-tecnica.pdf)
+
 ## First map
 
 Read the cantons of Loja by name and plot them using base R.
@@ -82,6 +111,23 @@ Use `resolucion = "baja"` (3 MB) for maps and dashboards or
 `resolucion = "alta"` (39 MB) for detailed spatial analysis. Geometry
 uses WGS84 (EPSG:4326) by default. `area_km2` is calculated on the
 ellipsoid from the high-resolution data.
+
+### Look up La Victoria by name or parish code
+
+``` r
+
+library(geoecu)
+
+victoria <- geoecu_leer("parroquias", canton = "Pujilí",
+                        parroquia = "La Victoria", resolucion = "alta")
+by_code <- geoecu_leer("parroquias", parroquia = "050455")
+stopifnot(identical(victoria$dpa_parroq, by_code$dpa_parroq))
+sf::st_drop_geometry(victoria)[c("dpa_parroq", "tipo", "area_km2")]
+```
+
+The CONALI layer identifies rural La Victoria with code `050455` and an
+area of **18.64 km²**. Keep leading zeros when importing codes. Choose
+an equal-area CRS such as EPSG:6933 to measure area intersections.
 
 ## Queries and joining your own data
 
@@ -112,6 +158,29 @@ Spanish.
 [Glossary](https://f-slg.github.io/geoecu/EXAMPLES.html#glossary) ·
 [User guide](https://f-slg.github.io/geoecu/articles/guia.html)
 
+### Join population projections to canton boundaries
+
+This example uses the INEC 2026 projection from `pobecu` 0.4.0 or later.
+Keep the join key and indicator so that boundary attributes stay intact.
+
+``` r
+
+library(geoecu)
+
+p <- pobecu::poblacion("canton", provincia = "Cotopaxi", anio = 2026)
+map <- geoecu_unir(p[c("dpa_canton", "poblacion")],
+                   codigo = "dpa_canton", nivel = "canton",
+                   provincia = "Cotopaxi")
+sf::st_drop_geometry(map)[c("dpa_canton", "canton", "poblacion")]
+plot(map["poblacion"], main = "Cotopaxi | 2026 population projection")
+```
+
+The join covers all seven cantons. Pujilí (`0504`) has a projected
+population of **68,149**. Divide by `area_km2` for population density.
+For rates, align counts and denominators by DPA code, year and
+population group. [Population density
+example](https://f-slg.github.io/geoecu/EXAMPLES.html#6-population-density-by-province-canton-and-parish)
+
 ## Thematic layers
 
 In the development version,
@@ -134,6 +203,89 @@ uses published DPA codes. Coordinate-based selection with
 `recortar = TRUE` retains those original codes. [Data and
 methodology](https://f-slg.github.io/geoecu/articles/datos.html)
 
+### Check availability, coverage and scale
+
+``` r
+
+layers <- geoecu_capas()
+subset(layers, capa %in% c("cuencas_mae_n5", "precipitacion_chirps",
+                           "susceptibilidad_inundaciones"),
+       select = c(capa, fuente, fecha_datos, cobertura, detalle_espacial,
+                  acceso, disponible))
+```
+
+| Use | Source and access |
+|----|----|
+| Administrative analysis | Use the July 2026 CONALI boundaries at high resolution. |
+| Roads, rivers, buildings and places | OpenStreetMap via a Geofabrik extract. Supply a local PBF or let geoecu download it. |
+| Hydrology | MAE level 5 units from 2022 and the 2017 INAMHI station inventories. |
+| Daily rainfall and monthly climatology | CHIRPS v3 sat and NASA POWER. Specify date and product for rainfall. |
+| Land cover | ESA WorldCover 2021. Select a study area for the 10 m product. |
+| Susceptibility and facilities | Supply the MAG 2024 ZIP and the MSP inventory CSV. Check records outside mapped coverage. |
+
+## Watersheds and rainfall
+
+### Measure watershed area by canton
+
+[`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
+accepts polygons with a defined CRS and unique IDs. It returns
+intersection area, total watershed area and its share for each DPA code.
+
+``` r
+
+library(geoecu)
+
+basins <- geoecu_leer("cuencas_mae_n5", provincia = "Los Ríos")
+areas <- geoecu_cruzar_cuencas(basins, codigo = "FID", nivel = "canton")
+head(areas[c("id_cuenca", "codigo_dpa", "territorio",
+             "superficie_interseccion_km2", "porcentaje_cuenca")])
+```
+
+The preliminary H0371 watershed at San Pablo en Palmar covers **1,206.3
+km²** across five cantons and 13 parishes. Bolívar accounts for
+**65.65%** and Los Ríos for **34.35%**. The pilot GeoPackage uses the
+`estacion` column as its unique ID. [Pilot inputs and
+methods](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
+
+View the watershed map and canton intersections
+
+![Watersheds and hydrological stations in Ecuador, with bars showing
+H0371 watershed area by
+canton.](reference/figures/README-hidrografia.png)
+
+### Compute area-weighted mean rainfall
+
+Use the pilot GeoPackage and the December 5, 2026 preliminary CHIRPS v3
+sat GeoTIFF, following the linked pilot instructions. Weight rainfall by
+the part of each cell inside the watershed.
+
+``` r
+
+library(geoecu)
+
+basin <- sf::st_read("data-raw/build/piloto-h0371/h0371_cuenca_preliminar.gpkg",
+                     layer = "cuenca", quiet = TRUE)
+file <- file.path("data-raw/insumos/piloto-h0371/chirps-diario-prelim",
+                  "chirps-v3.0.prelim.2026.12.05.tif")
+rain <- geoecu_leer("precipitacion_chirps", archivo = file,
+                    fecha = "2026-12-05", preliminar = TRUE)
+zone <- terra::project(terra::vect(basin), terra::crs(rain))
+rain <- terra::crop(rain, zone, snap = "out")
+area <- terra::cellSize(rain, unit = "km")
+names(area) <- "km2"
+cells <- terra::extract(c(rain, area), zone, exact = TRUE)
+
+weight <- cells$km2 * cells$fraction
+valid <- is.finite(cells$precipitacion_mm) & is.finite(weight)
+c(mean_rain_mm = weighted.mean(cells$precipitacion_mm[valid], weight[valid]),
+  covered_fraction = sum(weight[valid]) / sum(weight, na.rm = TRUE))
+```
+
+The result is **50.59 mm** for the preliminary watershed, with data for
+its full area. CHIRPS provides daily estimates on a 0.05-degree grid.
+Use station records and subdaily products for studies of rapid rises.
+[CHIRPS v3 product](https://www.chc.ucsb.edu/data/chirps3)
+
 ## National flood exposure workflow
 
 The repository workflow intersects the MAG 2024 susceptibility map with
@@ -149,6 +301,60 @@ codes are included in the output.
 
 [Inputs, coverage and reproducible
 workflow](https://f-slg.github.io/geoecu/EXAMPLES.html#national-flood-exposure-workflow)
+
+### Summarize susceptibility classes in a selected territory
+
+The MAG 2024 map covers mainland Ecuador at 1:25,000. Supply the
+official ZIP, select a territory, and check the area and percentage for
+each class, including any area without source coverage.
+
+``` r
+
+library(geoecu)
+
+mag <- "path/to/shp_susceptibilidad_inundaciones_2024.zip"
+areas <- geoecu_resumir_inundaciones(archivo = mag, provincia = "Los Ríos",
+                                     canton = "Montalvo", nivel = "canton")
+head(areas)
+```
+
+High susceptibility describes a mapped terrain class. Event extent and
+depth require event observations and hydraulic modelling. The national
+workflow keeps both the published MSP code and the spatial assignment so
+that differences can be reviewed. [Workflow and
+outputs](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional)
+
+View facility and road intersections by province
+
+![Number of fixed facilities and kilometres of state roads intersecting
+high susceptibility by
+province.](reference/figures/README-exposicion.png)
+
+## Clip layers and export them to QGIS
+
+Clip OpenStreetMap waterways to Montalvo using a local Geofabrik PBF.
+Both layers use EPSG:32717.
+
+``` r
+
+library(geoecu)
+
+parishes <- read_parroquias(canton = "Montalvo", resolucion = "alta", crs = 32717)
+rivers <- geoecu_leer("rios_osm", canton = "Montalvo", recortar = TRUE,
+                       crs = 32717, archivo = "path/to/ecuador-latest.osm.pbf")
+
+file <- "montalvo.gpkg"
+sf::st_write(parishes, file, layer = "parroquias", delete_layer = TRUE)
+sf::st_write(rivers, file, layer = "rios", delete_layer = TRUE)
+sf::st_layers(file)$name
+```
+
+Open the two layers in QGIS. The note measures **172.65 km** of mapped
+waterways using `sum(sf::st_length(rivers))`. The result depends on the
+OSM extract and its level of detail. [Geofabrik
+extract](https://download.geofabrik.de/south-america/ecuador.html) ·
+[Source data
+register](https://f-slg.github.io/geoecu/data-raw/insumos-galeria.csv)
 
 ## Map gallery
 
