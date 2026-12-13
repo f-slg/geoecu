@@ -1,4 +1,4 @@
-# Comprueba que los seis ejemplos de la galería del README sean
+# Comprueba que los seis ejemplos de la galería sean
 # autónomos, se puedan interpretar y produzcan mapas sin errores.
 #
 # Uso desde la raíz del repositorio:
@@ -12,11 +12,11 @@ stopifnot(
   requireNamespace("pobecu", quietly = TRUE)
 )
 
-lineas <- readLines("README.md", warn = FALSE, encoding = "UTF-8")
+lineas <- readLines("EJEMPLOS.md", warn = FALSE, encoding = "UTF-8")
 comienzos <- grep("^### [1-6][.] ", lineas)
 
 if (length(comienzos) != 6L) {
-  stop("Se esperaban seis ejemplos cartográficos en el README.")
+  stop("Se esperaban seis ejemplos cartográficos en EJEMPLOS.md.")
 }
 
 for (i in seq_along(comienzos)) {
@@ -50,14 +50,14 @@ for (i in seq_along(comienzos)) {
   unlink(grafico)
 }
 
-message("Los seis ejemplos del README se ejecutaron correctamente.")
+message("Los seis ejemplos cartográficos se ejecutaron correctamente.")
 
 # Las figuras de fuentes externas requieren insumos locales para regenerarse.
 # Comprueba que estén referenciadas y que los archivos PNG sean válidos.
 source("data-raw/21_figuras_tematicas.R", encoding = "UTF-8")
 tematicas <- figuras_tematicas(character())
 archivos <- paste0("README-", tematicas, ".png")
-for (pagina in c("README.md", "README.en.md", "vignettes/articles/galeria.Rmd")) {
+for (pagina in c("EJEMPLOS.md", "EXAMPLES.md", "vignettes/articles/galeria.Rmd")) {
   texto <- paste(readLines(pagina, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
   presentes <- vapply(archivos, grepl, logical(1), x = texto, fixed = TRUE)
   if (!all(presentes)) {
@@ -71,4 +71,4 @@ for (figura in file.path("man/figures", archivos)) {
     stop("La figura temática es inválida: ", figura)
   }
 }
-message("Las diez figuras temáticas están incluidas en ambos README y la galería web.")
+message("Las diez figuras temáticas están incluidas en las dos páginas de ejemplos y la galería web.")

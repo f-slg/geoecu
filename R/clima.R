@@ -54,10 +54,14 @@
   x
 }
 
+.power_parametro <- function(capa) {
+  switch(capa, clima_power = "T2M", humedad_aire_power = "RH2M")
+}
+
 .power_archivo <- function(capa, region, bbox, actualizar = FALSE) {
   fuente <- .fuentes_clima()
   fuente <- fuente[fuente$capa == capa, ]
-  parametro <- if (capa == "clima_power") "T2M" else "RH2M"
+  parametro <- .power_parametro(capa)
   fuente$carpeta <- "nasa-power-climatologia"
   fuente$archivo <- paste0(parametro, "-", region, ".csv")
   fuente$descarga <- paste0(
@@ -69,7 +73,7 @@
   .fuente_local(fuente, NULL, actualizar)
 }
 
-.power_csv <- function(archivo) {
+.power_csv <- function(archivo, parametro) {
   lineas <- readLines(archivo, warn = FALSE)
   fin <- match("-END HEADER-", trimws(lineas))
   if (is.na(fin) || fin >= length(lineas)) {
@@ -77,8 +81,30 @@
          call. = FALSE)
   }
   cabecera <- grep("^[0-9]+-year.*Climatolog", lineas, value = TRUE)
-  list(datos = utils::read.csv(archivo, skip = fin, na.strings = "-999"),
+  datos <- utils::read.csv(archivo, skip = fin, na.strings = "-999", fill = FALSE)
+  coordenadas <- c("LON", "LAT")
+  meses <- toupper(month.abb)
+  if (!all(c("PARAMETER", coordenadas, meses) %in% names(datos)) ||
+      !nrow(datos) || anyNA(datos$PARAMETER) || any(datos$PARAMETER != parametro)) {
+    stop("El CSV de NASA POWER debe incluir ", parametro,
+         " y los doce meses de climatolog\u00eda regional.", call. = FALSE)
+  }
+  valores_validos <- function(x) {
+    (is.numeric(x) || all(is.na(x))) && all(is.na(x) | is.finite(x))
+  }
+  if (!all(vapply(datos[coordenadas], function(x) is.numeric(x) && all(is.finite(x)),
+                  logical(1))) ||
+      !all(vapply(datos[meses], valores_validos, logical(1)))) {
+    stop("El CSV de NASA POWER contiene coordenadas o valores mensuales inv\u00e1lidos.",
+         call. = FALSE)
+  }
+  list(datos = datos,
        periodo = if (length(cabecera)) trimws(cabecera[[1L]]) else NA_character_)
+}
+
+.power_raster <- function(datos) {
+  campos <- c("LON", "LAT", toupper(month.abb))
+  terra::rast(datos[campos], type = "xyz", crs = "EPSG:4326")
 }
 
 .leer_power <- function(capa, archivo, territorio, crs, actualizar = FALSE) {
@@ -94,20 +120,13 @@
     }
   }
 
-  resultados <- lapply(archivo, .power_csv)
+  resultados <- lapply(archivo, .power_csv, parametro = .power_parametro(capa))
   datos <- do.call(rbind, lapply(resultados, "[[", "datos"))
   periodos <- unique(vapply(resultados, "[[", character(1), "periodo"))
-  campos <- c("LON", "LAT", toupper(month.abb))
-  parametro <- if (capa == "clima_power") "T2M" else "RH2M"
-  if (!all(c(campos, "PARAMETER") %in% names(datos)) ||
-      !nrow(datos) || anyNA(datos$PARAMETER) || any(datos$PARAMETER != parametro)) {
-    stop("El CSV de NASA POWER debe incluir ", parametro,
-         " y los doce meses de climatolog\u00eda regional.", call. = FALSE)
-  }
   if (length(periodos) != 1L) {
     stop("Los CSV de NASA POWER deben corresponder al mismo per\u00edodo.", call. = FALSE)
   }
-  x <- terra::rast(datos[campos], type = "xyz", crs = "EPSG:4326")
+  x <- .power_raster(datos)
   x <- .recortar_raster(x, territorio, crs, metodo = "bilinear")
   names(x) <- c("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
   attr(x, "periodo_climatologico") <- periodos[[1L]]
