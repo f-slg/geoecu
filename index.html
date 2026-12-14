@@ -77,21 +77,30 @@
 </h2>
 <table class="table">
 <colgroup>
-<col width="50%">
-<col width="50%">
+<col width="33%">
+<col width="33%">
+<col width="33%">
 </colgroup>
 <thead><tr>
 <th>Disponible en</th>
 <th>Qué puedes hacer</th>
+<th>Primer ejemplo</th>
 </tr></thead>
 <tbody>
 <tr>
 <td><strong>CRAN 0.4.2</strong></td>
 <td>Leer límites de CONALI como objetos <code>sf</code>, buscar y actualizar códigos DPA, unir indicadores y preparar mapas con Galápagos.</td>
+<td><a href="#primer-mapa-en-rstudio">Mapa de Loja</a></td>
+</tr>
+<tr>
+<td><strong>CRAN 0.4.2 + pobecu 0.4.0</strong></td>
+<td>Unir la población oficial y la superficie de la misma unidad territorial.</td>
+<td><a href="#unir-poblaci%C3%B3n-y-l%C3%ADmites-cantonales">Densidad en Cotopaxi</a></td>
 </tr>
 <tr>
 <td><strong>GitHub 0.4.2.9000</strong></td>
-<td>Consultar el catálogo, leer el límite nacional, seleccionar una parroquia con <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code>, recortar capas temáticas, cruzar cuencas y resumir susceptibilidad a inundaciones.</td>
+<td>Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, cruzar cuencas y resumir susceptibilidad a inundaciones.</td>
+<td><a href="#cat%C3%A1logo-de-capas-y-modos-de-acceso">Capas y modos de acceso</a></td>
 </tr>
 </tbody>
 </table>
@@ -161,6 +170,7 @@
 <div class="section level3">
 <h3 id="reproduce-la-consulta-de-la-victoria">Reproduce la consulta de La Victoria<a class="anchor" aria-label="anchor" href="#reproduce-la-consulta-de-la-victoria"></a>
 </h3>
+<p>Este ejemplo usa <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code>, disponible en <strong>GitHub 0.4.2.9000</strong>. Con CRAN 0.4.2 puedes obtener la misma geometría con <code>read_parroquias(canton = "Pujilí", resolucion = "alta")</code> y filtrar por <code>dpa_parroq == "050455"</code>.</p>
 <p>El nombre de una parroquia puede repetirse. Delimita la búsqueda con el cantón o consulta por código. Las dos consultas siguientes devuelven la misma unidad.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
@@ -201,7 +211,16 @@
 <span>                    provincia <span class="op">=</span> <span class="st">"Cotopaxi"</span><span class="op">)</span></span>
 <span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_geometry.html" class="external-link">st_drop_geometry</a></span><span class="op">(</span><span class="va">mapa</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dpa_canton"</span>, <span class="st">"canton"</span>, <span class="st">"poblacion"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mapa</span><span class="op">[</span><span class="st">"poblacion"</span><span class="op">]</span>, main <span class="op">=</span> <span class="st">"Cotopaxi | Proyección de población 2026"</span><span class="op">)</span></span></code></pre></div>
-<p>Pujilí (<code>0504</code>) tiene <strong>68.149 habitantes proyectados</strong> en 2026. Para un mapa de densidad, divide la población por <code>area_km2</code>. Para mapear tasas, agrega primero los eventos y el denominador por código, año y población de referencia. Si las fuentes corresponden a distintas divisiones territoriales, revisa las equivalencias antes de unirlas. <a href="EJEMPLOS.html#6-densidad-poblacional-provincias-cantones-y-parroquias">Densidad por provincia, cantón y parroquia</a></p>
+<p>Pujilí (<code>0504</code>) tiene <strong>68.149 habitantes proyectados</strong> en 2026. Para calcular densidad, <code>pob_mapa()</code> agrupa las geometrías de CONALI 2026 en unidades del Censo 2022 cuando corresponde y divide la población por <code>area_km2</code>. La superficie es la del cantón completo.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">densidad</span> <span class="op">&lt;-</span> <span class="fu">pobecu</span><span class="fu">::</span><span class="fu"><a href="https://f-slg.github.io/pobecu/reference/pob_mapa.html" class="external-link">pob_mapa</a></span><span class="op">(</span><span class="st">"canton"</span>, provincia <span class="op">=</span> <span class="st">"Cotopaxi"</span>, anio <span class="op">=</span> <span class="fl">2026</span>,</span>
+<span>                            resolucion <span class="op">=</span> <span class="st">"alta"</span>, crs <span class="op">=</span> <span class="fl">32717</span><span class="op">)</span></span>
+<span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_geometry.html" class="external-link">st_drop_geometry</a></span><span class="op">(</span><span class="va">densidad</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dpa_canton"</span>, <span class="st">"canton"</span>, <span class="st">"poblacion"</span>,</span>
+<span>                                <span class="st">"area_km2"</span>, <span class="st">"densidad"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<div class="float">
+<img src="reference/figures/README-densidad-cotopaxi.png" alt="Mapa y barras de densidad de los siete cantones de Cotopaxi en 2026, en habitantes por km². Los códigos de dos dígitos del mapa son los sufijos de cada DPA cantonal."><div class="figcaption">Mapa y barras de densidad de los siete cantones de Cotopaxi en 2026, en habitantes por km². Los códigos de dos dígitos del mapa son los sufijos de cada DPA cantonal.</div>
+</div>
+<p>Para calcular tasas con eventos registrados bajo la DPA de CONALI 2026, homologa primero los códigos al Censo 2022, suma los eventos por unidad y año, y después incorpora el denominador. Por ejemplo, Borbón (<code>0809</code>) se agrega a Eloy Alfaro (<code>0802</code>) para usar el denominador censal de este último. <a href="https://github.com/f-slg/pobecu#9-c%C3%B3digos-territoriales-y-mapas-con-geoecu" class="external-link">Ejemplo de homologación</a> · <a href="EJEMPLOS.html#6-densidad-poblacional-provincias-cantones-y-parroquias">Densidad en los tres niveles</a> · <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/22_figura_densidad_cotopaxi.R" class="external-link">Código de la figura</a></p>
 </div>
 </div>
 <div class="section level2">
@@ -210,44 +229,51 @@
 <p>En la versión de desarrollo, <code><a href="reference/geoecu_capas.html">geoecu_capas()</a></code> muestra la fuente, su fecha, la cobertura y la disponibilidad local sin iniciar descargas.</p>
 <table class="table">
 <colgroup>
-<col width="50%">
-<col width="50%">
+<col width="33%">
+<col width="33%">
+<col width="33%">
 </colgroup>
 <thead><tr>
-<th>Tema</th>
-<th>Fuentes y funciones</th>
+<th>Capa</th>
+<th>Acceso habitual</th>
+<th>Escala o alcance</th>
 </tr></thead>
 <tbody>
 <tr>
-<td>Límites y localidades</td>
-<td>CONALI, Natural Earth y geoBoundaries mediante <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code>.</td>
+<td>Límites CONALI</td>
+<td>Descarga inicial y caché. También admite GeoPackages locales.</td>
+<td>DPA de julio de 2026, en resolución baja o alta.</td>
 </tr>
 <tr>
-<td>Hidrografía</td>
-<td>Cuencas del MAE, estaciones del INAMHI y <code><a href="reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code> para medir áreas de intersección.</td>
+<td>Natural Earth y geoBoundaries</td>
+<td>La selección <code>localidades</code> está incluida. Otras capas son referencias externas.</td>
+<td>Contexto para mapas generales.</td>
 </tr>
 <tr>
-<td>Cartografía urbana</td>
-<td>Vías, ríos, edificios y puntos de interés de OpenStreetMap.</td>
+<td>Cuencas MAE, estaciones INAMHI y OSM</td>
+<td>Fuentes externas. Consulta el catálogo y usa <code>archivo</code> para fijar una copia local.</td>
+<td>Las estaciones son un inventario de 2017. Para OSM, anota la fecha del extracto PBF.</td>
 </tr>
 <tr>
-<td>Clima y cobertura del suelo</td>
-<td>Climatología mensual NASA POWER, lluvia diaria CHIRPS y ESA WorldCover. Los rásteres requieren <code>terra</code>.</td>
+<td>NASA POWER, CHIRPS y WorldCover</td>
+<td>Productos externos. Instala <code>terra</code> para trabajar con sus rásteres.</td>
+<td>Climatología mensual, lluvia diaria estimada y cobertura del suelo de 2021, respectivamente.</td>
 </tr>
 <tr>
-<td>Salud e inundaciones</td>
-<td>Inventario de establecimientos del MSP y susceptibilidad del MAG. Proporciona el archivo de la fuente para cada una.</td>
+<td>Establecimientos MSP y susceptibilidad MAG</td>
+<td>Proporciona el CSV del MSP y el ZIP o equivalente del MAG.</td>
+<td>El mapa MAG cubre Ecuador continental a escala 1:25.000.</td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/geoecu_capas.html">geoecu_capas</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">localidades</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_leer</a></span><span class="op">(</span><span class="st">"localidades"</span>, provincia <span class="op">=</span> <span class="st">"Loja"</span><span class="op">)</span></span></code></pre></div>
 <p><code>archivo</code> reutiliza un insumo local y <code>recortar = TRUE</code> ajusta las capas vectoriales temáticas al límite CONALI. Con establecimientos del MSP, el filtro por defecto usa el DPA publicado. <code>recortar = TRUE</code> selecciona por coordenadas y conserva los códigos del inventario. <a href="https://f-slg.github.io/geoecu/articles/datos.html">Catálogo y licencias de las fuentes</a></p>
 <div class="section level3">
 <h3 id="elegir-fuente-acceso-y-escala">Elegir fuente, acceso y escala<a class="anchor" aria-label="anchor" href="#elegir-fuente-acceso-y-escala"></a>
 </h3>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">capas</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_capas</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">capas</span>, <span class="va">capa</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cuencas_mae_n5"</span>, <span class="st">"precipitacion_chirps"</span>,</span>
 <span>                          <span class="st">"susceptibilidad_inundaciones"</span><span class="op">)</span>,</span>
@@ -305,8 +331,9 @@
 <div class="section level3">
 <h3 id="medir-cuánto-de-una-cuenca-queda-en-cada-cantón">Medir cuánto de una cuenca queda en cada cantón<a class="anchor" aria-label="anchor" href="#medir-cu%C3%A1nto-de-una-cuenca-queda-en-cada-cant%C3%B3n"></a>
 </h3>
+<p><strong>GitHub 0.4.2.9000.</strong> El primer bloque puede descargar la capa de cuencas MAE. El resultado del piloto H0371 requiere su GeoPackage específico.</p>
 <p><code><a href="reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code> recibe polígonos <code>sf</code> con CRS definido e identificadores únicos. Devuelve el área de la intersección, el área total de la cuenca y su porcentaje por código DPA. El siguiente bloque usa las unidades del MAE que intersectan Los Ríos y cruza sus polígonos completos.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">cuencas</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_leer</a></span><span class="op">(</span><span class="st">"cuencas_mae_n5"</span>, provincia <span class="op">=</span> <span class="st">"Los Ríos"</span><span class="op">)</span></span>
@@ -322,8 +349,8 @@ Ver el mapa de cuencas y el cruce cantonal
 <div class="section level3">
 <h3 id="estimar-la-lluvia-media-sobre-una-cuenca">Estimar la lluvia media sobre una cuenca<a class="anchor" aria-label="anchor" href="#estimar-la-lluvia-media-sobre-una-cuenca"></a>
 </h3>
-<p>Este ejemplo usa el GeoPackage preliminar del piloto y CHIRPS v3 sat preliminar del <strong>5 de diciembre de 2026</strong>. Descarga o genera ambos insumos siguiendo el enlace anterior. <code>terra::extract(exact = TRUE)</code> calcula la fracción de cada celda que cae en el polígono. Se multiplica esa fracción por el área de la celda para ponderar la lluvia.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<p><strong>GitHub 0.4.2.9000 + terra.</strong> Ejecuta el código desde la raíz del repositorio. Este ejemplo usa el GeoPackage preliminar del piloto y CHIRPS v3 sat preliminar del <strong>5 de diciembre de 2026</strong>. Descarga o genera ambos insumos siguiendo el enlace anterior. <code>terra::extract(exact = TRUE)</code> calcula la fracción de cada celda que cae en el polígono. Se multiplica esa fracción por el área de la celda para ponderar la lluvia.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">cuenca</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">st_read</a></span><span class="op">(</span><span class="st">"data-raw/build/piloto-h0371/h0371_cuenca_preliminar.gpkg"</span>,</span>
@@ -354,8 +381,8 @@ Ver el mapa de cuencas y el cruce cantonal
 <div class="section level3">
 <h3 id="resumir-superficies-con-el-mapa-del-mag">Resumir superficies con el mapa del MAG<a class="anchor" aria-label="anchor" href="#resumir-superficies-con-el-mapa-del-mag"></a>
 </h3>
-<p>El mapa de susceptibilidad del MAG (2024, escala 1:25.000) cubre Ecuador continental. Coloca el ZIP oficial en la ruta que indiques y selecciona el territorio. La función devuelve superficies y porcentajes por clase. Consulta las categorías sin cobertura antes de comparar territorios.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p><strong>GitHub 0.4.2.9000 + archivo MAG local.</strong> El mapa de susceptibilidad del MAG (2024, escala 1:25.000) cubre Ecuador continental. Coloca el ZIP oficial en la ruta que indiques y selecciona el territorio. La función devuelve superficies y porcentajes por clase. Consulta las categorías sin cobertura antes de comparar territorios.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">mag</span> <span class="op">&lt;-</span> <span class="st">"ruta/al/shp_susceptibilidad_inundaciones_2024.zip"</span></span>
@@ -374,8 +401,8 @@ Ver los cruces por provincia
 <div class="section level2">
 <h2 id="recortar-capas-y-exportarlas-a-qgis">Recortar capas y exportarlas a QGIS<a class="anchor" aria-label="anchor" href="#recortar-capas-y-exportarlas-a-qgis"></a>
 </h2>
-<p>El ejemplo usa los límites de Montalvo y los ríos de OpenStreetMap. <code>archivo</code> permite usar el PBF ecuatoriano de Geofabrik que ya descargaste. Ambas capas se escriben con el mismo CRS proyectado (EPSG:32717).</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<p><strong>GitHub 0.4.2.9000 + extracto OSM local.</strong> El ejemplo usa los límites de Montalvo y los ríos de OpenStreetMap. <code>archivo</code> permite usar el PBF ecuatoriano de Geofabrik que ya descargaste. Ambas capas se escriben con el mismo CRS proyectado (EPSG:32717).</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">parroquias</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/read_dpa.html">read_parroquias</a></span><span class="op">(</span>canton <span class="op">=</span> <span class="st">"Montalvo"</span>, resolucion <span class="op">=</span> <span class="st">"alta"</span>,</span>
@@ -421,7 +448,7 @@ Ver los cruces por provincia
 </tbody>
 </table>
 <p>Desde la raíz del repositorio, con la versión de desarrollo instalada y los insumos preparados, puedes comprobar sus huellas antes de generar una figura.</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="ex">Rscript</span> data-raw/21_figuras_tematicas.R clima <span class="at">--salida</span><span class="op">=</span>mis_mapas <span class="at">--verificar-insumos</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="ex">Rscript</span> data-raw/21_figuras_tematicas.R clima <span class="at">--salida</span><span class="op">=</span>mis_mapas <span class="at">--verificar-insumos</span></span></code></pre></div>
 <p><a href="https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv" class="external-link">Registro de insumos</a> · <a href="https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#reproducir-los-mismos-mapas-en-r" class="external-link">Instrucciones para reproducir las figuras</a></p>
 </div>
 <div class="section level2">

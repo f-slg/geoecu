@@ -27,10 +27,11 @@ recuadros.
 
 ## Alcance de las versiones
 
-| Disponible en | Qué puedes hacer |
-|----|----|
-| **CRAN 0.4.2** | Leer límites de CONALI como objetos `sf`, buscar y actualizar códigos DPA, unir indicadores y preparar mapas con Galápagos. |
-| **GitHub 0.4.2.9000** | Consultar el catálogo, leer el límite nacional, seleccionar una parroquia con [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md), recortar capas temáticas, cruzar cuencas y resumir susceptibilidad a inundaciones. |
+| Disponible en | Qué puedes hacer | Primer ejemplo |
+|----|----|----|
+| **CRAN 0.4.2** | Leer límites de CONALI como objetos `sf`, buscar y actualizar códigos DPA, unir indicadores y preparar mapas con Galápagos. | [Mapa de Loja](#primer-mapa-en-rstudio) |
+| **CRAN 0.4.2 + pobecu 0.4.0** | Unir la población oficial y la superficie de la misma unidad territorial. | [Densidad en Cotopaxi](#unir-poblaci%C3%B3n-y-l%C3%ADmites-cantonales) |
+| **GitHub 0.4.2.9000** | Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, cruzar cuencas y resumir susceptibilidad a inundaciones. | [Capas y modos de acceso](#cat%C3%A1logo-de-capas-y-modos-de-acceso) |
 
 Una capa vectorial se puede inspeccionar con
 [`sf::st_geometry_type()`](https://r-spatial.github.io/sf/reference/st_geometry_type.html).
@@ -116,6 +117,13 @@ resolución alta.
 
 ### Reproduce la consulta de La Victoria
 
+Este ejemplo usa
+[`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md),
+disponible en **GitHub 0.4.2.9000**. Con CRAN 0.4.2 puedes obtener la
+misma geometría con
+`read_parroquias(canton = "Pujilí", resolucion = "alta")` y filtrar por
+`dpa_parroq == "050455"`.
+
 El nombre de una parroquia puede repetirse. Delimita la búsqueda con el
 cantón o consulta por código. Las dos consultas siguientes devuelven la
 misma unidad.
@@ -185,13 +193,38 @@ sf::st_drop_geometry(mapa)[c("dpa_canton", "canton", "poblacion")]
 plot(mapa["poblacion"], main = "Cotopaxi | Proyección de población 2026")
 ```
 
-Pujilí (`0504`) tiene **68.149 habitantes proyectados** en 2026. Para un
-mapa de densidad, divide la población por `area_km2`. Para mapear tasas,
-agrega primero los eventos y el denominador por código, año y población
-de referencia. Si las fuentes corresponden a distintas divisiones
-territoriales, revisa las equivalencias antes de unirlas. [Densidad por
-provincia, cantón y
-parroquia](https://f-slg.github.io/geoecu/EJEMPLOS.html#6-densidad-poblacional-provincias-cantones-y-parroquias)
+Pujilí (`0504`) tiene **68.149 habitantes proyectados** en 2026. Para
+calcular densidad, `pob_mapa()` agrupa las geometrías de CONALI 2026 en
+unidades del Censo 2022 cuando corresponde y divide la población por
+`area_km2`. La superficie es la del cantón completo.
+
+``` r
+
+densidad <- pobecu::pob_mapa("canton", provincia = "Cotopaxi", anio = 2026,
+                            resolucion = "alta", crs = 32717)
+sf::st_drop_geometry(densidad)[c("dpa_canton", "canton", "poblacion",
+                                "area_km2", "densidad")]
+```
+
+![Mapa y barras de densidad de los siete cantones de Cotopaxi en 2026,
+en habitantes por km². Los códigos de dos dígitos del mapa son los
+sufijos de cada DPA
+cantonal.](reference/figures/README-densidad-cotopaxi.png)
+
+Mapa y barras de densidad de los siete cantones de Cotopaxi en 2026, en
+habitantes por km². Los códigos de dos dígitos del mapa son los sufijos
+de cada DPA cantonal.
+
+Para calcular tasas con eventos registrados bajo la DPA de CONALI 2026,
+homologa primero los códigos al Censo 2022, suma los eventos por unidad
+y año, y después incorpora el denominador. Por ejemplo, Borbón (`0809`)
+se agrega a Eloy Alfaro (`0802`) para usar el denominador censal de este
+último. [Ejemplo de
+homologación](https://github.com/f-slg/pobecu#9-c%C3%B3digos-territoriales-y-mapas-con-geoecu)
+· [Densidad en los tres
+niveles](https://f-slg.github.io/geoecu/EJEMPLOS.html#6-densidad-poblacional-provincias-cantones-y-parroquias)
+· [Código de la
+figura](https://github.com/f-slg/geoecu/blob/main/data-raw/22_figura_densidad_cotopaxi.R)
 
 ## Catálogo de capas y modos de acceso
 
@@ -200,13 +233,13 @@ En la versión de desarrollo,
 muestra la fuente, su fecha, la cobertura y la disponibilidad local sin
 iniciar descargas.
 
-| Tema | Fuentes y funciones |
-|----|----|
-| Límites y localidades | CONALI, Natural Earth y geoBoundaries mediante [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md). |
-| Hidrografía | Cuencas del MAE, estaciones del INAMHI y [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md) para medir áreas de intersección. |
-| Cartografía urbana | Vías, ríos, edificios y puntos de interés de OpenStreetMap. |
-| Clima y cobertura del suelo | Climatología mensual NASA POWER, lluvia diaria CHIRPS y ESA WorldCover. Los rásteres requieren `terra`. |
-| Salud e inundaciones | Inventario de establecimientos del MSP y susceptibilidad del MAG. Proporciona el archivo de la fuente para cada una. |
+| Capa | Acceso habitual | Escala o alcance |
+|----|----|----|
+| Límites CONALI | Descarga inicial y caché. También admite GeoPackages locales. | DPA de julio de 2026, en resolución baja o alta. |
+| Natural Earth y geoBoundaries | La selección `localidades` está incluida. Otras capas son referencias externas. | Contexto para mapas generales. |
+| Cuencas MAE, estaciones INAMHI y OSM | Fuentes externas. Consulta el catálogo y usa `archivo` para fijar una copia local. | Las estaciones son un inventario de 2017. Para OSM, anota la fecha del extracto PBF. |
+| NASA POWER, CHIRPS y WorldCover | Productos externos. Instala `terra` para trabajar con sus rásteres. | Climatología mensual, lluvia diaria estimada y cobertura del suelo de 2021, respectivamente. |
+| Establecimientos MSP y susceptibilidad MAG | Proporciona el CSV del MSP y el ZIP o equivalente del MAG. | El mapa MAG cubre Ecuador continental a escala 1:25.000. |
 
 ``` r
 
@@ -245,6 +278,10 @@ subset(capas, capa %in% c("cuencas_mae_n5", "precipitacion_chirps",
 
 ### Medir cuánto de una cuenca queda en cada cantón
 
+**GitHub 0.4.2.9000.** El primer bloque puede descargar la capa de
+cuencas MAE. El resultado del piloto H0371 requiere su GeoPackage
+específico.
+
 [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
 recibe polígonos `sf` con CRS definido e identificadores únicos.
 Devuelve el área de la intersección, el área total de la cuenca y su
@@ -276,11 +313,13 @@ la cuenca H0371 por cantón.](reference/figures/README-hidrografia.png)
 
 ### Estimar la lluvia media sobre una cuenca
 
-Este ejemplo usa el GeoPackage preliminar del piloto y CHIRPS v3 sat
-preliminar del **5 de diciembre de 2026**. Descarga o genera ambos
-insumos siguiendo el enlace anterior. `terra::extract(exact = TRUE)`
-calcula la fracción de cada celda que cae en el polígono. Se multiplica
-esa fracción por el área de la celda para ponderar la lluvia.
+**GitHub 0.4.2.9000 + terra.** Ejecuta el código desde la raíz del
+repositorio. Este ejemplo usa el GeoPackage preliminar del piloto y
+CHIRPS v3 sat preliminar del **5 de diciembre de 2026**. Descarga o
+genera ambos insumos siguiendo el enlace anterior.
+`terra::extract(exact = TRUE)` calcula la fracción de cada celda que cae
+en el polígono. Se multiplica esa fracción por el área de la celda para
+ponderar la lluvia.
 
 ``` r
 
@@ -330,10 +369,11 @@ territorio](https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#susceptibilida
 
 ### Resumir superficies con el mapa del MAG
 
-El mapa de susceptibilidad del MAG (2024, escala 1:25.000) cubre Ecuador
-continental. Coloca el ZIP oficial en la ruta que indiques y selecciona
-el territorio. La función devuelve superficies y porcentajes por clase.
-Consulta las categorías sin cobertura antes de comparar territorios.
+**GitHub 0.4.2.9000 + archivo MAG local.** El mapa de susceptibilidad
+del MAG (2024, escala 1:25.000) cubre Ecuador continental. Coloca el ZIP
+oficial en la ruta que indiques y selecciona el territorio. La función
+devuelve superficies y porcentajes por clase. Consulta las categorías
+sin cobertura antes de comparar territorios.
 
 ``` r
 
@@ -366,10 +406,10 @@ provincia.](reference/figures/README-exposicion.png)
 
 ## Recortar capas y exportarlas a QGIS
 
-El ejemplo usa los límites de Montalvo y los ríos de OpenStreetMap.
-`archivo` permite usar el PBF ecuatoriano de Geofabrik que ya
-descargaste. Ambas capas se escriben con el mismo CRS proyectado
-(EPSG:32717).
+**GitHub 0.4.2.9000 + extracto OSM local.** El ejemplo usa los límites
+de Montalvo y los ríos de OpenStreetMap. `archivo` permite usar el PBF
+ecuatoriano de Geofabrik que ya descargaste. Ambas capas se escriben con
+el mismo CRS proyectado (EPSG:32717).
 
 ``` r
 

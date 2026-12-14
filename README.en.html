@@ -47,12 +47,18 @@
 </div>
 <div class="section level2">
 <h2 id="version-scope">Version scope<a class="anchor" aria-label="anchor" href="#version-scope"></a></h2>
-<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Version</th>
+<table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th>Version</th>
 <th>What you can do</th>
+<th>First example</th>
 </tr></thead><tbody><tr><td><strong>CRAN 0.4.2</strong></td>
 <td>Read CONALI boundaries as <code>sf</code> objects, clean and update DPA codes, join indicators, and make maps with a Galápagos inset.</td>
+<td><a href="#first-map">First map of Loja</a></td>
+</tr><tr><td><strong>CRAN 0.4.2 + pobecu 0.4.0</strong></td>
+<td>Join official population and surface area for the same territorial unit.</td>
+<td><a href="#join-population-projections-to-canton-boundaries">Density in Cotopaxi</a></td>
 </tr><tr><td><strong>GitHub 0.4.2.9000</strong></td>
-<td>Inspect the layer catalogue, read the national boundary, select a parish with <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code>, clip thematic layers, intersect watersheds and summarize flood susceptibility.</td>
+<td>Inspect the layer catalogue, read the national boundary, select a parish, clip thematic layers, intersect watersheds and summarise flood susceptibility.</td>
+<td><a href="#thematic-layers">Thematic layers and access</a></td>
 </tr></tbody></table><p>Vector layers are <code>sf</code> objects. Raster readers return <code>SpatRaster</code> objects and require <code>terra</code>.</p>
 </div>
 <div class="section level2">
@@ -102,6 +108,7 @@
 </tr></tbody></table><p>Use <code>resolucion = "baja"</code> (3 MB) for maps and dashboards or <code>resolucion = "alta"</code> (39 MB) for detailed spatial analysis. Geometry uses WGS84 (EPSG:4326) by default. <code>area_km2</code> is calculated on the ellipsoid from the high-resolution data.</p>
 <div class="section level3">
 <h3 id="look-up-la-victoria-by-name-or-parish-code">Look up La Victoria by name or parish code<a class="anchor" aria-label="anchor" href="#look-up-la-victoria-by-name-or-parish-code"></a></h3>
+<p>This example uses <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code> from <strong>GitHub 0.4.2.9000</strong>. With CRAN 0.4.2, read the high-resolution layer with <code>read_parroquias(canton = "Pujilí", resolucion = "alta")</code> and select <code>dpa_parroq == "050455"</code>.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
@@ -138,28 +145,43 @@
 <span>                   provincia <span class="op">=</span> <span class="st">"Cotopaxi"</span><span class="op">)</span></span>
 <span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_geometry.html" class="external-link">st_drop_geometry</a></span><span class="op">(</span><span class="va">map</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dpa_canton"</span>, <span class="st">"canton"</span>, <span class="st">"poblacion"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">map</span><span class="op">[</span><span class="st">"poblacion"</span><span class="op">]</span>, main <span class="op">=</span> <span class="st">"Cotopaxi | 2026 population projection"</span><span class="op">)</span></span></code></pre></div>
-<p>The join covers all seven cantons. Pujilí (<code>0504</code>) has a projected population of <strong>68,149</strong>. Divide by <code>area_km2</code> for population density. For rates, align counts and denominators by DPA code, year and population group. <a href="EXAMPLES.html#6-population-density-by-province-canton-and-parish">Population density example</a></p>
+<p>The join covers seven cantons. Pujilí (<code>0504</code>) has a projected population of <strong>68,149</strong> in 2026. The following example works with <strong>geoecu 0.4.2 and pobecu 0.4.0 from CRAN</strong>. <code>pob_mapa()</code> groups CONALI boundaries to 2022 Census units where necessary, then divides population by the full canton area.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">density</span> <span class="op">&lt;-</span> <span class="fu">pobecu</span><span class="fu">::</span><span class="fu"><a href="https://f-slg.github.io/pobecu/reference/pob_mapa.html" class="external-link">pob_mapa</a></span><span class="op">(</span><span class="st">"canton"</span>, provincia <span class="op">=</span> <span class="st">"Cotopaxi"</span>, anio <span class="op">=</span> <span class="fl">2026</span>,</span>
+<span>                           resolucion <span class="op">=</span> <span class="st">"alta"</span>, crs <span class="op">=</span> <span class="fl">32717</span><span class="op">)</span></span>
+<span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_geometry.html" class="external-link">st_drop_geometry</a></span><span class="op">(</span><span class="va">density</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dpa_canton"</span>, <span class="st">"canton"</span>, <span class="st">"poblacion"</span>,</span>
+<span>                               <span class="st">"area_km2"</span>, <span class="st">"densidad"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<div class="float">
+<img src="reference/figures/README-densidad-cotopaxi-en.png" alt="Map and bar chart of population density in Cotopaxi’s seven cantons in 2026, in residents per square kilometre. Two-digit map labels are the endings of canton DPA codes."><div class="figcaption">Map and bar chart of population density in Cotopaxi’s seven cantons in 2026, in residents per square kilometre. Two-digit map labels are the endings of canton DPA codes.</div>
+</div>
+<p>For rates, first harmonise event codes and aggregate by census unit and year. For example, add the events coded to Borbón (<code>0809</code>) to Eloy Alfaro (<code>0802</code>) before using the latter’s census denominator. <a href="https://github.com/f-slg/pobecu/blob/main/README.en.md#territorial-codes-and-maps-with-geoecu" class="external-link">Code harmonisation</a> · <a href="EXAMPLES.html#6-population-density-by-province-canton-and-parish">Density at all three levels</a> · <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/22_figura_densidad_cotopaxi.R" class="external-link">Figure script</a></p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="thematic-layers">Thematic layers<a class="anchor" aria-label="anchor" href="#thematic-layers"></a></h2>
 <p>In the development version, <code><a href="reference/geoecu_capas.html">geoecu_capas()</a></code> lists sources, dates, coverage and local availability. <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code> reads the selected layer.</p>
-<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Theme</th>
-<th>Sources and tools</th>
-</tr></thead><tbody><tr><td>Reference boundaries and places</td>
-<td>CONALI, Natural Earth and geoBoundaries.</td>
-</tr><tr><td>Hydrology</td>
-<td>MAE watersheds, INAMHI station inventories and <code><a href="reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code> for intersection areas.</td>
-</tr><tr><td>Urban mapping</td>
-<td>OpenStreetMap roads, waterways, buildings and points of interest.</td>
-</tr><tr><td>Climate and land cover</td>
-<td>NASA POWER monthly climatology, CHIRPS daily rainfall and ESA WorldCover. Rasters require <code>terra</code>.</td>
-</tr><tr><td>Health and flooding</td>
-<td>MSP facilities and MAG flood susceptibility, both read from local source files.</td>
+<table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th>Layer</th>
+<th>Typical access</th>
+<th>Scale or coverage</th>
+</tr></thead><tbody><tr><td>CONALI boundaries</td>
+<td>Downloaded and cached on first use. Local GeoPackages are supported.</td>
+<td>July 2026 DPA, in two resolutions.</td>
+</tr><tr><td>Natural Earth and geoBoundaries</td>
+<td>The <code>localidades</code> selection is bundled. Other layers are external references.</td>
+<td>Context for general maps.</td>
+</tr><tr><td>MAE watersheds, INAMHI stations and OSM</td>
+<td>External sources. Check the catalogue and supply <code>archivo</code> for a fixed local copy.</td>
+<td>INAMHI is a 2017 inventory. Record the date of any OSM PBF used.</td>
+</tr><tr><td>NASA POWER, CHIRPS and WorldCover</td>
+<td>External products. Install <code>terra</code> to work with rasters.</td>
+<td>Monthly climatology, daily rainfall estimates and 2021 land cover, respectively.</td>
+</tr><tr><td>MSP facilities and MAG susceptibility</td>
+<td>Supply the MSP CSV and the MAG ZIP or equivalent.</td>
+<td>The 1:25,000 MAG map covers mainland Ecuador.</td>
 </tr></tbody></table><p>Use <code>archivo</code> for local inputs and <code>recortar = TRUE</code> to clip them against CONALI boundaries. For the MSP inventory, the default filter uses published DPA codes. Coordinate-based selection with <code>recortar = TRUE</code> retains those original codes. <a href="https://f-slg.github.io/geoecu/articles/datos.html">Data and methodology</a></p>
 <div class="section level3">
 <h3 id="check-availability-coverage-and-scale">Check availability, coverage and scale<a class="anchor" aria-label="anchor" href="#check-availability-coverage-and-scale"></a></h3>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">layers</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_capas</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">layers</span>, <span class="va">capa</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cuencas_mae_n5"</span>, <span class="st">"precipitacion_chirps"</span>,</span>
 <span>                           <span class="st">"susceptibilidad_inundaciones"</span><span class="op">)</span>,</span>
@@ -185,8 +207,9 @@
 <h2 id="watersheds-and-rainfall">Watersheds and rainfall<a class="anchor" aria-label="anchor" href="#watersheds-and-rainfall"></a></h2>
 <div class="section level3">
 <h3 id="measure-watershed-area-by-canton">Measure watershed area by canton<a class="anchor" aria-label="anchor" href="#measure-watershed-area-by-canton"></a></h3>
+<p><strong>GitHub 0.4.2.9000.</strong> The example can download the MAE watershed layer. The H0371 results require the pilot’s own GeoPackage.</p>
 <p><code><a href="reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code> accepts polygons with a defined CRS and unique IDs. It returns intersection area, total watershed area and its share for each DPA code.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">basins</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/geoecu_capas.html">geoecu_leer</a></span><span class="op">(</span><span class="st">"cuencas_mae_n5"</span>, provincia <span class="op">=</span> <span class="st">"Los Ríos"</span><span class="op">)</span></span>
@@ -200,8 +223,9 @@ View the watershed map and canton intersections
 </details></div>
 <div class="section level3">
 <h3 id="compute-area-weighted-mean-rainfall">Compute area-weighted mean rainfall<a class="anchor" aria-label="anchor" href="#compute-area-weighted-mean-rainfall"></a></h3>
+<p><strong>GitHub 0.4.2.9000 + terra.</strong> Run this example from the repository root with the pilot GeoPackage and the dated CHIRPS raster.</p>
 <p>Use the pilot GeoPackage and the December 5, 2026 preliminary CHIRPS v3 sat GeoTIFF, following the linked pilot instructions. Weight rainfall by the part of each cell inside the watershed.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">basin</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">st_read</a></span><span class="op">(</span><span class="st">"data-raw/build/piloto-h0371/h0371_cuenca_preliminar.gpkg"</span>,</span>
@@ -230,8 +254,9 @@ View the watershed map and canton intersections
 <p><a href="EXAMPLES.html#national-flood-exposure-workflow">Inputs, coverage and reproducible workflow</a></p>
 <div class="section level3">
 <h3 id="summarize-susceptibility-classes-in-a-selected-territory">Summarize susceptibility classes in a selected territory<a class="anchor" aria-label="anchor" href="#summarize-susceptibility-classes-in-a-selected-territory"></a></h3>
+<p><strong>GitHub 0.4.2.9000 + local MAG file.</strong> The example reads a copy of the provider’s map.</p>
 <p>The MAG 2024 map covers mainland Ecuador at 1:25,000. Supply the official ZIP, select a territory, and check the area and percentage for each class, including any area without source coverage.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">mag</span> <span class="op">&lt;-</span> <span class="st">"path/to/shp_susceptibilidad_inundaciones_2024.zip"</span></span>
@@ -246,8 +271,8 @@ View facility and road intersections by province
 </div>
 <div class="section level2">
 <h2 id="clip-layers-and-export-them-to-qgis">Clip layers and export them to QGIS<a class="anchor" aria-label="anchor" href="#clip-layers-and-export-them-to-qgis"></a></h2>
-<p>Clip OpenStreetMap waterways to Montalvo using a local Geofabrik PBF. Both layers use EPSG:32717.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p><strong>GitHub 0.4.2.9000 + local OSM extract.</strong> Clip OpenStreetMap waterways to Montalvo using a local Geofabrik PBF. Both layers use EPSG:32717.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">parishes</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/read_dpa.html">read_parroquias</a></span><span class="op">(</span>canton <span class="op">=</span> <span class="st">"Montalvo"</span>, resolucion <span class="op">=</span> <span class="st">"alta"</span>, crs <span class="op">=</span> <span class="fl">32717</span><span class="op">)</span></span>

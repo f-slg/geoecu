@@ -29,10 +29,11 @@ insets.
 
 ## Version scope
 
-| Version | What you can do |
-|----|----|
-| **CRAN 0.4.2** | Read CONALI boundaries as `sf` objects, clean and update DPA codes, join indicators, and make maps with a Galápagos inset. |
-| **GitHub 0.4.2.9000** | Inspect the layer catalogue, read the national boundary, select a parish with [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md), clip thematic layers, intersect watersheds and summarize flood susceptibility. |
+| Version | What you can do | First example |
+|----|----|----|
+| **CRAN 0.4.2** | Read CONALI boundaries as `sf` objects, clean and update DPA codes, join indicators, and make maps with a Galápagos inset. | [First map of Loja](#first-map) |
+| **CRAN 0.4.2 + pobecu 0.4.0** | Join official population and surface area for the same territorial unit. | [Density in Cotopaxi](#join-population-projections-to-canton-boundaries) |
+| **GitHub 0.4.2.9000** | Inspect the layer catalogue, read the national boundary, select a parish, clip thematic layers, intersect watersheds and summarise flood susceptibility. | [Thematic layers and access](#thematic-layers) |
 
 Vector layers are `sf` objects. Raster readers return `SpatRaster`
 objects and require `terra`.
@@ -114,6 +115,12 @@ ellipsoid from the high-resolution data.
 
 ### Look up La Victoria by name or parish code
 
+This example uses
+[`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
+from **GitHub 0.4.2.9000**. With CRAN 0.4.2, read the high-resolution
+layer with `read_parroquias(canton = "Pujilí", resolucion = "alta")` and
+select `dpa_parroq == "050455"`.
+
 ``` r
 
 library(geoecu)
@@ -175,11 +182,37 @@ sf::st_drop_geometry(map)[c("dpa_canton", "canton", "poblacion")]
 plot(map["poblacion"], main = "Cotopaxi | 2026 population projection")
 ```
 
-The join covers all seven cantons. Pujilí (`0504`) has a projected
-population of **68,149**. Divide by `area_km2` for population density.
-For rates, align counts and denominators by DPA code, year and
-population group. [Population density
-example](https://f-slg.github.io/geoecu/EXAMPLES.html#6-population-density-by-province-canton-and-parish)
+The join covers seven cantons. Pujilí (`0504`) has a projected
+population of **68,149** in 2026. The following example works with
+**geoecu 0.4.2 and pobecu 0.4.0 from CRAN**. `pob_mapa()` groups CONALI
+boundaries to 2022 Census units where necessary, then divides population
+by the full canton area.
+
+``` r
+
+density <- pobecu::pob_mapa("canton", provincia = "Cotopaxi", anio = 2026,
+                           resolucion = "alta", crs = 32717)
+sf::st_drop_geometry(density)[c("dpa_canton", "canton", "poblacion",
+                               "area_km2", "densidad")]
+```
+
+![Map and bar chart of population density in Cotopaxi’s seven cantons in
+2026, in residents per square kilometre. Two-digit map labels are the
+endings of canton DPA
+codes.](reference/figures/README-densidad-cotopaxi-en.png)
+
+Map and bar chart of population density in Cotopaxi’s seven cantons in
+2026, in residents per square kilometre. Two-digit map labels are the
+endings of canton DPA codes.
+
+For rates, first harmonise event codes and aggregate by census unit and
+year. For example, add the events coded to Borbón (`0809`) to Eloy
+Alfaro (`0802`) before using the latter’s census denominator. [Code
+harmonisation](https://github.com/f-slg/pobecu/blob/main/README.en.md#territorial-codes-and-maps-with-geoecu)
+· [Density at all three
+levels](https://f-slg.github.io/geoecu/EXAMPLES.html#6-population-density-by-province-canton-and-parish)
+· [Figure
+script](https://github.com/f-slg/geoecu/blob/main/data-raw/22_figura_densidad_cotopaxi.R)
 
 ## Thematic layers
 
@@ -189,13 +222,13 @@ lists sources, dates, coverage and local availability.
 [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
 reads the selected layer.
 
-| Theme | Sources and tools |
-|----|----|
-| Reference boundaries and places | CONALI, Natural Earth and geoBoundaries. |
-| Hydrology | MAE watersheds, INAMHI station inventories and [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md) for intersection areas. |
-| Urban mapping | OpenStreetMap roads, waterways, buildings and points of interest. |
-| Climate and land cover | NASA POWER monthly climatology, CHIRPS daily rainfall and ESA WorldCover. Rasters require `terra`. |
-| Health and flooding | MSP facilities and MAG flood susceptibility, both read from local source files. |
+| Layer | Typical access | Scale or coverage |
+|----|----|----|
+| CONALI boundaries | Downloaded and cached on first use. Local GeoPackages are supported. | July 2026 DPA, in two resolutions. |
+| Natural Earth and geoBoundaries | The `localidades` selection is bundled. Other layers are external references. | Context for general maps. |
+| MAE watersheds, INAMHI stations and OSM | External sources. Check the catalogue and supply `archivo` for a fixed local copy. | INAMHI is a 2017 inventory. Record the date of any OSM PBF used. |
+| NASA POWER, CHIRPS and WorldCover | External products. Install `terra` to work with rasters. | Monthly climatology, daily rainfall estimates and 2021 land cover, respectively. |
+| MSP facilities and MAG susceptibility | Supply the MSP CSV and the MAG ZIP or equivalent. | The 1:25,000 MAG map covers mainland Ecuador. |
 
 Use `archivo` for local inputs and `recortar = TRUE` to clip them
 against CONALI boundaries. For the MSP inventory, the default filter
@@ -227,6 +260,9 @@ subset(layers, capa %in% c("cuencas_mae_n5", "precipitacion_chirps",
 
 ### Measure watershed area by canton
 
+**GitHub 0.4.2.9000.** The example can download the MAE watershed layer.
+The H0371 results require the pilot’s own GeoPackage.
+
 [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
 accepts polygons with a defined CRS and unique IDs. It returns
 intersection area, total watershed area and its share for each DPA code.
@@ -254,6 +290,9 @@ H0371 watershed area by
 canton.](reference/figures/README-hidrografia.png)
 
 ### Compute area-weighted mean rainfall
+
+**GitHub 0.4.2.9000 + terra.** Run this example from the repository root
+with the pilot GeoPackage and the dated CHIRPS raster.
 
 Use the pilot GeoPackage and the December 5, 2026 preliminary CHIRPS v3
 sat GeoTIFF, following the linked pilot instructions. Weight rainfall by
@@ -304,6 +343,9 @@ workflow](https://f-slg.github.io/geoecu/EXAMPLES.html#national-flood-exposure-w
 
 ### Summarize susceptibility classes in a selected territory
 
+**GitHub 0.4.2.9000 + local MAG file.** The example reads a copy of the
+provider’s map.
+
 The MAG 2024 map covers mainland Ecuador at 1:25,000. Supply the
 official ZIP, select a territory, and check the area and percentage for
 each class, including any area without source coverage.
@@ -332,8 +374,8 @@ province.](reference/figures/README-exposicion.png)
 
 ## Clip layers and export them to QGIS
 
-Clip OpenStreetMap waterways to Montalvo using a local Geofabrik PBF.
-Both layers use EPSG:32717.
+**GitHub 0.4.2.9000 + local OSM extract.** Clip OpenStreetMap waterways
+to Montalvo using a local Geofabrik PBF. Both layers use EPSG:32717.
 
 ``` r
 
