@@ -62,7 +62,9 @@ geoecu_leer(
 - preliminar:
 
   Indica si se usa CHIRPS preliminar para fechas recientes. Por defecto
-  se consulta la serie final.
+  se descarga la serie final. Con `archivo`, se deduce del nombre si se
+  omite. Para archivos renombrados, indica `TRUE` si el producto es
+  preliminar o `FALSE` si es final.
 
 - recortar:
 
@@ -140,6 +142,18 @@ a 2 m, con doce capas mensuales y el período de la fuente en el atributo
 `periodo_climatologico`. CHIRPS v3 sat estima precipitación diaria en mm
 a 0,05 grados. Su distribución dentro de cada grupo de cinco días se
 deriva de IMERG. Estas capas se leen con el paquete opcional `terra`.
+[`geoecu_resumir_precipitacion()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_precipitacion.md)
+calcula la media y la cobertura de una cuenca a partir de una capa de
+precipitación.
+
+Para un GeoTIFF local de CHIRPS, se reconocen los nombres
+`chirps-v3.0.sat.AAAA.MM.DD.tif` (final) y
+`chirps-v3.0.prelim.AAAA.MM.DD.tif` (preliminar). La fecha indicada en
+el nombre, el GeoTIFF y los argumentos debe coincidir si se dispone de
+varias fuentes. Un `preliminar` explícito debe concordar con el nombre.
+Consulta la fecha con `terra::time(x)` y el producto con
+`attr(x, "producto_chirps")` (`"prelim"` o `"final"`). Si se desconoce
+alguno de estos datos, su valor es `NA`.
 
 ## Examples
 
@@ -356,14 +370,14 @@ geoecu_capas()
 #> 28                             <NA>           descarga      FALSE
 #> 29                             <NA>      archivo local      FALSE
 #>             fecha_cache
-#> 1  2026-12-14T20:26:17Z
-#> 2  2026-12-14T20:26:18Z
-#> 3  2026-12-14T20:26:17Z
-#> 4  2026-12-14T20:26:18Z
-#> 5  2026-12-14T20:26:17Z
-#> 6  2026-12-14T20:26:18Z
-#> 7  2026-12-14T20:26:17Z
-#> 8  2026-12-14T20:26:18Z
+#> 1  2026-12-15T11:39:11Z
+#> 2  2026-12-15T11:39:12Z
+#> 3  2026-12-15T11:39:11Z
+#> 4  2026-12-15T11:39:12Z
+#> 5  2026-12-15T11:39:11Z
+#> 6  2026-12-15T11:39:12Z
+#> 7  2026-12-15T11:39:11Z
+#> 8  2026-12-15T11:39:12Z
 #> 9                  <NA>
 #> 10                 <NA>
 #> 11                 <NA>

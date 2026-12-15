@@ -28,6 +28,10 @@ análisis espacial por territorio.
   [`geoecu_resumir_inundaciones()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_inundaciones.md)
   calculan superficies por país, provincia, cantón o parroquia.
 
+- [`geoecu_resumir_precipitacion()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_precipitacion.md)
+  mide la lluvia media y la fracción de una cuenca cubierta por datos
+  válidos.
+
 - [dpa](https://f-slg.github.io/geoecu/reference/dpa.md) es el catálogo
   de códigos y nombres;
   [`buscar_dpa()`](https://f-slg.github.io/geoecu/reference/buscar_dpa.md)

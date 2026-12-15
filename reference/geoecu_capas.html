@@ -11,7 +11,7 @@ no descarga datos."><meta property="og:image" content="https://f-slg.github.io/g
 
     <a class="navbar-brand me-2" href="../index.html">geoecu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -103,7 +103,9 @@ Es obligatoria para la descarga.</p></dd>
 
 <dt id="arg-preliminar">preliminar<a class="anchor" aria-label="anchor" href="#arg-preliminar"></a></dt>
 <dd><p>Indica si se usa CHIRPS preliminar para fechas
-recientes. Por defecto se consulta la serie final.</p></dd>
+recientes. Por defecto se descarga la serie final. Con <code>archivo</code>, se
+deduce del nombre si se omite. Para archivos renombrados, indica
+<code>TRUE</code> si el producto es preliminar o <code>FALSE</code> si es final.</p></dd>
 
 
 <dt id="arg-recortar">recortar<a class="anchor" aria-label="anchor" href="#arg-recortar"></a></dt>
@@ -173,7 +175,17 @@ ofrece climatologías de temperatura (°C) y humedad relativa del aire (%)
 a 2 m, con doce capas mensuales y el período de la fuente en el atributo
 <code>periodo_climatologico</code>. CHIRPS v3 sat estima precipitación diaria en mm
 a 0,05 grados. Su distribución dentro de cada grupo de cinco días se
-deriva de IMERG. Estas capas se leen con el paquete opcional <code>terra</code>.</p>
+deriva de IMERG. Estas capas se leen con el paquete opcional <code>terra</code>.
+<code><a href="geoecu_resumir_precipitacion.html">geoecu_resumir_precipitacion()</a></code> calcula la media y la cobertura de
+una cuenca a partir de una capa de precipitación.</p>
+<p>Para un GeoTIFF local de CHIRPS, se reconocen los nombres
+<code>chirps-v3.0.sat.AAAA.MM.DD.tif</code> (final) y
+<code>chirps-v3.0.prelim.AAAA.MM.DD.tif</code> (preliminar). La fecha indicada en
+el nombre, el GeoTIFF y los argumentos debe coincidir si se dispone de
+varias fuentes. Un <code>preliminar</code> explícito debe concordar con el nombre.
+Consulta la fecha con <code>terra::time(x)</code> y el producto con
+<code>attr(x, "producto_chirps")</code> (<code>"prelim"</code> o <code>"final"</code>). Si se desconoce
+alguno de estos datos, su valor es <code>NA</code>.</p>
     </div>
 
     <div class="section level2">
@@ -390,14 +402,14 @@ deriva de IMERG. Estas capas se leen con el paquete opcional <code>terra</code>.
 <span class="r-out co"><span class="r-pr">#&gt;</span> 28                             &lt;NA&gt;           descarga      FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 29                             &lt;NA&gt;      archivo local      FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             fecha_cache</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2026-12-14T20:26:17Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2026-12-14T20:26:18Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2026-12-14T20:26:17Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2026-12-14T20:26:18Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2026-12-14T20:26:17Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2026-12-14T20:26:18Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2026-12-14T20:26:17Z</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2026-12-14T20:26:18Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2026-12-15T11:39:11Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2026-12-15T11:39:12Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2026-12-15T11:39:11Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2026-12-15T11:39:12Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2026-12-15T11:39:11Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2026-12-15T11:39:12Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2026-12-15T11:39:11Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2026-12-15T11:39:12Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 9                  &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10                 &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 11                 &lt;NA&gt;</span>

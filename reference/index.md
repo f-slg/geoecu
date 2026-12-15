@@ -19,10 +19,12 @@
 - [`marco_galapagos()`](https://f-slg.github.io/geoecu/reference/marco_galapagos.md)
   : Recuadro para Galápagos reubicado
 
-## Cuencas e inundaciones
+## Cuencas, precipitación e inundaciones
 
 - [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
   : Cruzar cuencas con los límites administrativos de Ecuador
+- [`geoecu_resumir_precipitacion()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_precipitacion.md)
+  : Calcular la precipitación media y la cobertura de una cuenca
 - [`geoecu_resumir_inundaciones()`](https://f-slg.github.io/geoecu/reference/geoecu_resumir_inundaciones.md)
   : Resumir la susceptibilidad a inundaciones por territorio
 

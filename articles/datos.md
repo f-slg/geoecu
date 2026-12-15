@@ -459,9 +459,17 @@ con terreno y geometría del cauce, como
 
 Los ríos de OSM dan contexto cartográfico. Para crecidas rápidas, usa
 lluvia subdiaria de estaciones, radar o productos satelitales
-apropiados. Los valores diarios de CHIRPS se desagregan desde acumulados
-de cinco días. Para decisiones de seguridad, usa las [advertencias
-oficiales del
+apropiados. Con nombres estándar de CHIRPS,
+[`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
+identifica la fecha y el producto y comprueba su coherencia con los
+argumentos explícitos. `geoecu_resumir_precipitacion(lluvia, cuenca)`
+pondera cada celda por la superficie que comparte con la cuenca. El
+denominador de la cobertura incluye las zonas sin datos y las que quedan
+fuera de la extensión del ráster. Compara `fraccion_con_datos` entre
+fechas antes de interpretar la serie.
+
+Los valores diarios de CHIRPS se desagregan desde acumulados de cinco
+días. Para decisiones de seguridad, usa las [advertencias oficiales del
 INAMHI](https://servicios.inamhi.gob.ec/fenomeno-el-nino/).
 
 ### Alcance territorial

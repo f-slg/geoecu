@@ -492,10 +492,12 @@ ggplot(mapa) +
 
 ### Lluvia diaria promedio sobre una cuenca
 
-La extracción pondera el valor de cada celda por el área que intersecta
-H0371. Conserva la fracción de superficie con datos antes de comparar
-días o productos. Para un evento rápido, revisa la resolución temporal
-de las series y compárala con las observaciones del INAMHI. [Insumos del
+Con **GitHub 0.4.2.9001** y `terra`, la extracción pondera cada celda
+por el área que intersecta H0371. La cobertura usa toda la cuenca,
+incluida la superficie fuera del ráster. Revisa `fraccion_con_datos`
+antes de comparar días o productos. Para un evento rápido, revisa la
+resolución temporal de las series y compárala con las observaciones del
+INAMHI. [Insumos del
 piloto](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
 
 ``` r
@@ -508,16 +510,7 @@ archivo <- paste0("data-raw/insumos/piloto-h0371/chirps-diario-prelim/",
                   "chirps-v3.0.prelim.2026.12.05.tif")
 lluvia <- geoecu_leer("precipitacion_chirps", archivo = archivo,
                       fecha = "2026-12-05", preliminar = TRUE)
-area <- terra::cellSize(lluvia, unit = "km")
-names(area) <- "km2"
-zona <- terra::project(terra::vect(cuenca), terra::crs(lluvia))
-celdas <- terra::extract(c(lluvia, area), zona, exact = TRUE)
-peso <- celdas$km2 * celdas$fraction
-valida <- is.finite(celdas$precipitacion_mm) & is.finite(peso)
-c(
-  lluvia_media_mm = weighted.mean(celdas$precipitacion_mm[valida], peso[valida]),
-  fraccion_con_datos = sum(peso[valida]) / sum(peso, na.rm = TRUE)
-)
+geoecu_resumir_precipitacion(lluvia, cuenca)
 ```
 
 ### Exportar capas temáticas a QGIS y reutilizarlas sin conexión
@@ -534,8 +527,11 @@ library(geoecu)
 
 parroquias <- read_parroquias(canton = "Montalvo", resolucion = "alta", crs = 32717)
 rios <- geoecu_leer("rios_osm", canton = "Montalvo", recortar = TRUE, crs = 32717)
-sf::st_write(parroquias, "montalvo.gpkg", layer = "parroquias")
-sf::st_write(rios, "montalvo.gpkg", layer = "rios")
+archivo <- tempfile("montalvo-", tmpdir = getwd(), fileext = ".gpkg")
+sf::st_write(parroquias, archivo, layer = "parroquias")
+sf::st_write(rios, archivo, layer = "rios")
+print(archivo)
+sf::st_layers(archivo)$name
 ```
 
 Para trabajar sin conexión configura la carpeta de los GeoPackage CONALI

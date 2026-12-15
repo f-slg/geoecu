@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geoecu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,7 +37,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="geoecu-development-version">geoecu (development version)<a class="anchor" aria-label="anchor" href="#geoecu-development-version"></a></h2>
-<ul><li><p>Se reparan las huellas inválidas de los edificios de OpenStreetMap conservando sus atributos y las partes con superficie.</p></li>
+<ul><li><p><code><a href="../reference/geoecu_resumir_precipitacion.html">geoecu_resumir_precipitacion()</a></code> calcula la precipitación media ponderada por superficie e informa la fracción de la cuenca completa con datos. Avisa si el ráster solo cubre parte de la cuenca o si faltan valores.</p></li>
+<li><p><code><a href="../reference/geoecu_capas.html">geoecu_leer()</a></code> reconoce la fecha y el producto de los archivos locales CHIRPS v3 sat con nombre original, comprueba la fecha del GeoTIFF cuando está disponible y rechaza argumentos contradictorios. Si se desconoce el producto local, el atributo <code>producto_chirps</code> queda en <code>NA</code>.</p></li>
+<li><p>Se reparan las huellas inválidas de los edificios de OpenStreetMap conservando sus atributos y las partes con superficie.</p></li>
 <li><p>Los README ofrecen una introducción y ejemplos de inicio en español e inglés. Las galerías con código reproducible se enlazan por separado.</p></li>
 <li><p>Las descargas de NASA POWER se comprueban antes de sustituir el CSV en caché. Se verifica la variable, los datos mensuales y que puedan leerse como ráster.</p></li>
 <li><p>El generador de figuras temáticas puede comprobar las huellas de sus insumos locales. El registro incluye el corte de Geofabrik y el período de NASA POWER. Se documenta la asignación DPA en el cruce del MSP.</p></li>
