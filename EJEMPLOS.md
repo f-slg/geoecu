@@ -408,8 +408,11 @@ library(geoecu)
 
 parroquias <- read_parroquias(canton = "Montalvo", resolucion = "alta", crs = 32717)
 rios <- geoecu_leer("rios_osm", canton = "Montalvo", recortar = TRUE, crs = 32717)
-sf::st_write(parroquias, "montalvo.gpkg", layer = "parroquias")
-sf::st_write(rios, "montalvo.gpkg", layer = "rios")
+archivo <- tempfile("montalvo-", tmpdir = getwd(), fileext = ".gpkg")
+sf::st_write(parroquias, archivo, layer = "parroquias")
+sf::st_write(rios, archivo, layer = "rios")
+print(archivo)
+sf::st_layers(archivo)$name
 ```
 
 Para trabajar sin conexión configura la carpeta de los GeoPackage CONALI

@@ -398,13 +398,15 @@ parroquias <- read_parroquias(canton = "Montalvo", resolucion = "alta",
 rios <- geoecu_leer("rios_osm", canton = "Montalvo", recortar = TRUE,
                      crs = 32717, archivo = "ruta/al/ecuador-latest.osm.pbf")
 
-archivo <- "montalvo.gpkg"
-sf::st_write(parroquias, archivo, layer = "parroquias", delete_layer = TRUE)
-sf::st_write(rios, archivo, layer = "rios", delete_layer = TRUE)
+archivo <- tempfile("montalvo-", tmpdir = getwd(), fileext = ".gpkg")
+sf::st_write(parroquias, archivo, layer = "parroquias")
+sf::st_write(rios, archivo, layer = "rios")
+print(archivo)
 sf::st_layers(archivo)$name
 ```
 
-El GeoPackage contiene **dos capas**. Ábrelo en QGIS con el administrador
+Cada ejecución guarda un archivo nuevo en la carpeta de trabajo e imprime
+su ruta. El GeoPackage contiene **dos capas**. Ábrelo en QGIS con el administrador
 de fuentes vectoriales. La nota muestra **172,65 km** de líneas
 hidrográficas cartografiadas después del recorte, calculadas con
 `sum(sf::st_length(rios))` y convertidas a kilómetros. La cifra depende del

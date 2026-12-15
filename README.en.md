@@ -362,12 +362,14 @@ parishes <- read_parroquias(canton = "Montalvo", resolucion = "alta", crs = 3271
 rivers <- geoecu_leer("rios_osm", canton = "Montalvo", recortar = TRUE,
                        crs = 32717, archivo = "path/to/ecuador-latest.osm.pbf")
 
-file <- "montalvo.gpkg"
-sf::st_write(parishes, file, layer = "parroquias", delete_layer = TRUE)
-sf::st_write(rivers, file, layer = "rios", delete_layer = TRUE)
+file <- tempfile("montalvo-", tmpdir = getwd(), fileext = ".gpkg")
+sf::st_write(parishes, file, layer = "parroquias")
+sf::st_write(rivers, file, layer = "rios")
+print(file)
 sf::st_layers(file)$name
 ```
 
+Each run saves a new file in the working directory and prints its path.
 Open the two layers in QGIS. The note measures **172.65 km** of mapped
 waterways using `sum(sf::st_length(rivers))`. The result depends on the OSM
 extract and its level of detail.
