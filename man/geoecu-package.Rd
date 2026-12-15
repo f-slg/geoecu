@@ -21,6 +21,8 @@ capa correspondiente usando el código DPA.
 Usa \code{\link[=geoecu_leer]{geoecu_leer()}} para consultar límites y capas temáticas.
 \item \code{\link[=geoecu_cruzar_cuencas]{geoecu_cruzar_cuencas()}} y \code{\link[=geoecu_resumir_inundaciones]{geoecu_resumir_inundaciones()}} calculan
 superficies por país, provincia, cantón o parroquia.
+\item \code{\link[=geoecu_resumir_precipitacion]{geoecu_resumir_precipitacion()}} mide la lluvia media y la fracción
+de una cuenca cubierta por datos válidos.
 \item \link{dpa} es el catálogo de códigos y nombres; \code{\link[=buscar_dpa]{buscar_dpa()}} busca en él.
 \item \code{\link[=formatear_codigo]{formatear_codigo()}} y \code{\link[=normalizar_nombre]{normalizar_nombre()}} limpian códigos y nombres
 antes de unir tablas.

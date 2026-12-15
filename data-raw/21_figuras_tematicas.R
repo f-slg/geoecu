@@ -294,26 +294,36 @@ figuras_tematicas <- function(figuras = NULL, salida = "man/figures",
     resumen <- leer(carpeta_exposicion, "resumen_dpa.csv", colClasses = c(codigo_dpa = "character"))
     provincias <- datos_provinciales(resumen)
     ranking <- function(datos, columna, titulo, eje, color, etiqueta) {
-      datos <- head(datos[order(-datos[[columna]], datos$codigo_dpa), ], 8L)
+      incluir <- is.finite(datos[[columna]]) & datos[[columna]] > 0
+      datos <- datos[incluir, ]
+      datos <- datos[order(-datos[[columna]], datos$codigo_dpa), ]
+      if (columna == "km_mit_alta" && nrow(datos) > 10L) {
+        restantes <- seq.int(10L, nrow(datos))
+        datos[10, columna] <- sum(datos[restantes, columna])
+        datos$territorio[10] <- "Otras provincias"
+        datos <- datos[1:10, ]
+      }
       datos$valor <- datos[[columna]]
       datos$territorio <- rotulo(datos$territorio)
-      ggplot(datos, aes(valor, reorder(territorio, valor))) +
-        geom_col(fill = color, width = .64) +
+      orden <- c("Otras Provincias", rev(setdiff(datos$territorio, "Otras Provincias")))
+      datos$territorio <- factor(datos$territorio, levels = orden)
+      ggplot(datos, aes(valor, territorio)) +
+        geom_col(fill = ifelse(datos$territorio == "Otras Provincias", "#687E8B", color), width = .64) +
         geom_text(aes(label = etiqueta(valor)), hjust = -.13, color = tinta, size = 3.2) +
         scale_x_continuous(expand = expansion(mult = c(0, .2)), labels = entero) +
         labs(title = titulo, x = eje, y = NULL) +
         tema + theme(panel.grid.major.y = element_blank())
     }
     ms <- ranking(provincias, "msp_fijos_en_alta", "Establecimientos fijos", "N.º de establecimientos", verde, entero)
-    mi <- ranking(provincias, "km_mit_alta", "Red vial estatal", "Longitud en clase alta (km)", rojo, numero)
+    mi <- ranking(provincias, "km_mit_alta", "Red vial estatal", "Longitud en clase alta (km)", rojo, function(x) numero(x, accuracy = .01))
     ecu <- subset(resumen, nivel == "nacional")
     guardar("exposicion", ms + mi,
             "Servicios de salud y vías en clase alta",
             paste0(ecu$msp_fijos_en_alta, " establecimientos fijos · ", ecu$msp_moviles_en_alta,
                    " ubicaciones de unidades móviles · ", numero(ecu$km_mit_alta, accuracy = .01),
                    " km de red vial estatal"),
-            "Cruce cartográfico: MAG 2024 · MSP, julio de 2026 · MIT 2026 · CONALI 2026. Los paneles muestran las mayores cifras por provincia.",
-            alto = 5.55)
+            "MAG 2024 · MSP y MIT 2026 · CONALI 2026. Se muestran todas las provincias con establecimientos fijos en clase alta.\nLa barra gris suma la longitud del resto de provincias con vías en esa clase. Las longitudes se redondean a 0,01 km.",
+            alto = 6.25)
   }
 
   h0371_exposicion <- function() {

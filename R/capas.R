@@ -46,6 +46,17 @@
 #' `periodo_climatologico`. CHIRPS v3 sat estima precipitación diaria en mm
 #' a 0,05 grados. Su distribución dentro de cada grupo de cinco días se
 #' deriva de IMERG. Estas capas se leen con el paquete opcional `terra`.
+#' [geoecu_resumir_precipitacion()] calcula la media y la cobertura de
+#' una cuenca a partir de una capa de precipitación.
+#'
+#' Para un GeoTIFF local de CHIRPS, se reconocen los nombres
+#' `chirps-v3.0.sat.AAAA.MM.DD.tif` (final) y
+#' `chirps-v3.0.prelim.AAAA.MM.DD.tif` (preliminar). La fecha indicada en
+#' el nombre, el GeoTIFF y los argumentos debe coincidir si se dispone de
+#' varias fuentes. Un `preliminar` explícito debe concordar con el nombre.
+#' Consulta la fecha con `terra::time(x)` y el producto con
+#' `attr(x, "producto_chirps")` (`"prelim"` o `"final"`). Si se desconoce
+#' alguno de estos datos, su valor es `NA`.
 #'
 #' @param capa Identificador devuelto en la columna `capa` del catálogo.
 #' @param provincia,canton,parroquia Nombres o códigos DPA, como en
@@ -62,7 +73,9 @@
 #' @param fecha Fecha de precipitación CHIRPS en formato `"AAAA-MM-DD"`.
 #'   Es obligatoria para la descarga.
 #' @param preliminar Indica si se usa CHIRPS preliminar para fechas
-#'   recientes. Por defecto se consulta la serie final.
+#'   recientes. Por defecto se descarga la serie final. Con `archivo`, se
+#'   deduce del nombre si se omite. Para archivos renombrados, indica
+#'   `TRUE` si el producto es preliminar o `FALSE` si es final.
 #' @param recortar Si es `TRUE`, recorta las capas vectoriales temáticas al
 #'   límite de CONALI y conserva sus atributos. Sin filtros se usa el límite
 #'   nacional. La selección por defecto conserva las geometrías completas.
@@ -187,6 +200,7 @@ geoecu_leer <- function(capa, provincia = NULL, canton = NULL, resolucion = NULL
       stop("`preliminar` debe ser TRUE o FALSE.", call. = FALSE)
     }
     if (!is.null(fecha) || is.null(archivo)) fecha <- .fecha_chirps(fecha)
+    if (!is.null(archivo) && missing(preliminar)) preliminar <- NULL
   }
 
   filtros <- .filtros_dpa(provincia, canton, parroquia)

@@ -27,7 +27,7 @@ o de tu propia tabla. Los datos cubren Ecuador continental y Galápagos.
 | --- | --- | --- |
 | **CRAN 0.4.2** | Leer límites de CONALI como objetos `sf`, buscar y actualizar códigos DPA, unir indicadores y preparar mapas con Galápagos. | [Mapa de Loja](#primer-mapa-en-rstudio) |
 | **CRAN 0.4.2 + pobecu 0.4.0** | Unir la población oficial y la superficie de la misma unidad territorial. | [Densidad en Cotopaxi](#unir-población-y-límites-cantonales) |
-| **GitHub 0.4.2.9000** | Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, cruzar cuencas y resumir susceptibilidad a inundaciones. | [Capas y modos de acceso](#catálogo-de-capas-y-modos-de-acceso) |
+| **GitHub 0.4.2.9001** | Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, medir lluvia y cobertura por cuenca y resumir susceptibilidad a inundaciones. | [Capas y modos de acceso](#catálogo-de-capas-y-modos-de-acceso) |
 
 Una capa vectorial se puede inspeccionar con `sf::st_geometry_type()`. Los
 productos ráster requieren `terra` y se devuelven como `SpatRaster`.
@@ -71,17 +71,6 @@ bibliotecas de desarrollo de GDAL, GEOS, PROJ y UDUNITS2.
 
 </details>
 
-## Prueba la versión de GitHub antes de CRAN
-
-La nota técnica de `geoecu` 0.4.2.9000 muestra cómo cruzar la cuenca
-H0371 con los límites cantonales y cómo unir las proyecciones de `pobecu`
-a un mapa por código DPA. También ilustra el recorte de ríos, la lluvia
-ponderada por área, los cruces de susceptibilidad y la revisión de códigos MSP.
-
-<img src="man/figures/README-nota-tecnica.jpg" width="100%" alt="Mapa de la delimitación preliminar de la cuenca H0371 superpuesta a los límites de los cantones de Bolívar y Los Ríos." />
-
-[Leer la nota técnica de diez láminas (PDF)](https://github.com/f-slg/geoecu/blob/main/difusion/geoecu-nota-tecnica.pdf)
-
 ## Primer mapa en RStudio
 
 Lee los cantones de Loja por nombre y dibuja sus límites con R base.
@@ -100,6 +89,13 @@ plot(sf::st_geometry(loja), col = "#DCEAF2", border = "#153346",
 | Cantón | `read_cantones()` | `dpa_canton` |
 | Parroquia | `read_parroquias()` | `dpa_parroq` |
 
+Las capas nacionales representan 24 provincias, 223 cantones y 1.048
+unidades parroquiales. Al incluir una, dos y tres zonas en estudio, los
+lectores devuelven **25, 225 y 1.051 filas** respectivamente. Conserva esas
+geometrías para un mapa continuo. Para contar unidades administrativas
+usa `subset(capa, tipo != "zona en estudio")`. Un indicador ausente se
+mantiene como `NA`.
+
 Filtra por nombre o código. Usa `resolucion = "baja"` (3 MB) para mapas,
 boletines y tableros, o `resolucion = "alta"` (39 MB) para análisis espacial.
 Las geometrías se entregan en WGS84 (EPSG:4326) por defecto y `area_km2`
@@ -107,7 +103,7 @@ contiene la superficie calculada sobre el elipsoide con la resolución alta.
 
 ### Reproduce la consulta de La Victoria
 
-Este ejemplo usa `geoecu_leer()`, disponible en **GitHub 0.4.2.9000**.
+Este ejemplo usa `geoecu_leer()`, disponible en **GitHub 0.4.2.9001**.
 Con CRAN 0.4.2 puedes obtener la misma geometría con
 `read_parroquias(canton = "Pujilí", resolucion = "alta")` y filtrar por
 `dpa_parroq == "050455"`.
@@ -120,8 +116,8 @@ library(geoecu)
 
 victoria <- geoecu_leer("parroquias", canton = "Pujilí",
                         parroquia = "La Victoria", resolucion = "alta")
-por_codigo <- geoecu_leer("parroquias", parroquia = "050455")
-stopifnot(identical(victoria$dpa_parroq, por_codigo$dpa_parroq))
+por_codigo <- geoecu_leer("parroquias", parroquia = "050455", resolucion = "alta")
+stopifnot(nrow(victoria) == 1L, identical(victoria, por_codigo))
 
 sf::st_drop_geometry(victoria)[c("dpa_parroq", "tipo", "area_km2")]
 ```
@@ -138,6 +134,8 @@ en un área de estudio, elige un CRS proyectado adecuado a su ubicación.
 cantones sin observaciones. Este ejemplo usa cifras ficticias.
 
 ```r
+library(geoecu)
+
 indicadores <- data.frame(
   codigo = c("1101", "1102", "1110"),
   eventos = c(12, 4, 7)
@@ -155,42 +153,68 @@ recuperar los ceros iniciales. `actualizar_codigo()` y
 
 ### Unir población y límites cantonales
 
-Cotopaxi ofrece un ejemplo con los siete cantones de la provincia. Toma
-solo el código y la variable de análisis para conservar los atributos de la
-capa administrativa. El ejemplo requiere `pobecu` 0.4.0 o posterior.
+Instala `pobecu` con `install.packages("pobecu")`. Para mapear la población del INEC y calcular densidades usa `pobecu::pob_mapa()`. La función
+agrupa los polígonos de CONALI 2026 en unidades del Censo 2022 antes de
+dividir por la superficie. Un código DPA puede conservarse aunque cambien
+los límites. Usa `geoecu_unir()` con indicadores ya referidos a la
+cartografía de CONALI.
 
 ```r
-library(geoecu)
-
-p <- pobecu::poblacion("canton", provincia = "Cotopaxi", anio = 2026)
-mapa <- geoecu_unir(p[c("dpa_canton", "poblacion")],
-                    codigo = "dpa_canton", nivel = "canton",
-                    provincia = "Cotopaxi")
-sf::st_drop_geometry(mapa)[c("dpa_canton", "canton", "poblacion")]
-plot(mapa["poblacion"], main = "Cotopaxi | Proyección de población 2026")
-```
-
-Pujilí (`0504`) tiene **68.149 habitantes proyectados** en 2026. Para
-calcular densidad, `pob_mapa()` agrupa las geometrías de CONALI 2026 en
-unidades del Censo 2022 cuando corresponde y divide la población por
-`area_km2`. La superficie es la del cantón completo.
-
-```r
+# Paquetes de CRAN geoecu 0.4.2 y pobecu 0.4.0
 densidad <- pobecu::pob_mapa("canton", provincia = "Cotopaxi", anio = 2026,
                             resolucion = "alta", crs = 32717)
+stopifnot(nrow(densidad) == 7L, !anyNA(densidad$densidad))
 sf::st_drop_geometry(densidad)[c("dpa_canton", "canton", "poblacion",
                                 "area_km2", "densidad")]
+plot(densidad["densidad"], main = "Cotopaxi | Habitantes por km², 2026")
 ```
+
+Pujilí (`0504`) tiene **68.149 habitantes proyectados** sobre 1.328,49 km²,
+equivalentes a **51,3 habitantes por km²**. La figura usa las superficies
+de la cartografía de alta resolución.
 
 ![Mapa y barras de densidad de los siete cantones de Cotopaxi en 2026, en habitantes por km². Los códigos de dos dígitos del mapa son los sufijos de cada DPA cantonal.](man/figures/README-densidad-cotopaxi.png)
 
-Para calcular tasas con eventos registrados bajo la DPA de CONALI 2026,
-homologa primero los códigos al Censo 2022, suma los eventos por unidad y año,
-y después incorpora el denominador. Por ejemplo, Borbón (`0809`) se agrega
-a Eloy Alfaro (`0802`) para usar el denominador censal de este último.
-[Ejemplo de homologación](https://github.com/f-slg/pobecu#9-códigos-territoriales-y-mapas-con-geoecu) ·
-[Densidad en los tres niveles](EJEMPLOS.md#6-densidad-poblacional-provincias-cantones-y-parroquias) ·
+### Una tasa para Eloy Alfaro con Borbón
+
+En 2026 los 52.520 habitantes proyectados para el cantón censal `0802`
+corresponden a 4.477,30 km², incluida la superficie de Borbón. La densidad
+es 11,73 hab./km². Usar solo el polígono actual de `0802` daría 112,94.
+Para el Censo 2022, Sevilla Don Bosco (`1413`) también se integra en
+Morona (`1401`). Si agrupas polígonos manualmente, hazlo antes de filtrar.
+
+Este ejemplo usa **casos ficticios de 2025** con un conteo por cantón de
+origen y año. Si falta un conteo, la tasa conjunta se mantiene como `NA`.
+
+```r
+eventos <- data.frame(dpa_canton = c("0809", "0802"), anio = 2025,
+                      casos = c(8, 17))
+stopifnot(!anyNA(eventos[c("dpa_canton", "anio")]),
+          !anyDuplicated(eventos[c("dpa_canton", "anio")]))
+eventos$dpa_canton <- pobecu::homologar_canton(eventos$dpa_canton)
+stopifnot(!anyNA(eventos$dpa_canton))
+agrupados <- aggregate(casos ~ dpa_canton + anio, eventos,
+                       FUN = sum, na.action = na.pass)
+tasas <- pobecu::pob_tasa(agrupados, "casos", por = 100000)
+tasas
+```
+
+Borbón (`0809`) y Eloy Alfaro (`0802`) aportan 25 casos sobre 52.040
+habitantes, una tasa de **48,04 por 100.000** en 2025.
+[Ejemplo de homologación](https://github.com/f-slg/pobecu#códigos-territoriales-y-mapas-con-geoecu) ·
+[Densidad en los tres niveles](https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#6-densidad-poblacional-provincias-cantones-y-parroquias) ·
 [Código de la figura](https://github.com/f-slg/geoecu/blob/main/data-raw/22_figura_densidad_cotopaxi.R)
+
+## Prueba la versión de GitHub antes de CRAN
+
+La nota técnica de `geoecu` 0.4.2.9000 muestra cómo cruzar la cuenca
+H0371 con los límites cantonales y cómo unir las proyecciones de `pobecu`
+a un mapa por código DPA. También ilustra el recorte de ríos, la lluvia
+ponderada por área, los cruces de susceptibilidad y la revisión de códigos MSP.
+
+<img src="man/figures/README-nota-tecnica.jpg" width="100%" alt="Mapa de la delimitación preliminar de la cuenca H0371 superpuesta a los límites de los cantones de Bolívar y Los Ríos." />
+
+[Leer la nota técnica de diez láminas (PDF)](https://github.com/f-slg/geoecu/blob/main/difusion/geoecu-nota-tecnica.pdf)
 
 ## Catálogo de capas y modos de acceso
 
@@ -238,7 +262,7 @@ subset(capas, capa %in% c("cuencas_mae_n5", "precipitacion_chirps",
 
 ### Medir cuánto de una cuenca queda en cada cantón
 
-**GitHub 0.4.2.9000.** El primer bloque puede descargar la capa de cuencas
+**GitHub 0.4.2.9001.** El primer bloque puede descargar la capa de cuencas
 MAE. El resultado del piloto H0371 requiere su GeoPackage específico.
 
 `geoecu_cruzar_cuencas()` recibe polígonos `sf` con CRS definido e
@@ -271,7 +295,7 @@ generado por el flujo y la columna `estacion` como identificador.
 
 ### Estimar la lluvia media sobre una cuenca
 
-**GitHub 0.4.2.9000 + terra.** Ejecuta el código desde la raíz del repositorio.
+**GitHub 0.4.2.9001 + terra.** Ejecuta el código desde la raíz del repositorio.
 Este ejemplo usa el GeoPackage preliminar del piloto y CHIRPS v3 sat
 preliminar del **5 de diciembre de 2026**. Descarga o genera ambos
 insumos siguiendo el enlace anterior. `terra::extract(exact = TRUE)`
@@ -287,17 +311,14 @@ archivo <- file.path("data-raw/insumos/piloto-h0371/chirps-diario-prelim",
                      "chirps-v3.0.prelim.2026.12.05.tif")
 lluvia <- geoecu_leer("precipitacion_chirps", archivo = archivo,
                       fecha = "2026-12-05", preliminar = TRUE)
-zona <- terra::project(terra::vect(cuenca), terra::crs(lluvia))
-lluvia <- terra::crop(lluvia, zona, snap = "out")
-area <- terra::cellSize(lluvia, unit = "km")
-names(area) <- "km2"
-celdas <- terra::extract(c(lluvia, area), zona, exact = TRUE)
-
-peso <- celdas$km2 * celdas$fraction
-valida <- is.finite(celdas$precipitacion_mm) & is.finite(peso)
-c(lluvia_media_mm = weighted.mean(celdas$precipitacion_mm[valida], peso[valida]),
-  fraccion_con_datos = sum(peso[valida]) / sum(peso, na.rm = TRUE))
+geoecu_resumir_precipitacion(lluvia, cuenca)
 ```
+
+El lector contrasta la fecha y el producto con los nombres estándar de
+CHIRPS. `fraccion_con_datos` divide el área con valores válidos por la
+**superficie completa de la cuenca**, incluso si parte queda fuera del
+ráster. Con cobertura parcial, la media describe solo el área observada.
+Sin datos, la media es `NA`.
 
 El resultado es **50,59 mm estimados**, con datos en toda la superficie
 de la cuenca preliminar para ese día. La cuadrícula de **0,05 grados**
@@ -317,12 +338,18 @@ de vías estatales**. La asignación territorial usa las coordenadas y los
 límites CONALI. Para 840 de las 2.671 ubicaciones, la parroquia espacial difería
 de la registrada por el MSP. La salida conserva ambos códigos.
 
+De las 2.671 ubicaciones, 625 tienen clase de susceptibilidad, 2.032
+figuran como «No aplicable» y 14 quedan fuera del mapa. En 821 de las
+840 discrepancias, el código del MSP estaba ausente del catálogo CONALI.
+Revisa la versión de los códigos antes de atribuir una diferencia a las
+coordenadas.
+
 [Metodología, cobertura e insumos del cruce](https://f-slg.github.io/geoecu/articles/datos.html#exposicion-nacional) ·
 [Ejemplo en R para resumir áreas por territorio](https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#susceptibilidad-a-inundaciones-por-territorio)
 
 ### Resumir superficies con el mapa del MAG
 
-**GitHub 0.4.2.9000 + archivo MAG local.** El mapa de susceptibilidad del
+**GitHub 0.4.2.9001 + archivo MAG local.** El mapa de susceptibilidad del
 MAG (2024, escala 1:25.000) cubre Ecuador
 continental. Coloca el ZIP oficial en la ruta que indiques y selecciona el
 territorio. La función devuelve superficies y porcentajes por clase.
@@ -358,7 +385,7 @@ registros que difieren.
 
 ## Recortar capas y exportarlas a QGIS
 
-**GitHub 0.4.2.9000 + extracto OSM local.** El ejemplo usa los límites de
+**GitHub 0.4.2.9001 + extracto OSM local.** El ejemplo usa los límites de
 Montalvo y los ríos de OpenStreetMap.
 `archivo` permite usar el PBF ecuatoriano de Geofabrik que ya descargaste.
 Ambas capas se escriben con el mismo CRS proyectado (EPSG:32717).
@@ -371,19 +398,21 @@ parroquias <- read_parroquias(canton = "Montalvo", resolucion = "alta",
 rios <- geoecu_leer("rios_osm", canton = "Montalvo", recortar = TRUE,
                      crs = 32717, archivo = "ruta/al/ecuador-latest.osm.pbf")
 
-archivo <- "montalvo.gpkg"
-sf::st_write(parroquias, archivo, layer = "parroquias", delete_layer = TRUE)
-sf::st_write(rios, archivo, layer = "rios", delete_layer = TRUE)
+archivo <- tempfile("montalvo-", tmpdir = getwd(), fileext = ".gpkg")
+sf::st_write(parroquias, archivo, layer = "parroquias")
+sf::st_write(rios, archivo, layer = "rios")
+print(archivo)
 sf::st_layers(archivo)$name
 ```
 
-El GeoPackage contiene **dos capas**. Ábrelo en QGIS con el administrador
+Cada ejecución guarda un archivo nuevo en la carpeta de trabajo e imprime
+su ruta. El GeoPackage contiene **dos capas**. Ábrelo en QGIS con el administrador
 de fuentes vectoriales. La nota muestra **172,65 km** de líneas
 hidrográficas cartografiadas después del recorte, calculadas con
 `sum(sf::st_length(rios))` y convertidas a kilómetros. La cifra depende del
 extracto y del detalle de OpenStreetMap.
 [Extracto de Geofabrik](https://download.geofabrik.de/south-america/ecuador.html) ·
-[Registro de insumos de las figuras](data-raw/insumos-galeria.csv)
+[Registro de insumos de las figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv)
 
 ## Galería de mapas y código reproducible
 

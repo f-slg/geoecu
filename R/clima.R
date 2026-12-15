@@ -32,7 +32,7 @@
 }
 
 .leer_chirps <- function(archivo, territorio, crs, fecha, preliminar, actualizar = FALSE) {
-  producto <- if (preliminar) "prelim" else "final"
+  producto <- if (is.null(preliminar)) NA_character_ else if (preliminar) "prelim" else "final"
   if (is.null(archivo)) {
     servidor <- .fuentes_clima()
     servidor <- servidor[servidor$capa == "precipitacion_chirps", ]
@@ -42,12 +42,37 @@
     servidor$descarga <- paste0("https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/",
                                producto, "/sat/", format(fecha, "%Y"), "/", servidor$archivo)
     archivo <- .fuente_local(servidor, NULL, actualizar)
+  } else {
+    nombre <- tolower(basename(archivo))
+    patron <- "^chirps-v3[.]0[.](sat|prelim)[.]([0-9]{4}[.][0-9]{2}[.][0-9]{2})[.]tiff?$"
+    campos <- regmatches(nombre, regexec(patron, nombre))[[1L]]
+    if (length(campos)) {
+      fecha_nombre <- .fecha_chirps(chartr(".", "-", campos[3L]))
+      producto_nombre <- if (campos[2L] == "prelim") "prelim" else "final"
+      if (!is.null(fecha) && fecha != fecha_nombre) {
+        stop("`fecha` no coincide con el nombre del archivo CHIRPS.", call. = FALSE)
+      }
+      if (!is.na(producto) && producto != producto_nombre) {
+        stop("`preliminar` no coincide con el nombre del archivo CHIRPS.", call. = FALSE)
+      }
+      fecha <- fecha_nombre
+      producto <- producto_nombre
+    }
   }
-  x <- .recortar_raster(terra::rast(archivo), territorio, crs, metodo = "bilinear")
+  x <- terra::rast(archivo)
   if (terra::nlyr(x) != 1L) {
     stop("El GeoTIFF de CHIRPS debe contener un d\u00eda de precipitaci\u00f3n.",
          call. = FALSE)
   }
+  tiempo <- terra::time(x)
+  if (inherits(tiempo, c("Date", "POSIXt")) && !is.na(tiempo)) {
+    fecha_tif <- .fecha_chirps(as.Date(tiempo))
+    if (!is.null(fecha) && fecha != fecha_tif) {
+      stop("La fecha de CHIRPS no coincide con la del GeoTIFF.", call. = FALSE)
+    }
+    fecha <- fecha_tif
+  }
+  x <- .recortar_raster(x, territorio, crs, metodo = "bilinear")
   names(x) <- "precipitacion_mm"
   if (!is.null(fecha)) terra::time(x) <- fecha
   attr(x, "producto_chirps") <- producto

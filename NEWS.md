@@ -1,5 +1,13 @@
 # geoecu (development version)
 
+- `geoecu_resumir_precipitacion()` calcula la precipitación media ponderada
+  por superficie e informa la fracción de la cuenca completa con datos.
+  Avisa si el ráster solo cubre parte de la cuenca o si faltan valores.
+- `geoecu_leer()` reconoce la fecha y el producto de los archivos locales
+  CHIRPS v3 sat con nombre original, comprueba la fecha del GeoTIFF cuando
+  está disponible y rechaza argumentos contradictorios. Si se desconoce
+  el producto local, el atributo `producto_chirps` queda en `NA`.
+
 - Se reparan las huellas inválidas de los edificios de OpenStreetMap
   conservando sus atributos y las partes con superficie.
 - Los README ofrecen una introducción y ejemplos de inicio en español e
