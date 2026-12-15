@@ -253,7 +253,7 @@ cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por
 DPA. Los edificios y puntos de interés requieren indicar al menos una
 provincia, cantón o parroquia. [Datos © OpenStreetMap y sus
 colaboradores](https://www.openstreetmap.org/copyright) · [Extracto de
-Geofabrik](https://download.geofabrik.de/south-america/ecuador.html)
+Geofabrik](https://download.geofabrik.de/south-america/ecuador/index.html)
 
 Ejemplo en R
 
@@ -492,12 +492,12 @@ ggplot(mapa) +
 
 ### Lluvia diaria promedio sobre una cuenca
 
-Con **GitHub 0.4.2.9001** y `terra`, la extracción pondera cada celda
-por el área que intersecta H0371. La cobertura usa toda la cuenca,
-incluida la superficie fuera del ráster. Revisa `fraccion_con_datos`
-antes de comparar días o productos. Para un evento rápido, revisa la
-resolución temporal de las series y compárala con las observaciones del
-INAMHI. [Insumos del
+Con **GitHub 0.5.0-rc1** y `terra`, la extracción pondera cada celda por
+el área que intersecta H0371. La cobertura usa toda la cuenca, incluida
+la superficie fuera del ráster. Revisa `fraccion_con_datos` antes de
+comparar días o productos. Para un evento rápido, revisa la resolución
+temporal de las series y compárala con las observaciones del INAMHI.
+[Insumos del
 piloto](https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371)
 
 ``` r

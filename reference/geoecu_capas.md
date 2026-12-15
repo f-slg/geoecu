@@ -264,10 +264,10 @@ geoecu_capas()
 #> 12 https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU
 #> 13 https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU
 #> 14 https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU
-#> 15                                                       https://download.geofabrik.de/south-america/ecuador.html
-#> 16                                                       https://download.geofabrik.de/south-america/ecuador.html
-#> 17                                                       https://download.geofabrik.de/south-america/ecuador.html
-#> 18                                                       https://download.geofabrik.de/south-america/ecuador.html
+#> 15                                                 https://download.geofabrik.de/south-america/ecuador/index.html
+#> 16                                                 https://download.geofabrik.de/south-america/ecuador/index.html
+#> 17                                                 https://download.geofabrik.de/south-america/ecuador/index.html
+#> 18                                                 https://download.geofabrik.de/south-america/ecuador/index.html
 #> 19                                                                      https://esa-worldcover.org/en/data-access
 #> 20                                                                      https://esa-worldcover.org/en/data-access
 #> 21                                            https://power.larc.nasa.gov/docs/services/api/temporal/climatology/
@@ -370,14 +370,14 @@ geoecu_capas()
 #> 28                             <NA>           descarga      FALSE
 #> 29                             <NA>      archivo local      FALSE
 #>             fecha_cache
-#> 1  2026-12-15T11:39:11Z
-#> 2  2026-12-15T11:39:12Z
-#> 3  2026-12-15T11:39:11Z
-#> 4  2026-12-15T11:39:12Z
-#> 5  2026-12-15T11:39:11Z
-#> 6  2026-12-15T11:39:12Z
-#> 7  2026-12-15T11:39:11Z
-#> 8  2026-12-15T11:39:12Z
+#> 1  2026-12-15T16:44:26Z
+#> 2  2026-12-15T16:44:27Z
+#> 3  2026-12-15T16:44:26Z
+#> 4  2026-12-15T16:44:27Z
+#> 5  2026-12-15T16:44:26Z
+#> 6  2026-12-15T16:44:27Z
+#> 7  2026-12-15T16:44:26Z
+#> 8  2026-12-15T16:44:27Z
 #> 9                  <NA>
 #> 10                 <NA>
 #> 11                 <NA>

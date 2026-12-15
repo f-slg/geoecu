@@ -27,11 +27,15 @@ recuadros.
 
 ## Alcance de las versiones
 
+**La candidata 0.5.0-rc1** está disponible para pruebas en GitHub. R
+muestra `0.4.99.1` para que la versión final `0.5.0` se reconozca como
+una actualización. La versión estable en CRAN es `0.4.2`.
+
 | Disponible en | Qué puedes hacer | Primer ejemplo |
 |----|----|----|
 | **CRAN 0.4.2** | Leer límites de CONALI como objetos `sf`, buscar y actualizar códigos DPA, unir indicadores y preparar mapas con Galápagos. | [Mapa de Loja](#primer-mapa-en-rstudio) |
 | **CRAN 0.4.2 + pobecu 0.4.0** | Unir la población oficial y la superficie de la misma unidad territorial. | [Densidad en Cotopaxi](#unir-poblaci%C3%B3n-y-l%C3%ADmites-cantonales) |
-| **GitHub 0.4.2.9001** | Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, medir lluvia y cobertura por cuenca y resumir susceptibilidad a inundaciones. | [Capas y modos de acceso](#cat%C3%A1logo-de-capas-y-modos-de-acceso) |
+| **GitHub 0.5.0-rc1** | Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, medir lluvia y cobertura por cuenca y resumir susceptibilidad a inundaciones. | [Capas y modos de acceso](#cat%C3%A1logo-de-capas-y-modos-de-acceso) |
 
 Una capa vectorial se puede inspeccionar con
 [`sf::st_geometry_type()`](https://r-spatial.github.io/sf/reference/st_geometry_type.html).
@@ -47,7 +51,7 @@ con los límites, el catálogo DPA y las funciones de unión y cartografía.
 install.packages("geoecu")
 ```
 
-**Versión en desarrollo y capas temáticas**
+**Probar la candidata y sus capas temáticas**
 
 La versión de desarrollo añade capas de hidrografía y clima, cobertura
 del suelo, establecimientos de salud y análisis de susceptibilidad a
@@ -56,7 +60,7 @@ inundaciones.
 ``` r
 
 install.packages("remotes")
-remotes::install_github("f-slg/geoecu")
+remotes::install_github("f-slg/geoecu", ref = "v0.5.0-rc1")
 
 # Para leer rásteres
 install.packages("terra")
@@ -111,7 +115,7 @@ resolución alta.
 
 Este ejemplo usa
 [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md),
-disponible en **GitHub 0.4.2.9001**. Con CRAN 0.4.2 puedes obtener la
+disponible en **GitHub 0.5.0-rc1**. Con CRAN 0.4.2 puedes obtener la
 misma geometría con
 `read_parroquias(canton = "Pujilí", resolucion = "alta")` y filtrar por
 `dpa_parroq == "050455"`.
@@ -306,7 +310,7 @@ subset(capas, capa %in% c("cuencas_mae_n5", "precipitacion_chirps",
 
 ### Medir cuánto de una cuenca queda en cada cantón
 
-**GitHub 0.4.2.9001.** El primer bloque puede descargar la capa de
+**GitHub 0.5.0-rc1.** El primer bloque puede descargar la capa de
 cuencas MAE. El resultado del piloto H0371 requiere su GeoPackage
 específico.
 
@@ -341,7 +345,7 @@ la cuenca H0371 por cantón.](reference/figures/README-hidrografia.png)
 
 ### Estimar la lluvia media sobre una cuenca
 
-**GitHub 0.4.2.9001 + terra.** Ejecuta el código desde la raíz del
+**GitHub 0.5.0-rc1 + terra.** Ejecuta el código desde la raíz del
 repositorio. Este ejemplo usa el GeoPackage preliminar del piloto y
 CHIRPS v3 sat preliminar del **5 de diciembre de 2026**. Descarga o
 genera ambos insumos siguiendo el enlace anterior.
@@ -400,8 +404,8 @@ territorio](https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#susceptibilida
 
 ### Resumir superficies con el mapa del MAG
 
-**GitHub 0.4.2.9001 + archivo MAG local.** El mapa de susceptibilidad
-del MAG (2024, escala 1:25.000) cubre Ecuador continental. Coloca el ZIP
+**GitHub 0.5.0-rc1 + archivo MAG local.** El mapa de susceptibilidad del
+MAG (2024, escala 1:25.000) cubre Ecuador continental. Coloca el ZIP
 oficial en la ruta que indiques y selecciona el territorio. La función
 devuelve superficies y porcentajes por clase. Consulta las categorías
 sin cobertura antes de comparar territorios.
@@ -437,8 +441,8 @@ provincia.](reference/figures/README-exposicion.png)
 
 ## Recortar capas y exportarlas a QGIS
 
-**GitHub 0.4.2.9001 + extracto OSM local.** El ejemplo usa los límites
-de Montalvo y los ríos de OpenStreetMap. `archivo` permite usar el PBF
+**GitHub 0.5.0-rc1 + extracto OSM local.** El ejemplo usa los límites de
+Montalvo y los ríos de OpenStreetMap. `archivo` permite usar el PBF
 ecuatoriano de Geofabrik que ya descargaste. Ambas capas se escriben con
 el mismo CRS proyectado (EPSG:32717).
 
@@ -464,8 +468,8 @@ con el administrador de fuentes vectoriales. La nota muestra **172,65
 km** de líneas hidrográficas cartografiadas después del recorte,
 calculadas con `sum(sf::st_length(rios))` y convertidas a kilómetros. La
 cifra depende del extracto y del detalle de OpenStreetMap. [Extracto de
-Geofabrik](https://download.geofabrik.de/south-america/ecuador.html) ·
-[Registro de insumos de las
+Geofabrik](https://download.geofabrik.de/south-america/ecuador/index.html)
+· [Registro de insumos de las
 figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv)
 
 ## Galería de mapas y código reproducible
@@ -489,6 +493,66 @@ Rscript data-raw/21_figuras_tematicas.R clima --salida=mis_mapas --verificar-ins
 insumos](https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv)
 · [Instrucciones para reproducir las
 figuras](https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#reproducir-los-mismos-mapas-en-r)
+
+Abre una colección para ver sus mapas. Las simulaciones de H0371
+permiten explorar cómo cambia el caudal al variar la lluvia supuesta.
+
+**Provincias, cantones y parroquias**
+
+![Las 24 provincias por región natural, con Galápagos en un
+recuadro](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-provincias.png)
+
+![Número de parroquias por cantón, con límites
+provinciales](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-cantones.png)
+
+![Tipos de parroquia y detalle de Puyango,
+Loja](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-parroquias.png)
+
+**Mapas nacionales, Loja y densidad de población**
+
+![Cantones del Ecuador con Galápagos reubicado para la
+visualización](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-nacional.png)
+
+![Los 16 cantones de Loja y sus
+parroquias](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-loja.png)
+
+![Habitantes por kilómetro cuadrado en los tres niveles
+administrativos](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-densidad.png)
+
+**Localidades, calles y usos del suelo**
+
+![Localidades del Ecuador continental y detalle
+cantonal](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-referencias.png)
+
+![Hidrografía, edificios, puntos de interés y vías de Loja según
+OpenStreetMap](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-osm-loja.png)
+
+![Cobertura de la cuenca H0371 según WorldCover y las clases históricas
+del
+MAE](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-cobertura-suelo.png)
+
+**Clima, precipitación y caudal en H0371**
+
+![Temperatura y humedad mensuales y lluvia diaria estimada por
+CHIRPS](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-clima.png)
+
+![Nivel máximo horario disponible por día y lluvia estimada en dos
+episodios de
+2026](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-eventos.png)
+
+![Caudal observado y dos simulaciones para 2016 con distintos supuestos
+de
+lluvia](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-simulacion.png)
+
+**Susceptibilidad a inundaciones y accesos a servicios de salud**
+
+![Proporción de la superficie de cada provincia en la categoría de
+susceptibilidad alta del
+MAG](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-susceptibilidad.png)
+
+![Establecimientos de salud y vía E491 en la cuenca H0371, con detalle
+de
+Montalvo](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-exposicion.png)
 
 ## Datos
 

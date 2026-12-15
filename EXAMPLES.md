@@ -253,7 +253,7 @@ shows the urban centre of Loja. DPA filters work for roads and
 waterways. Buildings and points of interest require a province, canton
 or parish filter. [Data © OpenStreetMap
 contributors](https://www.openstreetmap.org/copyright) · [Geofabrik
-extract](https://download.geofabrik.de/south-america/ecuador.html)
+extract](https://download.geofabrik.de/south-america/ecuador/index.html)
 
 ### Temperature, relative humidity and rainfall
 

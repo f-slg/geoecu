@@ -29,11 +29,15 @@ insets.
 
 ## Version scope
 
+**Release candidate 0.5.0-rc1** is available on GitHub for testing. R
+displays `0.4.99.1` so the final `0.5.0` will sort above this build. The
+stable release on CRAN is `0.4.2`.
+
 | Version | What you can do | First example |
 |----|----|----|
 | **CRAN 0.4.2** | Read CONALI boundaries as `sf` objects, clean and update DPA codes, join indicators, and make maps with a Galápagos inset. | [First map of Loja](#first-map) |
 | **CRAN 0.4.2 + pobecu 0.4.0** | Join official population and surface area for the same territorial unit. | [Density in Cotopaxi](#join-population-projections-to-canton-boundaries) |
-| **GitHub 0.4.2.9001** | Inspect the layer catalogue, read the national boundary, select a parish, clip thematic layers, calculate watershed rainfall and coverage, and summarise flood susceptibility. | [Thematic layers and access](#thematic-layers) |
+| **GitHub 0.5.0-rc1** | Inspect the layer catalogue, read the national boundary, select a parish, clip thematic layers, calculate watershed rainfall and coverage, and summarise flood susceptibility. | [Thematic layers and access](#thematic-layers) |
 
 Vector layers are `sf` objects. Raster readers return `SpatRaster`
 objects and require `terra`.
@@ -48,7 +52,7 @@ mapping.
 install.packages("geoecu")
 ```
 
-**Development version and thematic layers**
+**Test the release candidate and thematic layers**
 
 The development version adds hydrology, climate, land cover, health
 facility and flood susceptibility layers.
@@ -56,7 +60,7 @@ facility and flood susceptibility layers.
 ``` r
 
 install.packages("remotes")
-remotes::install_github("f-slg/geoecu")
+remotes::install_github("f-slg/geoecu", ref = "v0.5.0-rc1")
 
 # Required for raster layers
 install.packages("terra")
@@ -109,7 +113,7 @@ ellipsoid from the high-resolution data.
 
 This example uses
 [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
-from **GitHub 0.4.2.9001**. With CRAN 0.4.2, read the high-resolution
+from **GitHub 0.5.0-rc1**. With CRAN 0.4.2, read the high-resolution
 layer with `read_parroquias(canton = "Pujilí", resolucion = "alta")` and
 select `dpa_parroq == "050455"`.
 
@@ -289,7 +293,7 @@ subset(layers, capa %in% c("cuencas_mae_n5", "precipitacion_chirps",
 
 ### Measure watershed area by canton
 
-**GitHub 0.4.2.9001.** The example can download the MAE watershed layer.
+**GitHub 0.5.0-rc1.** The example can download the MAE watershed layer.
 The H0371 results require the pilot’s own GeoPackage.
 
 [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
@@ -320,7 +324,7 @@ canton.](reference/figures/README-hidrografia.png)
 
 ### Compute area-weighted mean rainfall
 
-**GitHub 0.4.2.9001 + terra.** Run this example from the repository root
+**GitHub 0.5.0-rc1 + terra.** Run this example from the repository root
 with the pilot GeoPackage and the dated CHIRPS raster.
 
 Use the pilot GeoPackage and the December 5, 2026 preliminary CHIRPS v3
@@ -375,7 +379,7 @@ workflow](https://f-slg.github.io/geoecu/EXAMPLES.html#national-flood-exposure-w
 
 ### Summarize susceptibility classes in a selected territory
 
-**GitHub 0.4.2.9001 + local MAG file.** The example reads a copy of the
+**GitHub 0.5.0-rc1 + local MAG file.** The example reads a copy of the
 provider’s map.
 
 The MAG 2024 map covers mainland Ecuador at 1:25,000. Supply the
@@ -406,7 +410,7 @@ province.](reference/figures/README-exposicion.png)
 
 ## Clip layers and export them to QGIS
 
-**GitHub 0.4.2.9001 + local OSM extract.** Clip OpenStreetMap waterways
+**GitHub 0.5.0-rc1 + local OSM extract.** Clip OpenStreetMap waterways
 to Montalvo using a local Geofabrik PBF. Both layers use EPSG:32717.
 
 ``` r
@@ -428,8 +432,8 @@ Each run saves a new file in the working directory and prints its path.
 Open the two layers in QGIS. The note measures **172.65 km** of mapped
 waterways using `sum(sf::st_length(rivers))`. The result depends on the
 OSM extract and its level of detail. [Geofabrik
-extract](https://download.geofabrik.de/south-america/ecuador.html) ·
-[Source data
+extract](https://download.geofabrik.de/south-america/ecuador/index.html)
+· [Source data
 register](https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv)
 
 ## Map gallery
@@ -447,6 +451,64 @@ register](https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv
 - [Web gallery in
   Spanish](https://f-slg.github.io/geoecu/articles/galeria.html) with
   worked examples.
+
+Open a collection to see the maps. The figures use Spanish labels. The
+H0371 simulations illustrate sensitivity to rainfall assumptions.
+
+**Provinces, cantons and parishes**
+
+![The 24 provinces by natural region, with a Galápagos
+inset](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-provincias.png)
+
+![Parish counts per canton with provincial
+boundaries](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-cantones.png)
+
+![Parish types and a close-up of Puyango in
+Loja](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-parroquias.png)
+
+**National maps, Loja and population density**
+
+![Ecuadorian cantons with Galápagos repositioned for
+display](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-nacional.png)
+
+![Loja’s 16 cantons and their
+parishes](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-loja.png)
+
+![Residents per square kilometre at three administrative
+levels](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-densidad.png)
+
+**Settlements, streets and land cover**
+
+![Mainland settlements and canton
+detail](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-referencias.png)
+
+![OpenStreetMap waterways, buildings, points of interest and roads in
+Loja](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-osm-loja.png)
+
+![Land cover in the H0371 watershed from WorldCover and historical MAE
+classifications](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-cobertura-suelo.png)
+
+**Climate, rainfall and streamflow at H0371**
+
+![Monthly temperature and humidity and daily CHIRPS rainfall
+estimates](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-clima.png)
+
+![Daily peaks in available hourly river levels and estimated rainfall
+for two events in
+2026](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-eventos.png)
+
+![Observed streamflow and two simulations for 2016 with different
+rainfall
+inputs](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-simulacion.png)
+
+**Flood susceptibility and access to health facilities**
+
+![Share of each province in MAG’s high flood susceptibility
+class](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-susceptibilidad.png)
+
+![Health facilities and road E491 in the H0371 watershed, with a
+close-up of
+Montalvo](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-exposicion.png)
 
 ## Data
 

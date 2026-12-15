@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geoecu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9001</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.99.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +47,7 @@
 </div>
 <div class="section level2">
 <h2 id="version-scope">Version scope<a class="anchor" aria-label="anchor" href="#version-scope"></a></h2>
+<p><strong>Release candidate 0.5.0-rc1</strong> is available on GitHub for testing. R displays <code>0.4.99.1</code> so the final <code>0.5.0</code> will sort above this build. The stable release on CRAN is <code>0.4.2</code>.</p>
 <table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th>Version</th>
 <th>What you can do</th>
 <th>First example</th>
@@ -56,7 +57,7 @@
 </tr><tr><td><strong>CRAN 0.4.2 + pobecu 0.4.0</strong></td>
 <td>Join official population and surface area for the same territorial unit.</td>
 <td><a href="#join-population-projections-to-canton-boundaries">Density in Cotopaxi</a></td>
-</tr><tr><td><strong>GitHub 0.4.2.9001</strong></td>
+</tr><tr><td><strong>GitHub 0.5.0-rc1</strong></td>
 <td>Inspect the layer catalogue, read the national boundary, select a parish, clip thematic layers, calculate watershed rainfall and coverage, and summarise flood susceptibility.</td>
 <td><a href="#thematic-layers">Thematic layers and access</a></td>
 </tr></tbody></table><p>Vector layers are <code>sf</code> objects. Raster readers return <code>SpatRaster</code> objects and require <code>terra</code>.</p>
@@ -66,11 +67,11 @@
 <p>Run this in R or RStudio for boundaries, the DPA catalogue, joins and mapping.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"geoecu"</span><span class="op">)</span></span></code></pre></div>
-<details><summary><strong>Development version and thematic layers</strong>
+<details><summary><strong>Test the release candidate and thematic layers</strong>
 </summary><p>The development version adds hydrology, climate, land cover, health facility and flood susceptibility layers.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"f-slg/geoecu"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"f-slg/geoecu"</span>, ref <span class="op">=</span> <span class="st">"v0.5.0-rc1"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Required for raster layers</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"terra"</span><span class="op">)</span></span></code></pre></div>
@@ -103,7 +104,7 @@
 <p>Use <code>resolucion = "baja"</code> (3 MB) for maps and dashboards or <code>resolucion = "alta"</code> (39 MB) for detailed spatial analysis. Geometry uses WGS84 (EPSG:4326) by default. <code>area_km2</code> is calculated on the ellipsoid from the high-resolution data.</p>
 <div class="section level3">
 <h3 id="look-up-la-victoria-by-name-or-parish-code">Look up La Victoria by name or parish code<a class="anchor" aria-label="anchor" href="#look-up-la-victoria-by-name-or-parish-code"></a></h3>
-<p>This example uses <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code> from <strong>GitHub 0.4.2.9001</strong>. With CRAN 0.4.2, read the high-resolution layer with <code>read_parroquias(canton = "Pujilí", resolucion = "alta")</code> and select <code>dpa_parroq == "050455"</code>.</p>
+<p>This example uses <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code> from <strong>GitHub 0.5.0-rc1</strong>. With CRAN 0.4.2, read the high-resolution layer with <code>read_parroquias(canton = "Pujilí", resolucion = "alta")</code> and select <code>dpa_parroq == "050455"</code>.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
@@ -220,7 +221,7 @@
 <h2 id="watersheds-and-rainfall">Watersheds and rainfall<a class="anchor" aria-label="anchor" href="#watersheds-and-rainfall"></a></h2>
 <div class="section level3">
 <h3 id="measure-watershed-area-by-canton">Measure watershed area by canton<a class="anchor" aria-label="anchor" href="#measure-watershed-area-by-canton"></a></h3>
-<p><strong>GitHub 0.4.2.9001.</strong> The example can download the MAE watershed layer. The H0371 results require the pilot’s own GeoPackage.</p>
+<p><strong>GitHub 0.5.0-rc1.</strong> The example can download the MAE watershed layer. The H0371 results require the pilot’s own GeoPackage.</p>
 <p><code><a href="reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code> accepts polygons with a defined CRS and unique IDs. It returns intersection area, total watershed area and its share for each DPA code.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
@@ -236,7 +237,7 @@ View the watershed map and canton intersections
 </details></div>
 <div class="section level3">
 <h3 id="compute-area-weighted-mean-rainfall">Compute area-weighted mean rainfall<a class="anchor" aria-label="anchor" href="#compute-area-weighted-mean-rainfall"></a></h3>
-<p><strong>GitHub 0.4.2.9001 + terra.</strong> Run this example from the repository root with the pilot GeoPackage and the dated CHIRPS raster.</p>
+<p><strong>GitHub 0.5.0-rc1 + terra.</strong> Run this example from the repository root with the pilot GeoPackage and the dated CHIRPS raster.</p>
 <p>Use the pilot GeoPackage and the December 5, 2026 preliminary CHIRPS v3 sat GeoTIFF, following the linked pilot instructions. Weight rainfall by the part of each cell inside the watershed.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
@@ -260,7 +261,7 @@ View the watershed map and canton intersections
 <p><a href="EXAMPLES.html#national-flood-exposure-workflow">Inputs, coverage and reproducible workflow</a></p>
 <div class="section level3">
 <h3 id="summarize-susceptibility-classes-in-a-selected-territory">Summarize susceptibility classes in a selected territory<a class="anchor" aria-label="anchor" href="#summarize-susceptibility-classes-in-a-selected-territory"></a></h3>
-<p><strong>GitHub 0.4.2.9001 + local MAG file.</strong> The example reads a copy of the provider’s map.</p>
+<p><strong>GitHub 0.5.0-rc1 + local MAG file.</strong> The example reads a copy of the provider’s map.</p>
 <p>The MAG 2024 map covers mainland Ecuador at 1:25,000. Supply the official ZIP, select a territory, and check the area and percentage for each class, including any area without source coverage.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
@@ -277,7 +278,7 @@ View facility and road intersections by province
 </div>
 <div class="section level2">
 <h2 id="clip-layers-and-export-them-to-qgis">Clip layers and export them to QGIS<a class="anchor" aria-label="anchor" href="#clip-layers-and-export-them-to-qgis"></a></h2>
-<p><strong>GitHub 0.4.2.9001 + local OSM extract.</strong> Clip OpenStreetMap waterways to Montalvo using a local Geofabrik PBF. Both layers use EPSG:32717.</p>
+<p><strong>GitHub 0.5.0-rc1 + local OSM extract.</strong> Clip OpenStreetMap waterways to Montalvo using a local Geofabrik PBF. Both layers use EPSG:32717.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
@@ -290,7 +291,7 @@ View facility and road intersections by province
 <span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_write.html" class="external-link">st_write</a></span><span class="op">(</span><span class="va">rivers</span>, <span class="va">file</span>, layer <span class="op">=</span> <span class="st">"rios"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">file</span><span class="op">)</span></span>
 <span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_layers.html" class="external-link">st_layers</a></span><span class="op">(</span><span class="va">file</span><span class="op">)</span><span class="op">$</span><span class="va">name</span></span></code></pre></div>
-<p>Each run saves a new file in the working directory and prints its path. Open the two layers in QGIS. The note measures <strong>172.65 km</strong> of mapped waterways using <code>sum(sf::st_length(rivers))</code>. The result depends on the OSM extract and its level of detail. <a href="https://download.geofabrik.de/south-america/ecuador.html" class="external-link">Geofabrik extract</a> · <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv" class="external-link">Source data register</a></p>
+<p>Each run saves a new file in the working directory and prints its path. Open the two layers in QGIS. The note measures <strong>172.65 km</strong> of mapped waterways using <code>sum(sf::st_length(rivers))</code>. The result depends on the OSM extract and its level of detail. <a href="https://download.geofabrik.de/south-america/ecuador/index.html" class="external-link">Geofabrik extract</a> · <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv" class="external-link">Source data register</a></p>
 </div>
 <div class="section level2">
 <h2 id="map-gallery">Map gallery<a class="anchor" aria-label="anchor" href="#map-gallery"></a></h2>
@@ -302,7 +303,27 @@ View facility and road intersections by province
 <a href="EXAMPLES.html#reproduce-the-same-figures-in-r">Reproduction commands</a> and the <a href="https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv" class="external-link">local input register</a>.</li>
 <li>
 <a href="https://f-slg.github.io/geoecu/articles/galeria.html">Web gallery in Spanish</a> with worked examples.</li>
-</ul></div>
+</ul><p>Open a collection to see the maps. The figures use Spanish labels. The H0371 simulations illustrate sensitivity to rainfall assumptions.</p>
+<details><summary><strong>Provinces, cantons and parishes</strong>
+</summary><p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-provincias.png" width="100%" alt="The 24 provinces by natural region, with a Galápagos inset"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-cantones.png" width="100%" alt="Parish counts per canton with provincial boundaries"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-parroquias.png" width="100%" alt="Parish types and a close-up of Puyango in Loja"></p>
+</details><details><summary><strong>National maps, Loja and population density</strong>
+</summary><p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-nacional.png" width="100%" alt="Ecuadorian cantons with Galápagos repositioned for display"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-loja.png" width="100%" alt="Loja’s 16 cantons and their parishes"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-densidad.png" width="100%" alt="Residents per square kilometre at three administrative levels"></p>
+</details><details><summary><strong>Settlements, streets and land cover</strong>
+</summary><p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-referencias.png" width="100%" alt="Mainland settlements and canton detail"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-osm-loja.png" width="100%" alt="OpenStreetMap waterways, buildings, points of interest and roads in Loja"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-cobertura-suelo.png" width="100%" alt="Land cover in the H0371 watershed from WorldCover and historical MAE classifications"></p>
+</details><details><summary><strong>Climate, rainfall and streamflow at H0371</strong>
+</summary><p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-clima.png" width="100%" alt="Monthly temperature and humidity and daily CHIRPS rainfall estimates"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-eventos.png" width="100%" alt="Daily peaks in available hourly river levels and estimated rainfall for two events in 2026"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-simulacion.png" width="100%" alt="Observed streamflow and two simulations for 2016 with different rainfall inputs"></p>
+</details><details><summary><strong>Flood susceptibility and access to health facilities</strong>
+</summary><p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-susceptibilidad.png" width="100%" alt="Share of each province in MAG’s high flood susceptibility class"></p>
+<p><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-exposicion.png" width="100%" alt="Health facilities and road E491 in the H0371 watershed, with a close-up of Montalvo"></p>
+</details></div>
 <div class="section level2">
 <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a></h2>
 <p>The CONALI release of <strong>17 July 2026</strong> covers <strong>24 provinces, 223 cantons and 1,048 parish units</strong>, plus areas under study. Urban parishes are part of their cantonal seats. The three administrative levels nest.</p>

@@ -216,7 +216,7 @@ cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por
 DPA. Los edificios y puntos de interés requieren indicar al menos una
 provincia, cantón o parroquia. [Datos © OpenStreetMap y sus
 colaboradores](https://www.openstreetmap.org/copyright) · [Extracto de
-Geofabrik](https://download.geofabrik.de/south-america/ecuador.html)
+Geofabrik](https://download.geofabrik.de/south-america/ecuador/index.html)
 
 ### Temperatura, humedad relativa y precipitación
 

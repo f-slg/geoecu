@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geoecu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9001</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.99.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -216,7 +216,7 @@ Ejemplo en R
 <div class="section level3">
 <h3 id="ríos-vías-edificios-y-puntos-de-interés">Ríos, vías, edificios y puntos de interés<a class="anchor" aria-label="anchor" href="#r%C3%ADos-v%C3%ADas-edificios-y-puntos-de-inter%C3%A9s"></a></h3>
 <p><img src="reference/figures/README-osm-loja.png" width="100%" alt="Mapa de Loja con cursos de agua en azul, vías en ocre, edificios en gris y puntos de interés en verde."></p>
-<p>Cuatro capas de OpenStreetMap provienen del mismo extracto de Ecuador, lo que permite superponerlas con un solo insumo. El mapa amplía la cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por DPA. Los edificios y puntos de interés requieren indicar al menos una provincia, cantón o parroquia. <a href="https://www.openstreetmap.org/copyright" class="external-link">Datos © OpenStreetMap y sus colaboradores</a> · <a href="https://download.geofabrik.de/south-america/ecuador.html" class="external-link">Extracto de Geofabrik</a></p>
+<p>Cuatro capas de OpenStreetMap provienen del mismo extracto de Ecuador, lo que permite superponerlas con un solo insumo. El mapa amplía la cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por DPA. Los edificios y puntos de interés requieren indicar al menos una provincia, cantón o parroquia. <a href="https://www.openstreetmap.org/copyright" class="external-link">Datos © OpenStreetMap y sus colaboradores</a> · <a href="https://download.geofabrik.de/south-america/ecuador/index.html" class="external-link">Extracto de Geofabrik</a></p>
 <details><summary>
 Ejemplo en R
 </summary><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
@@ -366,7 +366,7 @@ Ejemplo en R
 </div>
 <div class="section level3">
 <h3 id="lluvia-diaria-promedio-sobre-una-cuenca">Lluvia diaria promedio sobre una cuenca<a class="anchor" aria-label="anchor" href="#lluvia-diaria-promedio-sobre-una-cuenca"></a></h3>
-<p>Con <strong>GitHub 0.4.2.9001</strong> y <code>terra</code>, la extracción pondera cada celda por el área que intersecta H0371. La cobertura usa toda la cuenca, incluida la superficie fuera del ráster. Revisa <code>fraccion_con_datos</code> antes de comparar días o productos. Para un evento rápido, revisa la resolución temporal de las series y compárala con las observaciones del INAMHI. <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">Insumos del piloto</a></p>
+<p>Con <strong>GitHub 0.5.0-rc1</strong> y <code>terra</code>, la extracción pondera cada celda por el área que intersecta H0371. La cobertura usa toda la cuenca, incluida la superficie fuera del ráster. Revisa <code>fraccion_con_datos</code> antes de comparar días o productos. Para un evento rápido, revisa la resolución temporal de las series y compárala con las observaciones del INAMHI. <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">Insumos del piloto</a></p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
