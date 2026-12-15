@@ -16,3 +16,7 @@
 ^CITATION\.cff$
 ^\.flujo$
 ^difusion$
+^man/figures/README-(cantones|loja|nacional|parroquias|provincias|referencias)\.png$
+^man/figures/README-(clima|cobertura-suelo|osm-loja|susceptibilidad)\.png$
+^man/figures/README-h0371-(eventos|exposicion|simulacion)\.png$
+^man/figures/README-densidad(-cotopaxi-en)?\.png$

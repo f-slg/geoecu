@@ -201,7 +201,7 @@ MAE polygons represent level 5 units. INAMHI points identify sites in the **2017
 
 <img src="man/figures/README-osm-loja.png" width="100%" alt="Map of Loja with blue waterways, ochre roads, grey buildings and green points of interest." />
 
-All four OpenStreetMap layers come from one Ecuador extract. The map shows the urban centre of Loja. DPA filters work for roads and waterways. Buildings and points of interest require a province, canton or parish filter. [Data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Geofabrik extract](https://download.geofabrik.de/south-america/ecuador.html)
+All four OpenStreetMap layers come from one Ecuador extract. The map shows the urban centre of Loja. DPA filters work for roads and waterways. Buildings and points of interest require a province, canton or parish filter. [Data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Geofabrik extract](https://download.geofabrik.de/south-america/ecuador/index.html)
 
 ### Temperature, relative humidity and rainfall
 

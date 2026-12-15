@@ -245,7 +245,7 @@ El lector del MSP utiliza los códigos que vienen en el CSV de la IEDG.
 | Paquete o fuente | Qué aporta | Licencia o condición |
 |---|---|---|
 | [rnaturalearth](https://cran.r-project.org/package=rnaturalearth) | Cartografía base y capas de referencia a escalas pequeñas | [Datos Natural Earth de dominio público](https://www.naturalearthdata.com/about/terms-of-use/) |
-| [osmextract](https://cran.r-project.org/package=osmextract) y [osmdata](https://cran.r-project.org/package=osmdata) | Vías, edificios, ríos y puntos de interés de OpenStreetMap. [Geofabrik publica un extracto de Ecuador](https://download.geofabrik.de/south-america/ecuador.html). | [ODbL con atribución y condiciones para bases adaptadas](https://www.openstreetmap.org/copyright) |
+| [osmextract](https://cran.r-project.org/package=osmextract) y [osmdata](https://cran.r-project.org/package=osmdata) | Vías, edificios, ríos y puntos de interés de OpenStreetMap. [Geofabrik publica un extracto de Ecuador](https://download.geofabrik.de/south-america/ecuador/index.html). | [ODbL con atribución y condiciones para bases adaptadas](https://www.openstreetmap.org/copyright) |
 | [geobounds](https://cran.r-project.org/package=geobounds) | Límites internacionales comparables. En Ecuador, el catálogo abierto ofrece ADM0–ADM2. | [CC0 en ADM0/ADM1 y CC BY 3.0 IGO en ADM2](https://github.com/wmgeolab/geoBoundaries/tree/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/ECU) |
 | [geodata](https://cran.r-project.org/package=geodata) | Rásteres de cobertura del suelo, clima y elevación. La licencia depende de cada producto. | [Las fracciones de cobertura derivadas de ESA WorldCover son CC BY 4.0](https://cran.r-project.org/web/packages/geodata/refman/geodata.html) |
 
@@ -393,7 +393,7 @@ días. Para decisiones de seguridad, usa las
 ### Alcance territorial
 
 Los límites CONALI incluyen las 24 provincias. El extracto ecuatoriano de
-[Geofabrik](https://download.geofabrik.de/south-america/ecuador.html) abarca el
+[Geofabrik](https://download.geofabrik.de/south-america/ecuador/index.html) abarca el
 continente y Galápagos. [WorldCover](https://esa-worldcover.org/en/data-access),
 [CHIRPS](https://www.chc.ucsb.edu/data/chirps3) y
 [NASA POWER](https://power.larc.nasa.gov/docs/services/api/temporal/climatology/)
@@ -616,7 +616,7 @@ Los límites CONALI, Natural Earth y geoBoundaries se identifican en
 | `data-raw/build/piloto-h0371/ficha_msp_h0371/h0371_exposicion_msp.gpkg` | GeoPackage de la ficha MSP del piloto. Prepáralo con el [script 18](https://github.com/f-slg/geoecu/blob/main/data-raw/18_ficha_msp_h0371.py), después de generar el recorte de susceptibilidad y el contexto local. |
 | `data-raw/insumos/cuencas_mae_n5.geojson` | Guarda la copia del servicio de nivel 5 referenciado en `geoecu_capas()`. El cruce nacional usa el campo `FID` de esa fuente. |
 | `data-raw/insumos/galeria/red_est*.zip` | Descarga las cuatro capas INAMHI de 2017 indicadas en el catálogo. Conserva los nombres del proveedor. |
-| `data-raw/insumos/galeria/ecuador-latest.osm.pbf` | Descarga el [extracto de Ecuador](https://download.geofabrik.de/south-america/ecuador.html). El dibujo refleja el corte usado al generar la imagen. |
+| `data-raw/insumos/galeria/ecuador-latest.osm.pbf` | Descarga el [extracto de Ecuador](https://download.geofabrik.de/south-america/ecuador/index.html). El dibujo refleja el corte usado al generar la imagen. |
 | `data-raw/insumos/galeria/T2M.csv` y `RH2M.csv` | Respuestas CSV regionales de climatología de [NASA POWER](https://power.larc.nasa.gov/docs/services/api/temporal/climatology/), una por variable, comunidad `AG` y extensión de -81° a -78° de longitud y de -3° a -1° de latitud. La figura utiliza la celda de H0371 y el período informado por el servicio. |
 | `data-raw/insumos/piloto-h0371/chirps-diario-prelim/` | GeoTIFF CHIRPS v3 sat preliminar del 5 de diciembre de 2026 utilizado por el piloto. Conserva su nombre `chirps-v3.0.prelim.2026.12.05.tif`. Consulta las fuentes del episodio en la sección anterior. |
 | `data-raw/build/piloto-h0371/` | Cuenca, cobertura WorldCover, coberturas históricas MAE, series de simulación y series de los episodios recientes. Se generan con los [scripts del piloto](#piloto-h0371). |
