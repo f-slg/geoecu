@@ -1,50 +1,38 @@
-## Submission
+# Preparation for geoecu 0.5.0
 
-This is a patch release of 'geoecu' (0.4.1 -> 0.4.2). It fixes a defect in
-`geoecu_unir()` that silently dropped columns of the user's table, and several
-smaller problems in the handling of codes, names, filters and the download
-cache. See NEWS.md for details. The geographic data are unchanged (data
-release `datos-v0.3.0`).
+This is a working draft. GitHub v0.5.0-rc1 uses the numeric R version
+0.4.99.1. Do not upload that tarball as 0.5.0.
 
-## Reason for the early update
+## Timing
 
-We apologise for submitting again so soon after 0.4.1 (published 2026-10-30).
-Version 0.4.1 has a defect that silently loses user data: `geoecu_unir()`,
-which joins a user's table to the boundaries, drops without any warning the
-columns of the user's table whose names coincide with a column of the layer
-(for example `tipo`, `canton` or `provincia`), and overwrites a column named
-like the key of the layer. Such columns are common in the case tables of
-epidemiological surveillance, one of the uses the package is intended for.
-Ecuador has been under a national red alert for the El Niño phenomenon since
-29 August 2026, so we would rather not leave this defect in place for another
-month in the function meant for joining case and rate tables to the map.
-Version 0.4.2 keeps those columns, with the suffix `_datos`, and warns. We do
-not plan another update in the coming months.
+The 0.4.2 submission on 2026-11-14 indicated a pause of several months.
+February 2027 is the proposed review window, subject to current CRAN
+policies, outstanding feedback and the release checks below.
+[Previous comments](https://github.com/f-slg/geoecu/blob/0340190b59dd5defa0c121444a59bbb8b0903629/cran-comments.md)
 
-## Test environments
+## Changes from 0.4.2
 
-* local Ubuntu 26.04, R 4.5.2 (`R CMD check --as-cran` on the built tarball)
-* GitHub Actions: windows-latest, macos-latest and ubuntu-latest (R release)
-  and ubuntu-latest (R-devel), with the data-dependent tests enabled
+This release extends the layer catalogue and readers, adds watershed
+intersections with administrative units, and summarises flood susceptibility
+and area-weighted rainfall. Rainfall coverage uses the full watershed,
+including parts that fall outside the raster.
 
-## R CMD check results
+The CONALI data release datos-v0.3.0 is unchanged. Administrative layers
+are verified and cached on first use. Thematic products retain their source
+licences. External rasters and the detailed gallery inputs are not shipped.
+Raster operations require terra from Suggests. Synthetic tests of rainfall
+and coverage run without downloading observations or using a server.
 
-0 errors | 0 warnings | 0 notes
+## Final checks for the maintainer
 
-## Notes for the reviewers
-
-* The geographic layers (GeoPackage files, 3 MB and 39 MB) are not shipped
-  with the package. They are downloaded on first use from the package's
-  GitHub release, verified with an MD5 checksum and cached with
-  `tools::R_user_dir("geoecu", "cache")`. Users can also point the package to
-  local copies with `geoecu_usar_carpeta()`.
-* Functions that need the data fail with an informative message when the
-  internet is not available. Examples that need the data are wrapped in
-  `@examplesIf geoecu_datos_disponibles()`, and the corresponding tests are
-  skipped when the data are not available, so checks do not require internet
-  access.
-* The new tests of the download and cache code do not use the internet or the
-  user's cache: they download from a local `file://` source into a temporary
-  directory set through `R_USER_CACHE_DIR`.
-* The documentation is in Spanish (`Language: es`) because the package is
-  aimed at users in Ecuador; the Title and Description are in English.
+- Review NEWS, DESCRIPTION, CITATION.cff, README, licences, data provenance
+  and example installation instructions for the final version and date.
+- Rebuild from a clean checkout with R CMD build and verify the source archive.
+  Run R CMD check --as-cran on the final tarball, including the manual, on
+  current R-devel. Include Windows, macOS and Linux. Review the current CRAN
+  check page and explain any notes.
+- Test both resolutions, missing and partial coverage, and the reverse
+  dependency pobecu from CRAN. Verify the web gallery and repeat the FHIR
+  integration script from the pobecu repository with both candidate builds.
+- Replace this draft with results for the exact final archive before upload.
+  Keep CRAN-SUBMISSION as the record of the last actual submission.

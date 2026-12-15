@@ -5,7 +5,7 @@
   archivo_ne <- "ne_50m_admin_0_countries.zip"
   archivo_osm <- "ecuador-latest.osm.pbf"
   url_ne <- "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/"
-  url_osm <- "https://download.geofabrik.de/south-america/ecuador.html"
+  url_osm <- "https://download.geofabrik.de/south-america/ecuador/index.html"
   url_esa <- "https://esa-worldcover.org/en/data-access"
   snapshot <- "8ce2700661a28ee944350e2b329bbabb58d2ff83"
   repositorio_gb <- "/wmgeolab/geoBoundaries/"

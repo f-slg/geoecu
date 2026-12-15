@@ -188,7 +188,7 @@ subset(areas, nivel == "canton")
 
 <img src="man/figures/README-osm-loja.png" width="100%" alt="Mapa de Loja con cursos de agua en azul, vías en ocre, edificios en gris y puntos de interés en verde." />
 
-Cuatro capas de OpenStreetMap provienen del mismo extracto de Ecuador, lo que permite superponerlas con un solo insumo. El mapa amplía la cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por DPA. Los edificios y puntos de interés requieren indicar al menos una provincia, cantón o parroquia. [Datos © OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright) · [Extracto de Geofabrik](https://download.geofabrik.de/south-america/ecuador.html)
+Cuatro capas de OpenStreetMap provienen del mismo extracto de Ecuador, lo que permite superponerlas con un solo insumo. El mapa amplía la cabecera cantonal de Loja. Las vías y los ríos se pueden filtrar por DPA. Los edificios y puntos de interés requieren indicar al menos una provincia, cantón o parroquia. [Datos © OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright) · [Extracto de Geofabrik](https://download.geofabrik.de/south-america/ecuador/index.html)
 
 <details>
 <summary>Ejemplo en R</summary>
@@ -377,7 +377,7 @@ ggplot(mapa) +
 
 ### Lluvia diaria promedio sobre una cuenca
 
-Con **GitHub 0.4.2.9001** y `terra`, la extracción pondera cada celda por el área que intersecta
+Con **GitHub 0.5.0-rc1** y `terra`, la extracción pondera cada celda por el área que intersecta
 H0371. La cobertura usa toda la cuenca, incluida la superficie fuera del
 ráster. Revisa `fraccion_con_datos` antes de comparar
 días o productos. Para un evento rápido, revisa la resolución temporal
