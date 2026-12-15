@@ -62,9 +62,10 @@ reference:
   - geoecu_unir
   - reubicar_galapagos
   - marco_galapagos
-- title: Cuencas e inundaciones
+- title: Cuencas, precipitación e inundaciones
   contents:
   - geoecu_cruzar_cuencas
+  - geoecu_resumir_precipitacion
   - geoecu_resumir_inundaciones
 - title: Catálogo DPA y utilidades
   contents:

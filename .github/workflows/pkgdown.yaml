@@ -30,7 +30,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::., github::f-slg/pobecu
+          extra-packages: any::pkgdown, any::xml2, local::., any::pobecu
           needs: website
 
       # Descarga previa de las capas para que los ejemplos se ejecuten en el sitio.
@@ -41,11 +41,17 @@ jobs:
         shell: Rscript {0}
 
       - name: Comprobar ejemplos del README
-        run: source("data-raw/06_validar_readme.R")
+        run: |
+          source("data-raw/06_validar_readme.R")
+          source("data-raw/23_validar_portadas.R")
         shell: Rscript {0}
 
       - name: Construir el sitio
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
+        shell: Rscript {0}
+
+      - name: Verificar enlaces locales de ambas portadas
+        run: source("data-raw/24_validar_enlaces.R")
         shell: Rscript {0}
 
       - name: Guardar sitio compilado para publicación

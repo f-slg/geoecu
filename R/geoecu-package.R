@@ -14,6 +14,8 @@
 #'   Usa [geoecu_leer()] para consultar límites y capas temáticas.
 #' * [geoecu_cruzar_cuencas()] y [geoecu_resumir_inundaciones()] calculan
 #'   superficies por país, provincia, cantón o parroquia.
+#' * [geoecu_resumir_precipitacion()] mide la lluvia media y la fracción
+#'   de una cuenca cubierta por datos válidos.
 #' * [dpa] es el catálogo de códigos y nombres; [buscar_dpa()] busca en él.
 #' * [formatear_codigo()] y [normalizar_nombre()] limpian códigos y nombres
 #'   antes de unir tablas.

@@ -43,7 +43,9 @@ Para NASA POWER, indica el CSV regional de la variable solicitada.}
 Es obligatoria para la descarga.}
 
 \item{preliminar}{Indica si se usa CHIRPS preliminar para fechas
-recientes. Por defecto se consulta la serie final.}
+recientes. Por defecto se descarga la serie final. Con \code{archivo}, se
+deduce del nombre si se omite. Para archivos renombrados, indica
+\code{TRUE} si el producto es preliminar o \code{FALSE} si es final.}
 
 \item{recortar}{Si es \code{TRUE}, recorta las capas vectoriales temáticas al
 límite de CONALI y conserva sus atributos. Sin filtros se usa el límite
@@ -117,6 +119,17 @@ a 2 m, con doce capas mensuales y el período de la fuente en el atributo
 \code{periodo_climatologico}. CHIRPS v3 sat estima precipitación diaria en mm
 a 0,05 grados. Su distribución dentro de cada grupo de cinco días se
 deriva de IMERG. Estas capas se leen con el paquete opcional \code{terra}.
+\code{\link[=geoecu_resumir_precipitacion]{geoecu_resumir_precipitacion()}} calcula la media y la cobertura de
+una cuenca a partir de una capa de precipitación.
+
+Para un GeoTIFF local de CHIRPS, se reconocen los nombres
+\code{chirps-v3.0.sat.AAAA.MM.DD.tif} (final) y
+\code{chirps-v3.0.prelim.AAAA.MM.DD.tif} (preliminar). La fecha indicada en
+el nombre, el GeoTIFF y los argumentos debe coincidir si se dispone de
+varias fuentes. Un \code{preliminar} explícito debe concordar con el nombre.
+Consulta la fecha con \code{terra::time(x)} y el producto con
+\code{attr(x, "producto_chirps")} (\code{"prelim"} o \code{"final"}). Si se desconoce
+alguno de estos datos, su valor es \code{NA}.
 }
 \examples{
 geoecu_capas()
