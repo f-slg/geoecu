@@ -1,5 +1,12 @@
 # geoecu 0.5.0
 
+## Resubmission
+
+This is a resubmission. In response to the review by Uwe Ligges on
+20 December 2026, the relative link to README.en.md in README.md (a file
+excluded from the package) has been replaced by its absolute URL on GitHub.
+No other changes.
+
 ## Submission
 
 This is a minor release of 'geoecu' (0.4.2 -> 0.5.0). The administrative
@@ -55,8 +62,7 @@ https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_129_Llu
 ## Reverse dependencies
 
 'pobecu' (Suggests geoecu): version 0.4.0 from CRAN passes R CMD check with
-geoecu 0.5.0. An update of 'pobecu' is submitted at the same time; the two
-packages can be processed in any order.
+geoecu 0.5.0. 'pobecu' 0.5.0, submitted at the same time, is already on CRAN.
 
 ## Notes for the reviewers
 

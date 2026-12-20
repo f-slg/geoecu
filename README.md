@@ -17,7 +17,7 @@ o de tu propia tabla. Los datos cubren Ecuador continental y Galápagos.
 [Uniones DPA](#consultas-y-unión-con-datos-propios) · [Capas temáticas](#catálogo-de-capas-y-modos-de-acceso) ·
 [Cuencas y precipitación](#cuencas-y-precipitación) · [Inundaciones](#cruce-nacional-de-inundaciones) ·
 [QGIS](#recortar-capas-y-exportarlas-a-qgis) · [Galería](#galería-de-mapas-y-código-reproducible) ·
-[English](README.en.md)
+[English](https://github.com/f-slg/geoecu/blob/main/README.en.md)
 
 ![Ecuador por regiones naturales, cantones y parroquias, con Galápagos en recuadros.](man/figures/README-niveles.png)
 
