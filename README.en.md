@@ -22,15 +22,15 @@ The data cover mainland Ecuador and the Galápagos Islands.
 
 ## Version scope
 
-**Release candidate 0.5.0-rc1** is available on GitHub for testing.
-R displays `0.4.99.1` so the final `0.5.0` will sort above this build.
-The stable release on CRAN is `0.4.2`.
+The current version is **0.5.0**. The table shows the version in which each
+feature became available. Run `packageVersion("geoecu")` to see the one you
+have installed.
 
 | Version | What you can do | First example |
 | --- | --- | --- |
-| **CRAN 0.4.2** | Read CONALI boundaries as `sf` objects, clean and update DPA codes, join indicators, and make maps with a Galápagos inset. | [First map of Loja](#first-map) |
-| **CRAN 0.4.2 + pobecu 0.4.0** | Join official population and surface area for the same territorial unit. | [Density in Cotopaxi](#join-population-projections-to-canton-boundaries) |
-| **GitHub 0.5.0-rc1** | Inspect the layer catalogue, read the national boundary, select a parish, clip thematic layers, calculate watershed rainfall and coverage, and summarise flood susceptibility. | [Thematic layers and access](#thematic-layers) |
+| **0.4.2** | Read CONALI boundaries as `sf` objects, clean and update DPA codes, join indicators, and make maps with a Galápagos inset. | [First map of Loja](#first-map) |
+| **0.4.2 + pobecu 0.4.0** | Join official population and surface area for the same territorial unit. | [Density in Cotopaxi](#join-population-projections-to-canton-boundaries) |
+| **0.5.0** | Inspect the layer catalogue, read the national boundary, select a parish, clip thematic layers, calculate watershed rainfall and coverage, and summarise flood susceptibility. | [Thematic layers and access](#thematic-layers) |
 
 Vector layers are `sf` objects. Raster readers return `SpatRaster` objects
 and require `terra`.
@@ -44,14 +44,14 @@ install.packages("geoecu")
 ```
 
 <details>
-<summary><strong>Test the release candidate and thematic layers</strong></summary>
+<summary><strong>Thematic layers and development version</strong></summary>
 
-The development version adds hydrology, climate, land cover, health facility and
+Version 0.5.0 adds hydrology, climate, land cover, health facility and
 flood susceptibility layers.
 
 ```r
 install.packages("remotes")
-remotes::install_github("f-slg/geoecu", ref = "v0.5.0-rc1")
+remotes::install_github("f-slg/geoecu", ref = "main")
 
 # Required for raster layers
 install.packages("terra")
@@ -103,7 +103,7 @@ from the high-resolution data.
 
 ### Look up La Victoria by name or parish code
 
-This example uses `geoecu_leer()` from **GitHub 0.5.0-rc1**. With CRAN 0.4.2,
+This example uses `geoecu_leer()`, available since **0.5.0**. With 0.4.2,
 read the high-resolution layer with `read_parroquias(canton = "Pujilí",
 resolucion = "alta")` and select `dpa_parroq == "050455"`.
 
@@ -210,7 +210,7 @@ flood susceptibility overlays and review of MSP codes.
 
 ## Thematic layers
 
-In the development version, `geoecu_capas()` lists sources, dates, coverage
+Since version 0.5.0, `geoecu_capas()` lists sources, dates, coverage
 and local availability. `geoecu_leer()` reads the selected layer.
 
 | Layer | Typical access | Scale or coverage |
@@ -249,7 +249,7 @@ subset(layers, capa %in% c("cuencas_mae_n5", "precipitacion_chirps",
 
 ### Measure watershed area by canton
 
-**GitHub 0.5.0-rc1.** The example can download the MAE watershed layer. The H0371 results require the pilot's own GeoPackage.
+**0.5.0.** The example can download the MAE watershed layer. The H0371 results require the pilot's own GeoPackage.
 
 `geoecu_cruzar_cuencas()` accepts polygons with a defined CRS and unique
 IDs. It returns intersection area, total watershed area and its share for
@@ -278,7 +278,7 @@ as its unique ID. [Pilot inputs and methods](https://f-slg.github.io/geoecu/arti
 
 ### Compute area-weighted mean rainfall
 
-**GitHub 0.5.0-rc1 + terra.** Run this example from the repository root with the pilot GeoPackage and the dated CHIRPS raster.
+**0.5.0 + terra.** Run this example from the repository root with the pilot GeoPackage and the dated CHIRPS raster.
 
 Use the pilot GeoPackage and the December 5, 2026 preliminary CHIRPS v3 sat
 GeoTIFF, following the linked pilot instructions. Weight rainfall by the
@@ -326,7 +326,7 @@ before interpreting differences as coordinate errors.
 
 ### Summarize susceptibility classes in a selected territory
 
-**GitHub 0.5.0-rc1 + local MAG file.** The example reads a copy of the provider's map.
+**0.5.0 + local MAG file.** The example reads a copy of the provider's map.
 
 The MAG 2024 map covers mainland Ecuador at 1:25,000. Supply the official
 ZIP, select a territory, and check the area and percentage for each class,
@@ -355,7 +355,7 @@ that differences can be reviewed. [Workflow and outputs](https://f-slg.github.io
 
 ## Clip layers and export them to QGIS
 
-**GitHub 0.5.0-rc1 + local OSM extract.** Clip OpenStreetMap waterways to
+**0.5.0 + local OSM extract.** Clip OpenStreetMap waterways to
 Montalvo using a local Geofabrik PBF. Both
 layers use EPSG:32717.
 

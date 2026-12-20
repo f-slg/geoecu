@@ -1,38 +1,68 @@
-# Preparation for geoecu 0.5.0
+# geoecu 0.5.0
 
-This is a working draft. GitHub v0.5.0-rc1 uses the numeric R version
-0.4.99.1. Do not upload that tarball as 0.5.0.
+## Submission
 
-## Timing
+This is a minor release of 'geoecu' (0.4.2 -> 0.5.0). The administrative
+boundaries and their data release (`datos-v0.3.0`) are unchanged.
 
-The 0.4.2 submission on 2026-11-14 indicated a pause of several months.
-February 2027 is the proposed review window, subject to current CRAN
-policies, outstanding feedback and the release checks below.
-[Previous comments](https://github.com/f-slg/geoecu/blob/0340190b59dd5defa0c121444a59bbb8b0903629/cran-comments.md)
+## Reason for requesting an exception to the update frequency
 
-## Changes from 0.4.2
+I apologise for this early update. Version 0.4.2 was published on 14 November
+2026, and in that submission I wrote that no other update was planned for the
+coming months. That submission also mentioned the El Niño alert. The situation
+has since worsened, and I ask you to consider an exception.
 
-This release extends the layer catalogue and readers, adds watershed
-intersections with administrative units, and summarises flood susceptibility
-and area-weighted rainfall. Rainfall coverage uses the full watershed,
-including parts that fall outside the raster.
+Ecuador is going through a national emergency caused by El Niño. The risk
+management authority (SNGR) declared a nationwide red alert on 29 August 2026
+(Resolution SNGR-238-2026) and a 90-day state of national emergency on
+13 December 2026. Its situation report 129 counted 105,089 people affected
+by 6 December, and the ERFEN committee expects the event to remain active in
+the first months of 2027.
 
-The CONALI data release datos-v0.3.0 is unchanged. Administrative layers
-are verified and cached on first use. Thematic products retain their source
-licences. External rasters and the detailed gallery inputs are not shipped.
-Raster operations require terra from Suggests. Synthetic tests of rainfall
-and coverage run without downloading observations or using a server.
+This release adds the functions that this situation calls for:
 
-## Final checks for the maintainer
+* area of each province, canton and parish by flood susceptibility class
+  (Ministry of Agriculture map, 2024);
+* area-weighted rainfall by watershed, reporting how much of the watershed
+  has data, so that partial coverage is not read as low rainfall;
+* area of each watershed within each administrative unit.
 
-- Review NEWS, DESCRIPTION, CITATION.cff, README, licences, data provenance
-  and example installation instructions for the final version and date.
-- Rebuild from a clean checkout with R CMD build and verify the source archive.
-  Run R CMD check --as-cran on the final tarball, including the manual, on
-  current R-devel. Include Windows, macOS and Linux. Review the current CRAN
-  check page and explain any notes.
-- Test both resolutions, missing and partial coverage, and the reverse
-  dependency pobecu from CRAN. Verify the web gallery and repeat the FHIR
-  integration script from the pobecu repository with both candidate builds.
-- Replace this draft with results for the exact final archive before upload.
-  Keep CRAN-SUBMISSION as the record of the last actual submission.
+They can help health and risk management teams to identify exposed
+territories and to decide where to send limited resources while the emergency
+lasts. Waiting until the usual interval has passed would make them available
+after much of the rainy season. I will respect your decision if you prefer
+that the update waits.
+
+I do not plan further updates for at least six months, except for fixes
+requested by CRAN.
+
+Situation report 129 (SNGR, in Spanish):
+https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_129_Lluvias_29082026_al_06122026_19h00.pdf
+
+## Test environments
+
+* Local: Ubuntu 26.04, R 4.5.2, `R CMD check --as-cran --run-donttest` on the
+  submitted tarball, including the PDF manual.
+* GitHub Actions: Windows, macOS and Ubuntu (R release) and Ubuntu (R-devel).
+
+## R CMD check results
+
+0 errors | 0 warnings | 1 note
+
+* Possibly invalid URL https://orcid.org/0000-0001-5077-1522 (403). The ORCID
+  iD is valid; the site rejects automated requests.
+
+## Reverse dependencies
+
+'pobecu' (Suggests geoecu): version 0.4.0 from CRAN passes R CMD check with
+geoecu 0.5.0. An update of 'pobecu' is submitted at the same time; the two
+packages can be processed in any order.
+
+## Notes for the reviewers
+
+* Data are not shipped with the package. They are downloaded on first use,
+  verified and cached with `tools::R_user_dir("geoecu", "cache")`. Examples and
+  tests that need them are conditional, so checks do not require the internet.
+* 'terra' is in Suggests and is only needed for raster layers.
+* Documentation is in Spanish (Language: es); Title and Description are in
+  English.
