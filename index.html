@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geoecu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.99.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,14 +68,14 @@
 <!-- badges: start -->
 
 <p>Lee los límites de CONALI como objetos <code>sf</code> y usa los códigos de la División Político-Administrativa (DPA) para unirlos con indicadores de población, salud o de tu propia tabla. Los datos cubren Ecuador continental y Galápagos.</p>
-<p><a href="#alcance-de-las-versiones">Versiones</a> · <a href="#instalaci%C3%B3n">Instalación</a> · <a href="#prueba-la-versi%C3%B3n-de-github-antes-de-cran">Nota técnica</a> · <a href="#primer-mapa-en-rstudio">Primer mapa</a> · <a href="#consultas-y-uni%C3%B3n-con-datos-propios">Uniones DPA</a> · <a href="#cat%C3%A1logo-de-capas-y-modos-de-acceso">Capas temáticas</a> · <a href="#cuencas-y-precipitaci%C3%B3n">Cuencas y precipitación</a> · <a href="#cruce-nacional-de-inundaciones">Inundaciones</a> · <a href="#recortar-capas-y-exportarlas-a-qgis">QGIS</a> · <a href="#galer%C3%ADa-de-mapas-y-c%C3%B3digo-reproducible">Galería</a> · <a href="README.en.html">English</a></p>
+<p><a href="#alcance-de-las-versiones">Versiones</a> · <a href="#instalaci%C3%B3n">Instalación</a> · <a href="#prueba-la-versi%C3%B3n-de-github-antes-de-cran">Nota técnica</a> · <a href="#primer-mapa-en-rstudio">Primer mapa</a> · <a href="#consultas-y-uni%C3%B3n-con-datos-propios">Uniones DPA</a> · <a href="#cat%C3%A1logo-de-capas-y-modos-de-acceso">Capas temáticas</a> · <a href="#cuencas-y-precipitaci%C3%B3n">Cuencas y precipitación</a> · <a href="#cruce-nacional-de-inundaciones">Inundaciones</a> · <a href="#recortar-capas-y-exportarlas-a-qgis">QGIS</a> · <a href="#galer%C3%ADa-de-mapas-y-c%C3%B3digo-reproducible">Galería</a> · <a href="https://github.com/f-slg/geoecu/blob/main/README.en.md" class="external-link">English</a></p>
 <div class="float">
 <img src="reference/figures/README-niveles.png" alt="Ecuador por regiones naturales, cantones y parroquias, con Galápagos en recuadros."><div class="figcaption">Ecuador por regiones naturales, cantones y parroquias, con Galápagos en recuadros.</div>
 </div>
 <div class="section level2">
 <h2 id="alcance-de-las-versiones">Alcance de las versiones<a class="anchor" aria-label="anchor" href="#alcance-de-las-versiones"></a>
 </h2>
-<p><strong>La candidata 0.5.0-rc1</strong> está disponible para pruebas en GitHub. R muestra <code>0.4.99.1</code> para que la versión final <code>0.5.0</code> se reconozca como una actualización. La versión estable en CRAN es <code>0.4.2</code>.</p>
+<p>La versión actual es la <strong>0.5.0</strong>. La tabla indica desde qué versión está disponible cada función. Con <code>packageVersion("geoecu")</code> compruebas la que tienes instalada.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -89,17 +89,17 @@
 </tr></thead>
 <tbody>
 <tr>
-<td><strong>CRAN 0.4.2</strong></td>
+<td><strong>0.4.2</strong></td>
 <td>Leer límites de CONALI como objetos <code>sf</code>, buscar y actualizar códigos DPA, unir indicadores y preparar mapas con Galápagos.</td>
 <td><a href="#primer-mapa-en-rstudio">Mapa de Loja</a></td>
 </tr>
 <tr>
-<td><strong>CRAN 0.4.2 + pobecu 0.4.0</strong></td>
+<td><strong>0.4.2 + pobecu 0.4.0</strong></td>
 <td>Unir la población oficial y la superficie de la misma unidad territorial.</td>
 <td><a href="#unir-poblaci%C3%B3n-y-l%C3%ADmites-cantonales">Densidad en Cotopaxi</a></td>
 </tr>
 <tr>
-<td><strong>GitHub 0.5.0-rc1</strong></td>
+<td><strong>0.5.0</strong></td>
 <td>Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, medir lluvia y cobertura por cuenca y resumir susceptibilidad a inundaciones.</td>
 <td><a href="#cat%C3%A1logo-de-capas-y-modos-de-acceso">Capas y modos de acceso</a></td>
 </tr>
@@ -113,11 +113,11 @@
 <p>En la consola de R o RStudio, instala la edición de CRAN para trabajar con los límites, el catálogo DPA y las funciones de unión y cartografía.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"geoecu"</span><span class="op">)</span></span></code></pre></div>
-<details><summary><strong>Probar la candidata y sus capas temáticas</strong>
-</summary><p>La versión de desarrollo añade capas de hidrografía y clima, cobertura del suelo, establecimientos de salud y análisis de susceptibilidad a inundaciones.</p>
+<details><summary><strong>Capas temáticas y versión de desarrollo</strong>
+</summary><p>La versión 0.5.0 añade capas de hidrografía y clima, cobertura del suelo, establecimientos de salud y análisis de susceptibilidad a inundaciones.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"f-slg/geoecu"</span>, ref <span class="op">=</span> <span class="st">"v0.5.0-rc1"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"f-slg/geoecu"</span>, ref <span class="op">=</span> <span class="st">"main"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Para leer rásteres</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"terra"</span><span class="op">)</span></span></code></pre></div>
@@ -165,7 +165,7 @@
 <div class="section level3">
 <h3 id="reproduce-la-consulta-de-la-victoria">Reproduce la consulta de La Victoria<a class="anchor" aria-label="anchor" href="#reproduce-la-consulta-de-la-victoria"></a>
 </h3>
-<p>Este ejemplo usa <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code>, disponible en <strong>GitHub 0.5.0-rc1</strong>. Con CRAN 0.4.2 puedes obtener la misma geometría con <code>read_parroquias(canton = "Pujilí", resolucion = "alta")</code> y filtrar por <code>dpa_parroq == "050455"</code>.</p>
+<p>Este ejemplo usa <code><a href="reference/geoecu_capas.html">geoecu_leer()</a></code>, disponible desde la versión <strong>0.5.0</strong>. Con 0.4.2 puedes obtener la misma geometría con <code>read_parroquias(canton = "Pujilí", resolucion = "alta")</code> y filtrar por <code>dpa_parroq == "050455"</code>.</p>
 <p>El nombre de una parroquia puede repetirse. Delimita la búsqueda con el cantón o consulta por código. Las dos consultas siguientes devuelven la misma unidad.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
@@ -241,7 +241,7 @@
 <div class="section level2">
 <h2 id="catálogo-de-capas-y-modos-de-acceso">Catálogo de capas y modos de acceso<a class="anchor" aria-label="anchor" href="#cat%C3%A1logo-de-capas-y-modos-de-acceso"></a>
 </h2>
-<p>En la versión de desarrollo, <code><a href="reference/geoecu_capas.html">geoecu_capas()</a></code> muestra la fuente, su fecha, la cobertura y la disponibilidad local sin iniciar descargas.</p>
+<p>Desde la versión 0.5.0, <code><a href="reference/geoecu_capas.html">geoecu_capas()</a></code> muestra la fuente, su fecha, la cobertura y la disponibilidad local sin iniciar descargas.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -346,7 +346,7 @@
 <div class="section level3">
 <h3 id="medir-cuánto-de-una-cuenca-queda-en-cada-cantón">Medir cuánto de una cuenca queda en cada cantón<a class="anchor" aria-label="anchor" href="#medir-cu%C3%A1nto-de-una-cuenca-queda-en-cada-cant%C3%B3n"></a>
 </h3>
-<p><strong>GitHub 0.5.0-rc1.</strong> El primer bloque puede descargar la capa de cuencas MAE. El resultado del piloto H0371 requiere su GeoPackage específico.</p>
+<p><strong>0.5.0.</strong> El primer bloque puede descargar la capa de cuencas MAE. El resultado del piloto H0371 requiere su GeoPackage específico.</p>
 <p><code><a href="reference/geoecu_cruzar_cuencas.html">geoecu_cruzar_cuencas()</a></code> recibe polígonos <code>sf</code> con CRS definido e identificadores únicos. Devuelve el área de la intersección, el área total de la cuenca y su porcentaje por código DPA. El siguiente bloque usa las unidades del MAE que intersectan Los Ríos y cruza sus polígonos completos.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
@@ -364,7 +364,7 @@ Ver el mapa de cuencas y el cruce cantonal
 <div class="section level3">
 <h3 id="estimar-la-lluvia-media-sobre-una-cuenca">Estimar la lluvia media sobre una cuenca<a class="anchor" aria-label="anchor" href="#estimar-la-lluvia-media-sobre-una-cuenca"></a>
 </h3>
-<p><strong>GitHub 0.5.0-rc1 + terra.</strong> Ejecuta el código desde la raíz del repositorio. Este ejemplo usa el GeoPackage preliminar del piloto y CHIRPS v3 sat preliminar del <strong>5 de diciembre de 2026</strong>. Descarga o genera ambos insumos siguiendo el enlace anterior. <code>terra::extract(exact = TRUE)</code> calcula la fracción de cada celda que cae en el polígono. Se multiplica esa fracción por el área de la celda para ponderar la lluvia.</p>
+<p><strong>0.5.0 + terra.</strong> Ejecuta el código desde la raíz del repositorio. Este ejemplo usa el GeoPackage preliminar del piloto y CHIRPS v3 sat preliminar del <strong>5 de diciembre de 2026</strong>. Descarga o genera ambos insumos siguiendo el enlace anterior. <code>terra::extract(exact = TRUE)</code> calcula la fracción de cada celda que cae en el polígono. Se multiplica esa fracción por el área de la celda para ponderar la lluvia.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
@@ -389,7 +389,7 @@ Ver el mapa de cuencas y el cruce cantonal
 <div class="section level3">
 <h3 id="resumir-superficies-con-el-mapa-del-mag">Resumir superficies con el mapa del MAG<a class="anchor" aria-label="anchor" href="#resumir-superficies-con-el-mapa-del-mag"></a>
 </h3>
-<p><strong>GitHub 0.5.0-rc1 + archivo MAG local.</strong> El mapa de susceptibilidad del MAG (2024, escala 1:25.000) cubre Ecuador continental. Coloca el ZIP oficial en la ruta que indiques y selecciona el territorio. La función devuelve superficies y porcentajes por clase. Consulta las categorías sin cobertura antes de comparar territorios.</p>
+<p><strong>0.5.0 + archivo MAG local.</strong> El mapa de susceptibilidad del MAG (2024, escala 1:25.000) cubre Ecuador continental. Coloca el ZIP oficial en la ruta que indiques y selecciona el territorio. La función devuelve superficies y porcentajes por clase. Consulta las categorías sin cobertura antes de comparar territorios.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
@@ -409,7 +409,7 @@ Ver los cruces por provincia
 <div class="section level2">
 <h2 id="recortar-capas-y-exportarlas-a-qgis">Recortar capas y exportarlas a QGIS<a class="anchor" aria-label="anchor" href="#recortar-capas-y-exportarlas-a-qgis"></a>
 </h2>
-<p><strong>GitHub 0.5.0-rc1 + extracto OSM local.</strong> El ejemplo usa los límites de Montalvo y los ríos de OpenStreetMap. <code>archivo</code> permite usar el PBF ecuatoriano de Geofabrik que ya descargaste. Ambas capas se escriben con el mismo CRS proyectado (EPSG:32717).</p>
+<p><strong>0.5.0 + extracto OSM local.</strong> El ejemplo usa los límites de Montalvo y los ríos de OpenStreetMap. <code>archivo</code> permite usar el PBF ecuatoriano de Geofabrik que ya descargaste. Ambas capas se escriben con el mismo CRS proyectado (EPSG:32717).</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
@@ -456,7 +456,7 @@ Ver los cruces por provincia
 </tr>
 </tbody>
 </table>
-<p>Desde la raíz del repositorio, con la versión de desarrollo instalada y los insumos preparados, puedes comprobar sus huellas antes de generar una figura.</p>
+<p>Desde la raíz del repositorio, con geoecu 0.5.0 o posterior instalado y los insumos preparados, puedes comprobar sus huellas antes de generar una figura.</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="ex">Rscript</span> data-raw/21_figuras_tematicas.R clima <span class="at">--salida</span><span class="op">=</span>mis_mapas <span class="at">--verificar-insumos</span></span></code></pre></div>
 <p><a href="https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv" class="external-link">Registro de insumos</a> · <a href="https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#reproducir-los-mismos-mapas-en-r" class="external-link">Instrucciones para reproducir las figuras</a></p>
 <p>Abre una colección para ver sus mapas. Las simulaciones de H0371 permiten explorar cómo cambia el caudal al variar la lluvia supuesta.</p>

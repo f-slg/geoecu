@@ -17,7 +17,7 @@ precipitación](#cuencas-y-precipitaci%C3%B3n) ·
 [Inundaciones](#cruce-nacional-de-inundaciones) ·
 [QGIS](#recortar-capas-y-exportarlas-a-qgis) ·
 [Galería](#galer%C3%ADa-de-mapas-y-c%C3%B3digo-reproducible) ·
-[English](https://f-slg.github.io/geoecu/README.en.md)
+[English](https://github.com/f-slg/geoecu/blob/main/README.en.md)
 
 ![Ecuador por regiones naturales, cantones y parroquias, con Galápagos
 en recuadros.](reference/figures/README-niveles.png)
@@ -27,15 +27,15 @@ recuadros.
 
 ## Alcance de las versiones
 
-**La candidata 0.5.0-rc1** está disponible para pruebas en GitHub. R
-muestra `0.4.99.1` para que la versión final `0.5.0` se reconozca como
-una actualización. La versión estable en CRAN es `0.4.2`.
+La versión actual es la **0.5.0**. La tabla indica desde qué versión
+está disponible cada función. Con `packageVersion("geoecu")` compruebas
+la que tienes instalada.
 
 | Disponible en | Qué puedes hacer | Primer ejemplo |
 |----|----|----|
-| **CRAN 0.4.2** | Leer límites de CONALI como objetos `sf`, buscar y actualizar códigos DPA, unir indicadores y preparar mapas con Galápagos. | [Mapa de Loja](#primer-mapa-en-rstudio) |
-| **CRAN 0.4.2 + pobecu 0.4.0** | Unir la población oficial y la superficie de la misma unidad territorial. | [Densidad en Cotopaxi](#unir-poblaci%C3%B3n-y-l%C3%ADmites-cantonales) |
-| **GitHub 0.5.0-rc1** | Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, medir lluvia y cobertura por cuenca y resumir susceptibilidad a inundaciones. | [Capas y modos de acceso](#cat%C3%A1logo-de-capas-y-modos-de-acceso) |
+| **0.4.2** | Leer límites de CONALI como objetos `sf`, buscar y actualizar códigos DPA, unir indicadores y preparar mapas con Galápagos. | [Mapa de Loja](#primer-mapa-en-rstudio) |
+| **0.4.2 + pobecu 0.4.0** | Unir la población oficial y la superficie de la misma unidad territorial. | [Densidad en Cotopaxi](#unir-poblaci%C3%B3n-y-l%C3%ADmites-cantonales) |
+| **0.5.0** | Consultar el catálogo, leer el límite nacional, filtrar parroquias, recortar capas temáticas, medir lluvia y cobertura por cuenca y resumir susceptibilidad a inundaciones. | [Capas y modos de acceso](#cat%C3%A1logo-de-capas-y-modos-de-acceso) |
 
 Una capa vectorial se puede inspeccionar con
 [`sf::st_geometry_type()`](https://r-spatial.github.io/sf/reference/st_geometry_type.html).
@@ -51,16 +51,16 @@ con los límites, el catálogo DPA y las funciones de unión y cartografía.
 install.packages("geoecu")
 ```
 
-**Probar la candidata y sus capas temáticas**
+**Capas temáticas y versión de desarrollo**
 
-La versión de desarrollo añade capas de hidrografía y clima, cobertura
-del suelo, establecimientos de salud y análisis de susceptibilidad a
+La versión 0.5.0 añade capas de hidrografía y clima, cobertura del
+suelo, establecimientos de salud y análisis de susceptibilidad a
 inundaciones.
 
 ``` r
 
 install.packages("remotes")
-remotes::install_github("f-slg/geoecu", ref = "v0.5.0-rc1")
+remotes::install_github("f-slg/geoecu", ref = "main")
 
 # Para leer rásteres
 install.packages("terra")
@@ -115,10 +115,9 @@ resolución alta.
 
 Este ejemplo usa
 [`geoecu_leer()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md),
-disponible en **GitHub 0.5.0-rc1**. Con CRAN 0.4.2 puedes obtener la
-misma geometría con
-`read_parroquias(canton = "Pujilí", resolucion = "alta")` y filtrar por
-`dpa_parroq == "050455"`.
+disponible desde la versión **0.5.0**. Con 0.4.2 puedes obtener la misma
+geometría con `read_parroquias(canton = "Pujilí", resolucion = "alta")`
+y filtrar por `dpa_parroq == "050455"`.
 
 El nombre de una parroquia puede repetirse. Delimita la búsqueda con el
 cantón o consulta por código. Las dos consultas siguientes devuelven la
@@ -260,7 +259,7 @@ Ríos.](reference/figures/README-nota-tecnica.jpg)
 
 ## Catálogo de capas y modos de acceso
 
-En la versión de desarrollo,
+Desde la versión 0.5.0,
 [`geoecu_capas()`](https://f-slg.github.io/geoecu/reference/geoecu_capas.md)
 muestra la fuente, su fecha, la cobertura y la disponibilidad local sin
 iniciar descargas.
@@ -310,9 +309,8 @@ subset(capas, capa %in% c("cuencas_mae_n5", "precipitacion_chirps",
 
 ### Medir cuánto de una cuenca queda en cada cantón
 
-**GitHub 0.5.0-rc1.** El primer bloque puede descargar la capa de
-cuencas MAE. El resultado del piloto H0371 requiere su GeoPackage
-específico.
+**0.5.0.** El primer bloque puede descargar la capa de cuencas MAE. El
+resultado del piloto H0371 requiere su GeoPackage específico.
 
 [`geoecu_cruzar_cuencas()`](https://f-slg.github.io/geoecu/reference/geoecu_cruzar_cuencas.md)
 recibe polígonos `sf` con CRS definido e identificadores únicos.
@@ -345,13 +343,12 @@ la cuenca H0371 por cantón.](reference/figures/README-hidrografia.png)
 
 ### Estimar la lluvia media sobre una cuenca
 
-**GitHub 0.5.0-rc1 + terra.** Ejecuta el código desde la raíz del
-repositorio. Este ejemplo usa el GeoPackage preliminar del piloto y
-CHIRPS v3 sat preliminar del **5 de diciembre de 2026**. Descarga o
-genera ambos insumos siguiendo el enlace anterior.
-`terra::extract(exact = TRUE)` calcula la fracción de cada celda que cae
-en el polígono. Se multiplica esa fracción por el área de la celda para
-ponderar la lluvia.
+**0.5.0 + terra.** Ejecuta el código desde la raíz del repositorio. Este
+ejemplo usa el GeoPackage preliminar del piloto y CHIRPS v3 sat
+preliminar del **5 de diciembre de 2026**. Descarga o genera ambos
+insumos siguiendo el enlace anterior. `terra::extract(exact = TRUE)`
+calcula la fracción de cada celda que cae en el polígono. Se multiplica
+esa fracción por el área de la celda para ponderar la lluvia.
 
 ``` r
 
@@ -404,11 +401,11 @@ territorio](https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#susceptibilida
 
 ### Resumir superficies con el mapa del MAG
 
-**GitHub 0.5.0-rc1 + archivo MAG local.** El mapa de susceptibilidad del
-MAG (2024, escala 1:25.000) cubre Ecuador continental. Coloca el ZIP
-oficial en la ruta que indiques y selecciona el territorio. La función
-devuelve superficies y porcentajes por clase. Consulta las categorías
-sin cobertura antes de comparar territorios.
+**0.5.0 + archivo MAG local.** El mapa de susceptibilidad del MAG (2024,
+escala 1:25.000) cubre Ecuador continental. Coloca el ZIP oficial en la
+ruta que indiques y selecciona el territorio. La función devuelve
+superficies y porcentajes por clase. Consulta las categorías sin
+cobertura antes de comparar territorios.
 
 ``` r
 
@@ -441,10 +438,10 @@ provincia.](reference/figures/README-exposicion.png)
 
 ## Recortar capas y exportarlas a QGIS
 
-**GitHub 0.5.0-rc1 + extracto OSM local.** El ejemplo usa los límites de
-Montalvo y los ríos de OpenStreetMap. `archivo` permite usar el PBF
-ecuatoriano de Geofabrik que ya descargaste. Ambas capas se escriben con
-el mismo CRS proyectado (EPSG:32717).
+**0.5.0 + extracto OSM local.** El ejemplo usa los límites de Montalvo y
+los ríos de OpenStreetMap. `archivo` permite usar el PBF ecuatoriano de
+Geofabrik que ya descargaste. Ambas capas se escriben con el mismo CRS
+proyectado (EPSG:32717).
 
 ``` r
 
@@ -481,7 +478,7 @@ figuras](https://github.com/f-slg/geoecu/blob/main/data-raw/insumos-galeria.csv)
 | [Casos de uso](https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#casos-de-uso-paso-a-paso) | Inventario MSP, lluvia promedio en una cuenca y exportación de capas a QGIS. |
 | [Galería web](https://f-slg.github.io/geoecu/articles/galeria.html) | Mapas y ejemplos con las capas del paquete. |
 
-Desde la raíz del repositorio, con la versión de desarrollo instalada y
+Desde la raíz del repositorio, con geoecu 0.5.0 o posterior instalado y
 los insumos preparados, puedes comprobar sus huellas antes de generar
 una figura.
 

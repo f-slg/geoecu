@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geoecu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.99.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -287,7 +287,7 @@ Ejemplo en R
 </div>
 <div class="section level2">
 <h2 id="reproducir-los-mismos-mapas-en-r">Reproducir los mismos mapas en R<a class="anchor" aria-label="anchor" href="#reproducir-los-mismos-mapas-en-r"></a></h2>
-<p>El generador utiliza los mismos datos, tamaños en pulgadas, resolución, paletas, leyendas y extensiones que las figuras publicadas. Ejecuta desde la raíz del repositorio con la versión de desarrollo instalada. Puedes guardar los PNG en otra carpeta para compararlos con los que están en <code>man/figures/</code>. <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Insumos de cada figura</a></p>
+<p>El generador utiliza los mismos datos, tamaños en pulgadas, resolución, paletas, leyendas y extensiones que las figuras publicadas. Ejecuta desde la raíz del repositorio con geoecu 0.5.0 o posterior instalado. Puedes guardar los PNG en otra carpeta para compararlos con los que están en <code>man/figures/</code>. <a href="https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas">Insumos de cada figura</a></p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"data-raw/21_figuras_tematicas.R"</span>, encoding <span class="op">=</span> <span class="st">"UTF-8"</span><span class="op">)</span></span>
 <span><span class="va">png</span> <span class="op">&lt;-</span> <span class="fu">figuras_tematicas</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"referencias"</span>, <span class="st">"h0371-exposicion"</span><span class="op">)</span>, salida <span class="op">=</span> <span class="st">"mis_mapas"</span>,</span>
@@ -366,7 +366,7 @@ Ejemplo en R
 </div>
 <div class="section level3">
 <h3 id="lluvia-diaria-promedio-sobre-una-cuenca">Lluvia diaria promedio sobre una cuenca<a class="anchor" aria-label="anchor" href="#lluvia-diaria-promedio-sobre-una-cuenca"></a></h3>
-<p>Con <strong>GitHub 0.5.0-rc1</strong> y <code>terra</code>, la extracción pondera cada celda por el área que intersecta H0371. La cobertura usa toda la cuenca, incluida la superficie fuera del ráster. Revisa <code>fraccion_con_datos</code> antes de comparar días o productos. Para un evento rápido, revisa la resolución temporal de las series y compárala con las observaciones del INAMHI. <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">Insumos del piloto</a></p>
+<p>Con <strong>0.5.0</strong> y <code>terra</code>, la extracción pondera cada celda por el área que intersecta H0371. La cobertura usa toda la cuenca, incluida la superficie fuera del ráster. Revisa <code>fraccion_con_datos</code> antes de comparar días o productos. Para un evento rápido, revisa la resolución temporal de las series y compárala con las observaciones del INAMHI. <a href="https://f-slg.github.io/geoecu/articles/datos.html#piloto-h0371">Insumos del piloto</a></p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://f-slg.github.io/geoecu/">geoecu</a></span><span class="op">)</span></span>
 <span></span>
