@@ -293,7 +293,7 @@ El reservorio lineal usa totales de cinco días. En la evaluación de 2016 el er
 
 El generador utiliza los mismos datos, tamaños en pulgadas, resolución,
 paletas, leyendas y extensiones que las figuras publicadas. Ejecuta
-desde la raíz del repositorio con la versión de desarrollo instalada.
+desde la raíz del repositorio con geoecu 0.5.0 o posterior instalado.
 Puedes guardar los PNG en otra carpeta para compararlos con los que
 están en `man/figures/`.
 [Insumos de cada figura](https://f-slg.github.io/geoecu/articles/datos.html#figuras-tematicas)
@@ -377,7 +377,7 @@ ggplot(mapa) +
 
 ### Lluvia diaria promedio sobre una cuenca
 
-Con **GitHub 0.5.0-rc1** y `terra`, la extracción pondera cada celda por el área que intersecta
+Con **0.5.0** y `terra`, la extracción pondera cada celda por el área que intersecta
 H0371. La cobertura usa toda la cuenca, incluida la superficie fuera del
 ráster. Revisa `fraccion_con_datos` antes de comparar
 días o productos. Para un evento rápido, revisa la resolución temporal
